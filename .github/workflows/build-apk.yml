@@ -24,12 +24,15 @@ jobs:
           gradle-version: '8.7'
 
       - name: Decode release keystore (optional)
-        if: ${{ secrets.YADO_KEYSTORE_BASE64 != '' }}
         env:
           YADO_KEYSTORE_BASE64: ${{ secrets.YADO_KEYSTORE_BASE64 }}
         run: |
-          echo "$YADO_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yado-release.jks"
-          echo "YADO_KEYSTORE_PATH=$RUNNER_TEMP/yado-release.jks" >> "$GITHUB_ENV"
+          if [ -n "$YADO_KEYSTORE_BASE64" ]; then
+            echo "$YADO_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yado-release.jks"
+            echo "YADO_KEYSTORE_PATH=$RUNNER_TEMP/yado-release.jks" >> "$GITHUB_ENV"
+          else
+            echo "No release keystore secret configured; Gradle will use debug signing fallback."
+          fi
 
       - name: Run Unit Tests & Build APKs
         env:
