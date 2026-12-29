@@ -208,9 +208,9 @@ object BazaarSecurity {
         }
     }
 
-    private val SKU_REGEX = Regex("\"productId\"\s*:\s*\"([^\"]+)\"")
-    private val PKG_REGEX = Regex("\"packageName\"\s*:\s*\"([^\"]+)\"")
-    private val STATE_REGEX = Regex("\"purchaseState\"\s*:\s*(\d+)")
+    private val SKU_REGEX = Regex("\"productId\"\\s*:\\s*\"([^\"]+)\"")
+    private val PKG_REGEX = Regex("\"packageName\"\\s*:\\s*\"([^\"]+)\"")
+    private val STATE_REGEX = Regex("\"purchaseState\"\\s*:\\s*(\\d+)")
 
     fun isValidPurchasePayload(
         purchaseDataJson: String,
