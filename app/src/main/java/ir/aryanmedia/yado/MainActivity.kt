@@ -139,15 +139,12 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         volumeControlStream = AudioManager.STREAM_MUSIC
         app = application as YadoApp
+        // Each fresh launch starts a new session from zero with the parent's latest configured limit
+        app.prefs.screenTimeSessionStartMs = 0L
+        app.prefs.screenTimeExtraMs = 0L
         screenTimeTracker = ScreenTimeTracker(
             limitMinutes = app.prefs.screenTimeLimitMin,
-            nowMs = System.currentTimeMillis(),
-            savedSessionStartMs = app.prefs.screenTimeSessionStartMs,
-            savedExtraMillis = app.prefs.screenTimeExtraMs,
-            onStateChanged = { startMs, extraMs ->
-                app.prefs.screenTimeSessionStartMs = startMs
-                app.prefs.screenTimeExtraMs = extraMs
-            }
+            nowMs = System.currentTimeMillis()
         )
         handler.postDelayed(screenTimeCheckRunnable, 15_000L)
         app.billing.connect(onAutoUnlocked = {
@@ -507,15 +504,26 @@ class MainActivity : Activity() {
     private fun triggerGoodbyeExit() {
         if (exiting) return
         exiting = true
-        app.audio.playVoice(app.catalog.pickGoodbye()) {
-            rootFrame.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(300).withEndAction {
-                finish()
-            }.start()
+        app.prefs.screenTimeSessionStartMs = 0L
+        app.prefs.screenTimeExtraMs = 0L
+        var exitCompleted = false
+        val finishNow: () -> Unit = {
+            if (!exitCompleted) {
+                exitCompleted = true
+                if (!isFinishing) {
+                    rootFrame.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(260).withEndAction {
+                        if (!isFinishing) finish()
+                    }.start()
+                }
+            }
         }
-        // Fallback finish in case muted or audio fails
-        handler.postDelayed({
-            if (!isFinishing) finish()
-        }, 1800L)
+        // Generous safety watchdog (15s) only in case a device MediaPlayer stalls; never cuts off normal goodbye speech
+        val safetyFallback = Runnable { finishNow() }
+        handler.postDelayed(safetyFallback, 15_000L)
+        app.audio.playVoice(app.catalog.pickGoodbye()) {
+            handler.removeCallbacks(safetyFallback)
+            finishNow()
+        }
     }
 
     private fun captureBackdrop(): Bitmap? {
@@ -885,13 +893,7 @@ class MainActivity : Activity() {
 
             is Route.ScreenTimeBreak -> ScreenTimeBreakView(
                 this, ui, palette,
-                onGoodbyeExit = { triggerGoodbyeExit() },
-                onExtendTenMinutes = {
-                    screenTimeWarningShown = false
-                    screenTimeTracker.extendMinutes(10, System.currentTimeMillis())
-                    Toast.makeText(this, "زمان بازی ۱۰ دقیقه دیگر تمدید شد.", Toast.LENGTH_SHORT).show()
-                    navigateTo(Route.MainMenu, pushToStack = false)
-                }
+                onGoodbyeExit = { triggerGoodbyeExit() }
             )
 
             is Route.AboutPrivacy -> AboutPrivacyView(

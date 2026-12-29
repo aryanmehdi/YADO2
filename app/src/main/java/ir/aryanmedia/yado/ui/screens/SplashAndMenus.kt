@@ -195,14 +195,31 @@ class SplashView(
         textureView.setTransform(matrix)
     }
 
-    override fun onTouchEvent(event: MotionEvent): Boolean = true
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.action == MotionEvent.ACTION_DOWN) {
+            finishOnce()
+        }
+        return true
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (event.action == MotionEvent.ACTION_DOWN) {
+            finishOnce()
+        }
+        return true
+    }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         return when (event.keyCode) {
             KeyEvent.KEYCODE_VOLUME_UP,
             KeyEvent.KEYCODE_VOLUME_DOWN,
             KeyEvent.KEYCODE_VOLUME_MUTE -> super.dispatchKeyEvent(event)
-            else -> true
+            else -> {
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                    finishOnce()
+                }
+                true
+            }
         }
     }
 

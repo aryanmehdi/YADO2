@@ -293,36 +293,20 @@ object ParentGateMath {
 }
 
 /**
- * Persistent session screen-time tracker for gentle parental time limits (10/15/20/30 min).
- * Survives app force-close and Activity recreation via onStateChanged persistence callback.
+ * Single-session screen-time tracker for gentle parental time limits (10/15/20/30 min).
+ * Each fresh app entry starts cleanly from zero using the parent's latest configured limit,
+ * triggers the goodbye break screen once when time expires, and resets on the next fresh launch.
  */
 class ScreenTimeTracker(
     private var limitMinutes: Int,
     nowMs: Long,
-    savedSessionStartMs: Long = 0L,
-    savedExtraMillis: Long = 0L,
     private val onStateChanged: ((startMs: Long, extraMs: Long) -> Unit)? = null
 ) {
-    private var sessionStartMs: Long
-    private var extraMillis: Long
+    private var sessionStartMs: Long = nowMs
+    private var extraMillis: Long = 0L
 
     init {
-        if (limitMinutes > 0 && savedSessionStartMs > 0L && savedSessionStartMs <= nowMs) {
-            // Preserve persisted session across app restarts within the same 6-hour window
-            val sixHoursMs = 6L * 60L * 60L * 1000L
-            if (nowMs - savedSessionStartMs < sixHoursMs) {
-                sessionStartMs = savedSessionStartMs
-                extraMillis = savedExtraMillis
-            } else {
-                sessionStartMs = nowMs
-                extraMillis = 0L
-                onStateChanged?.invoke(sessionStartMs, extraMillis)
-            }
-        } else {
-            sessionStartMs = nowMs
-            extraMillis = 0L
-            onStateChanged?.invoke(sessionStartMs, extraMillis)
-        }
+        onStateChanged?.invoke(sessionStartMs, extraMillis)
     }
 
     fun currentSessionStartMs(): Long = sessionStartMs

@@ -51,42 +51,28 @@ class CommercialCoreTest {
     }
 
     @Test
-    fun screenTimeTrackerPersistsAcrossAppRestartAndWarnsBeforeExpiry() {
+    fun screenTimeTrackerStartsFreshPerSessionAndWarnsBeforeExpiry() {
         val t0 = 10_000_000L
-        var savedStart = 0L
-        var savedExtra = 0L
 
         val firstSession = ScreenTimeTracker(
             limitMinutes = 10,
-            nowMs = t0,
-            onStateChanged = { s, e ->
-                savedStart = s
-                savedExtra = e
-            }
+            nowMs = t0
         )
-        assertEquals(t0, savedStart)
+        assertEquals(t0, firstSession.currentSessionStartMs())
         assertFalse(firstSession.isNearExpiry(t0 + 8 * 60_000L))
         assertTrue(firstSession.isNearExpiry(t0 + 9 * 60_000L + 30_000L))
+        assertTrue(firstSession.isExpired(t0 + 10 * 60_000L))
 
-        // Simulate force-closing and reopening app at minute 9: timer MUST NOT reset!
-        val restartedSession = ScreenTimeTracker(
+        // Re-entering the app after exiting must start a brand-new 10-minute session from zero
+        val reenterAt = t0 + 11 * 60_000L
+        val nextSession = ScreenTimeTracker(
             limitMinutes = 10,
-            nowMs = t0 + 9 * 60_000L,
-            savedSessionStartMs = savedStart,
-            savedExtraMillis = savedExtra,
-            onStateChanged = { s, e ->
-                savedStart = s
-                savedExtra = e
-            }
+            nowMs = reenterAt
         )
-        assertEquals(60_000L, restartedSession.remainingMillis(t0 + 9 * 60_000L))
-        assertTrue(restartedSession.isExpired(t0 + 10 * 60_000L))
-
-        // Extend by 10 minutes and verify persisted state
-        val expiredAt = t0 + 10 * 60_000L
-        restartedSession.extendMinutes(10, expiredAt)
-        assertFalse(restartedSession.isExpired(expiredAt + 5 * 60_000L))
-        assertTrue(restartedSession.isExpired(expiredAt + 10 * 60_000L))
+        assertFalse(nextSession.isExpired(reenterAt))
+        assertEquals(10 * 60_000L, nextSession.remainingMillis(reenterAt))
+        assertFalse(nextSession.isExpired(reenterAt + 9 * 60_000L))
+        assertTrue(nextSession.isExpired(reenterAt + 10 * 60_000L))
     }
 
     @Test
