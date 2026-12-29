@@ -1,7 +1,6 @@
 package ir.aryanmedia.yado.ui.screens
 
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
@@ -11,7 +10,7 @@ import android.widget.TextView
 import ir.aryanmedia.yado.ui.*
 
 /**
- * Visual card-based Help & Parent Quick-Guide screen (replaces wall-of-text help).
+ * Visual claymorphism card-based Help & Parent Quick-Guide screen.
  * Provides one-tap replay of the 3-slide Onboarding and direct access to Privacy & Support.
  */
 class HelpView(
@@ -116,9 +115,9 @@ class HelpView(
             onBack()
         }
 
-        btnRow.addView(onboardingBtn, LinearLayout.LayoutParams(ui.px(420f), ui.px(72f)).apply { marginEnd = ui.px(14f) })
-        btnRow.addView(privacyBtn, LinearLayout.LayoutParams(ui.px(400f), ui.px(72f)).apply { marginEnd = ui.px(14f) })
-        btnRow.addView(closeBtn, LinearLayout.LayoutParams(ui.px(180f), ui.px(72f)))
+        btnRow.addView(onboardingBtn, LinearLayout.LayoutParams(ui.px(420f), ui.px(76f)).apply { marginEnd = ui.px(14f) })
+        btnRow.addView(privacyBtn, LinearLayout.LayoutParams(ui.px(400f), ui.px(76f)).apply { marginEnd = ui.px(14f) })
+        btnRow.addView(closeBtn, LinearLayout.LayoutParams(ui.px(180f), ui.px(76f)))
 
         list.addView(btnRow, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
             topMargin = ui.px(8f)
@@ -135,12 +134,16 @@ class HelpView(
     private fun buildCard(icon: String, accent: Int, heading: String, desc: String): LinearLayout {
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(ui.px(22f), ui.px(16f), ui.px(22f), ui.px(16f))
-            background = GradientDrawable().apply {
-                cornerRadius = ui.pxF(22f)
-                setColor(palette.surface)
-                setStroke(ui.px(2f), palette.divider)
-            }
+            setPadding(ui.px(24f), ui.px(18f), ui.px(24f), ui.px(22f))
+            background = ClayDraw.drawable(
+                ui = ui,
+                palette = palette,
+                fillColor = palette.surface,
+                cornerRadius = ui.pxF(26f),
+                lipDepth = ui.pxF(6.5f),
+                accentBorderColor = NeumorphicCardView.withAlpha(accent, if (palette.dark) 120 else 100),
+                showSpecularPill = true
+            )
         }
         val top = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -150,8 +153,17 @@ class HelpView(
         val ic = TextView(context).apply {
             text = icon
             typeface = Fonts.fa
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(28f))
-            setTextColor(accent)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(24f))
+            setTextColor(if (palette.dark) accent else YadoTheme.BRAND_NAVY)
+            gravity = Gravity.CENTER
+            background = ClayDraw.drawable(
+                ui = ui,
+                palette = palette,
+                fillColor = YadoTheme.blendColor(palette.surface, accent, if (palette.dark) 0.34f else 0.55f),
+                cornerRadius = ui.pxF(18f),
+                lipDepth = ui.pxF(3.5f),
+                showSpecularPill = false
+            )
         }
         val h = TextView(context).apply {
             text = heading
@@ -160,12 +172,13 @@ class HelpView(
             setTextColor(palette.textPrimary)
             gravity = Gravity.RIGHT
         }
-        top.addView(ic, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-            marginEnd = ui.px(10f)
+        val icSz = ui.px(54f)
+        top.addView(ic, LinearLayout.LayoutParams(icSz, icSz).apply {
+            marginEnd = ui.px(12f)
         })
         top.addView(h, LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
         card.addView(top, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(8f)
+            bottomMargin = ui.px(10f)
         })
 
         val d = TextView(context).apply {

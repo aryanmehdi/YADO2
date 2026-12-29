@@ -23,7 +23,7 @@ import ir.aryanmedia.yado.model.Prefs
 import ir.aryanmedia.yado.ui.*
 
 /**
- * Simplified Parental Settings screen for YADO 2:
+ * Simplified Parental Settings screen for YADO 2 styled in Kids Claymorphism:
  * - Top-level Quick Parent Controls (Age Profile, Gentle Screen-Time Timer, Calm Sensory Mode,
  *   Cafe Bazaar Full Unlock status, Audio/Theme/Device, Onboarding & Privacy).
  * - Collapsible "تنظیمات پیشرفته والدین" section holding granular typography, color, slideshow & card filter controls.
@@ -94,7 +94,7 @@ class SettingsView(
                 set(!get())
             }
             rows.add(row)
-            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(80f)).apply {
                 bottomMargin = ui.px(10f)
             })
         }
@@ -104,7 +104,7 @@ class SettingsView(
                 step(+1)
             }
             rows.add(row)
-            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(80f)).apply {
                 bottomMargin = ui.px(10f)
             })
         }
@@ -114,7 +114,7 @@ class SettingsView(
                 onClick()
             }
             rows.add(row)
-            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(80f)).apply {
                 bottomMargin = ui.px(10f)
             })
         }
@@ -295,7 +295,7 @@ class SettingsView(
             onBack()
         }
         rows.add(closeBtn)
-        list.addView(closeBtn, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+        list.addView(closeBtn, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(80f)).apply {
             topMargin = ui.px(12f)
         })
 
@@ -347,11 +347,10 @@ private class SettingRowView(
         typeface = Fonts.koodak
         textAlign = Paint.Align.CENTER
     }
-    private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pillRect = RectF()
 
     init {
-        cardRadius = ui.pxF(20f)
+        cardRadius = ui.pxF(22f)
         setOnClickListener {
             playPressBounce()
             onToggle()
@@ -370,20 +369,33 @@ private class SettingRowView(
         val valStr = valueProvider()
         valuePaint.textSize = ui.pxF(23f)
         val tw = valuePaint.measureText(valStr)
-        val pillW = maxOf(ui.pxF(140f), tw + ui.pxF(44f))
-        val pillH = ui.pxF(44f)
+        val pillW = maxOf(ui.pxF(146f), tw + ui.pxF(46f))
+        val pillH = ui.pxF(46f)
         pillRect.set(
-            bounds.left + ui.pxF(24f),
+            bounds.left + ui.pxF(22f),
             bounds.centerY() - pillH / 2f,
-            bounds.left + ui.pxF(24f) + pillW,
+            bounds.left + ui.pxF(22f) + pillW,
             bounds.centerY() + pillH / 2f
         )
-        pillPaint.color = if (valStr == "خاموش") pal.surfaceAlt else YadoTheme.PASTEL_BLUE
-        canvas.drawRoundRect(pillRect, pillH / 2f, pillH / 2f, pillPaint)
+        val pillFill = when (valStr) {
+            "خاموش" -> pal.surfaceAlt
+            "روشن" -> YadoTheme.PASTEL_MINT
+            else -> YadoTheme.PASTEL_BLUE
+        }
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = pillRect,
+            radius = pillH / 2f,
+            fillColor = pillFill,
+            palette = pal,
+            ui = ui,
+            lipDepth = ui.pxF(4f),
+            showSpecularPill = false
+        )
 
         valuePaint.color = if (valStr == "خاموش") pal.textSecondary else YadoTheme.BRAND_NAVY
         val vfm = valuePaint.fontMetrics
-        canvas.drawText(valStr, pillRect.centerX(), pillRect.centerY() - (vfm.ascent + vfm.descent) / 2f, valuePaint)
+        canvas.drawText(valStr, pillRect.centerX(), (pillRect.centerY() - ui.pxF(1.5f)) - (vfm.ascent + vfm.descent) / 2f, valuePaint)
     }
 }
 
@@ -425,7 +437,7 @@ private class ColorSwatchRowView(
             setGravity(Gravity.CENTER_VERTICAL)
             setPadding(ui.px(4f), ui.px(4f), ui.px(4f), ui.px(4f))
         }
-        val dotSize = if (ui.isTv) ui.px(44f) else ui.px(56f)
+        val dotSize = if (ui.isTv) ui.px(48f) else ui.px(58f)
         presets.forEachIndexed { idx, nc ->
             val dot = SwatchDot(context, ui, palette, nc.color) {
                 setIdx(idx)
@@ -462,8 +474,7 @@ private class SwatchDot(
 ) : View(context) {
     var isChosen = false
     private var hovered = false
-    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val dotRect = RectF()
 
     init {
         isFocusable = true
@@ -486,18 +497,23 @@ private class SwatchDot(
     }
 
     override fun onDraw(canvas: Canvas) {
-        val cx = width / 2f
-        val cy = height / 2f
-        val r = width * 0.36f
-        fill.color = if (Color.alpha(swatchColor) == 0) palette.surfaceAlt else swatchColor
-        canvas.drawCircle(cx, cy, r, fill)
-
-        ring.strokeWidth = ui.pxF(if (isFocused || hovered || isChosen) 4f else 1.5f)
-        ring.color = when {
-            isFocused || hovered -> palette.focusRing
-            isChosen -> YadoTheme.PASTEL_MINT
-            else -> palette.divider
+        val pad = ui.pxF(5f)
+        dotRect.set(pad, pad, width - pad, height - pad)
+        val rad = minOf(dotRect.width(), dotRect.height()) / 2f
+        val fillCol = if (Color.alpha(swatchColor) == 0) palette.surfaceAlt else swatchColor
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = dotRect,
+            radius = rad,
+            fillColor = fillCol,
+            palette = palette,
+            ui = ui,
+            lipDepth = ui.pxF(3.5f),
+            accentBorderColor = if (isChosen) YadoTheme.PASTEL_MINT else null,
+            showSpecularPill = false
+        )
+        if (isFocused || hovered) {
+            ClayDraw.drawClayFocusHalo(canvas, dotRect, rad, palette.focusRing, 1f, ui)
         }
-        canvas.drawCircle(cx, cy, r + ui.pxF(3f), ring)
     }
 }

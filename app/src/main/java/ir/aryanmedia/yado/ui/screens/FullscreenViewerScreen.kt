@@ -9,6 +9,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import ir.aryanmedia.yado.audio.AudioEngine
 import ir.aryanmedia.yado.model.AssetCache
@@ -22,12 +23,12 @@ import kotlin.math.abs
 import kotlin.math.min
 
 /**
- * Fullscreen card viewer and Slideshow player:
- * - Jobs (1:1 person + 16:9 workplace): side-by-side layered spread with 1:1 square on the LEFT overlapping the 16:9 card on the RIGHT.
+ * Fullscreen card viewer and Slideshow player styled in Kids Claymorphism:
+ * - Jobs (1:1 person + 16:9 workplace): side-by-side layered clay spread with 1:1 square on the LEFT overlapping the 16:9 card on the RIGHT.
  * - Other wide 16:9 images (Animals): full-bleed inside the viewer canvas.
- * - 1:1 square images (Fruits/Veg) / Colors / Shapes: centered over a soft frosted backdrop.
- * - Supports D-pad, Air Mouse, Left/Right edge buttons, touch swipe left/right, and tap left/center/right zones.
- * - Single-line auto-fitting title pill at the bottom (6 sizes including 2× and 3× XXL modes).
+ * - 1:1 square images (Fruits/Veg) / Colors / Shapes: centered inside a puffy 3D clay frame over a soft frosted backdrop.
+ * - Supports D-pad, Air Mouse, Left/Right clay edge buttons, touch swipe left/right, and tap left/center/right zones.
+ * - Single-line auto-fitting puffy clay title pill at the bottom (6 sizes including 2× and 3× XXL modes).
  */
 class FullscreenViewerView(
     context: Context,
@@ -68,7 +69,6 @@ class FullscreenViewerView(
         if (isSlideshow) {
             val useRandom = randomOverride ?: prefs.slideshowRandom
             order = if (itemsOverride != null) {
-                // Group slideshow already provides filtered items (and pre-shuffled if random)
                 effectiveItems.indices.toList()
             } else {
                 val activeItems = prefs.activeItemsFor(group)
@@ -91,7 +91,6 @@ class FullscreenViewerView(
         canvasView = ViewerCanvasView(context)
         addView(canvasView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
-        // Vertically centered Left & Right arrows (larger hit area on mobile touchscreens)
         val arrowW = ui.arrowW
         val arrowH = ui.arrowH
         leftArrowBtn = ArrowEdgeButton(context, ui, palette, FaIcons.CHEVRON_LEFT) {
@@ -198,7 +197,6 @@ class FullscreenViewerView(
             }
         }
 
-        // Preload next item in background for instant, stutter-free transitions on 1.5 GB RAM TVs
         val nextItem = effectiveItems[order[(pos + 1) % order.size]]
         if (nextItem.domain == Domain.JOBS || nextItem.domain == Domain.SPORTS) {
             cache.preload(nextItem.imageAsset ?: nextItem.thumbAsset, preferOpaque = true)
@@ -283,10 +281,6 @@ class FullscreenViewerView(
         private val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         private val backdropPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         private val frostPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val cardShadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val cardBgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val cardBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-        private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = Fonts.koodak
             textAlign = Paint.Align.CENTER
@@ -303,24 +297,25 @@ class FullscreenViewerView(
         fun animateCardIn(slideDir: Int = 0) {
             animate().cancel()
             alpha = 0.80f
-            scaleX = 0.96f
-            scaleY = 0.96f
+            scaleX = 0.95f
+            scaleY = 0.95f
             translationX = if (slideDir != 0) -slideDir * ui.pxF(56f) else 0f
             animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
                 .translationX(0f)
-                .setDuration(220)
+                .setDuration(240)
+                .setInterpolator(OvershootInterpolator(1.3f))
                 .start()
             invalidate()
         }
 
         private fun playTapBounce(rawX: Float, rawY: Float) {
             animate().cancel()
-            scaleX = 0.96f
-            scaleY = 0.96f
-            animate().scaleX(1f).scaleY(1f).setDuration(200).start()
+            scaleX = 1.035f
+            scaleY = 0.95f
+            animate().scaleX(1f).scaleY(1f).setDuration(220).setInterpolator(OvershootInterpolator(2.0f)).start()
             SparkleBus.emitScreen(rawX, rawY)
         }
 
@@ -352,7 +347,7 @@ class FullscreenViewerView(
                     val dx = event.x - downX
                     val dy = event.y - downY
                     val dt = (event.eventTime - downTime).coerceAtLeast(1L)
-                    val vx = abs(dx) / dt // px per ms
+                    val vx = abs(dx) / dt
                     val w = width.toFloat().coerceAtLeast(1f)
                     val swipeDistThreshold = min(w * 0.12f, ui.pxF(170f))
 
@@ -392,7 +387,7 @@ class FullscreenViewerView(
             if (backdropBitmap != null && !backdropBitmap.isRecycled) {
                 rect.set(0f, 0f, w, h)
                 canvas.drawBitmap(backdropBitmap, null, rect, backdropPaint)
-                frostPaint.color = NeumorphicCardView.withAlpha(palette.bg, if (palette.dark) 185 else 175)
+                frostPaint.color = NeumorphicCardView.withAlpha(palette.bg, if (palette.dark) 188 else 182)
                 canvas.drawRect(rect, frostPaint)
             } else {
                 canvas.drawColor(palette.bg)
@@ -404,26 +399,28 @@ class FullscreenViewerView(
             cardRect: RectF,
             rad: Float,
             bmp: Bitmap?,
-            shadowDx: Float,
-            shadowDy: Float,
-            shadowAlpha: Int,
-            rimWidth: Float,
-            rimColor: Int,
+            accentBorder: Int?,
             cropMode: Boolean
         ) {
-            cardShadowPaint.color = NeumorphicCardView.withAlpha(palette.darkShadow, shadowAlpha)
-            val shRect = RectF(cardRect.left + shadowDx, cardRect.top + shadowDy, cardRect.right + shadowDx, cardRect.bottom + shadowDy)
-            canvas.drawRoundRect(shRect, rad, rad, cardShadowPaint)
-
-            cardBgPaint.color = palette.surface
-            canvas.drawRoundRect(cardRect, rad, rad, cardBgPaint)
+            val lip = ui.pxF(8f)
+            ClayDraw.drawClaySurface(
+                canvas = canvas,
+                bounds = cardRect,
+                radius = rad,
+                fillColor = palette.surface,
+                palette = palette,
+                ui = ui,
+                lipDepth = lip,
+                accentBorderColor = accentBorder,
+                showSpecularPill = false
+            )
 
             val inset = ui.pxF(12f)
-            val inner = RectF(cardRect.left + inset, cardRect.top + inset, cardRect.right - inset, cardRect.bottom - inset)
+            val inner = RectF(cardRect.left + inset, cardRect.top + inset, cardRect.right - inset, cardRect.bottom - lip - inset)
             if (bmp != null && !bmp.isRecycled) {
                 canvas.save()
                 clipPath.reset()
-                clipPath.addRoundRect(inner, maxOf(ui.pxF(10f), rad - inset * 0.8f), maxOf(ui.pxF(10f), rad - inset * 0.8f), Path.Direction.CW)
+                clipPath.addRoundRect(inner, maxOf(ui.pxF(12f), rad - inset * 0.8f), maxOf(ui.pxF(12f), rad - inset * 0.8f), Path.Direction.CW)
                 canvas.clipPath(clipPath)
                 val s = if (cropMode) {
                     maxOf(inner.width() / bmp.width, inner.height() / bmp.height)
@@ -435,12 +432,6 @@ class FullscreenViewerView(
                 val dst = RectF(inner.centerX() - dw / 2f, inner.centerY() - dh / 2f, inner.centerX() + dw / 2f, inner.centerY() + dh / 2f)
                 canvas.drawBitmap(bmp, null, dst, bmpPaint)
                 canvas.restore()
-            }
-
-            if (rimWidth > 0f) {
-                cardBorderPaint.strokeWidth = rimWidth
-                cardBorderPaint.color = rimColor
-                canvas.drawRoundRect(cardRect, rad, rad, cardBorderPaint)
             }
         }
 
@@ -465,7 +456,6 @@ class FullscreenViewerView(
                 val centerX = padL + availW / 2f
                 val centerY = padT + availH / 2f
 
-                // 1:1 job portrait on LEFT overlapping ~18% onto 16:9 workplace card on RIGHT
                 val wideHeightRatio = 0.88f
                 val overlapRatio = 0.18f
                 val wideWidthFactor = wideHeightRatio * (16f / 9f)
@@ -487,36 +477,18 @@ class FullscreenViewerView(
                 drawFramedBitmapCard(
                     canvas = canvas,
                     cardRect = wideRect,
-                    rad = ui.pxF(30f),
+                    rad = ui.pxF(32f),
                     bmp = currentWideBitmap,
-                    shadowDx = ui.pxF(7f),
-                    shadowDy = ui.pxF(9f),
-                    shadowAlpha = 160,
-                    rimWidth = ui.pxF(2.5f),
-                    rimColor = NeumorphicCardView.withAlpha(palette.lightShadow, if (palette.dark) 80 else 215),
+                    accentBorder = null,
                     cropMode = true
                 )
-
-                val frontShadowColor = if (palette.dark) Color.BLACK else palette.textPrimary
-                cardShadowPaint.color = NeumorphicCardView.withAlpha(frontShadowColor, if (palette.dark) 125 else 52)
-                val overlapShRect = RectF(
-                    sqRect.left + ui.pxF(12f),
-                    sqRect.top + ui.pxF(14f),
-                    sqRect.right + ui.pxF(14f),
-                    sqRect.bottom + ui.pxF(14f)
-                )
-                canvas.drawRoundRect(overlapShRect, ui.pxF(32f), ui.pxF(32f), cardShadowPaint)
 
                 drawFramedBitmapCard(
                     canvas = canvas,
                     cardRect = sqRect,
-                    rad = ui.pxF(32f),
+                    rad = ui.pxF(34f),
                     bmp = bmp,
-                    shadowDx = ui.pxF(6f),
-                    shadowDy = ui.pxF(8f),
-                    shadowAlpha = 110,
-                    rimWidth = ui.pxF(4f),
-                    rimColor = if (palette.dark) NeumorphicCardView.withAlpha(palette.focusRing, 120) else Color.WHITE,
+                    accentBorder = if (palette.dark) NeumorphicCardView.withAlpha(palette.focusRing, 145) else Color.WHITE,
                     cropMode = false
                 )
             } else if (isWideMode && bmp != null && !bmp.isRecycled) {
@@ -532,17 +504,12 @@ class FullscreenViewerView(
                     drawFramedBitmapCard(
                         canvas = canvas,
                         cardRect = cardRect,
-                        rad = ui.pxF(30f),
+                        rad = ui.pxF(32f),
                         bmp = bmp,
-                        shadowDx = ui.pxF(7f),
-                        shadowDy = ui.pxF(9f),
-                        shadowAlpha = 165,
-                        rimWidth = ui.pxF(3f),
-                        rimColor = NeumorphicCardView.withAlpha(palette.lightShadow, if (palette.dark) 80 else 215),
+                        accentBorder = null,
                         cropMode = true
                     )
                 } else {
-                    // Fullscreen 16:9 presentation (Animals) with optional slight zoom when >100%
                     canvas.drawColor(Color.BLACK)
                     val zoom = (previewScale).coerceIn(1f, 1.25f)
                     val scale = maxOf(w / bmp.width, h / bmp.height) * zoom
@@ -552,7 +519,6 @@ class FullscreenViewerView(
                     canvas.drawBitmap(bmp, null, rect, bmpPaint)
                 }
             } else {
-                // Frosted/blurred backdrop of underlying grid for 1:1 images, colors, and shapes
                 drawFrostedBackdrop(canvas, w, h)
 
                 val baseSide = min(w * 0.72f, h * 0.76f)
@@ -561,17 +527,22 @@ class FullscreenViewerView(
                 val cx = w / 2f
                 val cy = h / 2f - (if (prefs.showFullscreenTitle) ui.pxF(20f) else 0f)
                 val cardRect = RectF(cx - side / 2f, cy - side / 2f, cx + side / 2f, cy + side / 2f)
-                val rad = ui.pxF(36f)
+                val rad = ui.pxF(38f)
+                val lip = ui.pxF(9f)
 
-                cardShadowPaint.color = NeumorphicCardView.withAlpha(palette.darkShadow, 175)
-                val shRect = RectF(cardRect.left + ui.pxF(8f), cardRect.top + ui.pxF(10f), cardRect.right + ui.pxF(8f), cardRect.bottom + ui.pxF(10f))
-                canvas.drawRoundRect(shRect, rad, rad, cardShadowPaint)
-
-                cardBgPaint.color = palette.surface
-                canvas.drawRoundRect(cardRect, rad, rad, cardBgPaint)
+                ClayDraw.drawClaySurface(
+                    canvas = canvas,
+                    bounds = cardRect,
+                    radius = rad,
+                    fillColor = palette.surface,
+                    palette = palette,
+                    ui = ui,
+                    lipDepth = lip,
+                    showSpecularPill = true
+                )
 
                 val inset = ui.pxF(18f)
-                val inner = RectF(cardRect.left + inset, cardRect.top + inset, cardRect.right - inset, cardRect.bottom - inset)
+                val inner = RectF(cardRect.left + inset, cardRect.top + inset, cardRect.right - inset, cardRect.bottom - lip - inset)
                 when (item.domain) {
                     Domain.COLORS -> VectorItemCardView.drawColorFullscreen(canvas, inner, item)
                     Domain.SHAPES -> {
@@ -604,7 +575,6 @@ class FullscreenViewerView(
         }
 
         private fun drawTitlePill(canvas: Canvas, w: Float, h: Float, name: String) {
-            // 0=کوچک, 1=متوسط, 2=درشت, 3=خیلی درشت (68), 4=بسیار درشت (2x=136), 5=بسیار بسیار درشت (3x=204)
             val baseSizes = floatArrayOf(34f, 44f, 56f, 68f, 136f, 204f)
             val level = prefs.fullscreenTextSizeLevel.coerceIn(0, baseSizes.lastIndex)
             var sz = ui.pxF(baseSizes[level])
@@ -617,7 +587,7 @@ class FullscreenViewerView(
 
             val tw = textPaint.measureText(name)
             val padH = (sz * 0.55f).coerceIn(ui.pxF(34f), ui.pxF(76f))
-            val padV = (sz * 0.18f).coerceIn(ui.pxF(12f), ui.pxF(26f))
+            val padV = (sz * 0.18f).coerceIn(ui.pxF(14f), ui.pxF(26f))
             val fm = textPaint.fontMetrics
             val textH = fm.descent - fm.ascent
             val pillW = (tw + padH * 2f).coerceAtMost(w - ui.pxF(24f))
@@ -631,16 +601,24 @@ class FullscreenViewerView(
                 prefs.fullscreenBgColorIdx.coerceIn(0, YadoTheme.BG_COLOR_PRESETS.lastIndex)
             ].color
             if (Color.alpha(bgCol) > 0) {
-                pillPaint.color = bgCol
                 val cornerR = min(pillRect.height() / 2f, ui.pxF(72f))
-                canvas.drawRoundRect(pillRect, cornerR, cornerR, pillPaint)
+                ClayDraw.drawClaySurface(
+                    canvas = canvas,
+                    bounds = pillRect,
+                    radius = cornerR,
+                    fillColor = bgCol,
+                    palette = palette,
+                    ui = ui,
+                    lipDepth = ui.pxF(5f),
+                    showSpecularPill = false
+                )
             }
 
             val txtCol = YadoTheme.TEXT_COLOR_PRESETS[
                 prefs.fullscreenTextColorIdx.coerceIn(0, YadoTheme.TEXT_COLOR_PRESETS.lastIndex)
             ].color
             textPaint.color = txtCol
-            val baseline = pillRect.centerY() - (fm.ascent + fm.descent) / 2f
+            val baseline = (pillRect.centerY() - ui.pxF(2f)) - (fm.ascent + fm.descent) / 2f
             canvas.drawText(name, w / 2f, baseline, textPaint)
         }
     }
@@ -655,8 +633,7 @@ private class ArrowEdgeButton(
 ) : View(context) {
 
     private var hovered = false
-    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private var pressedFrac = 0f
     private val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Fonts.fa
         textAlign = Paint.Align.CENTER
@@ -668,9 +645,15 @@ private class ArrowEdgeButton(
         isFocusableInTouchMode = false
         isClickable = true
         setOnClickListener {
-            animate().scaleX(0.90f).scaleY(0.90f).setDuration(80).withEndAction {
-                animate().scaleX(1f).scaleY(1f).setDuration(130).start()
-            }.start()
+            animate().cancel()
+            scaleX = 1.07f
+            scaleY = 0.90f
+            animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(210)
+                .setInterpolator(OvershootInterpolator(2.2f))
+                .start()
             onPress()
         }
         setOnHoverListener { _, ev ->
@@ -692,19 +675,43 @@ private class ArrowEdgeButton(
         invalidate()
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { pressedFrac = 1f; invalidate() }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { pressedFrac = 0f; invalidate() }
+        }
+        return super.onTouchEvent(event)
+    }
+
     override fun onDraw(canvas: Canvas) {
-        val pad = ui.pxF(4f)
+        val pad = ui.pxF(5f)
         rect.set(pad, pad, width - pad, height - pad)
-        bgPaint.color = NeumorphicCardView.withAlpha(palette.surface, if (isFocused || hovered) 240 else 185)
-        canvas.drawRoundRect(rect, ui.pxF(28f), ui.pxF(28f), bgPaint)
+        val active = isFocused || hovered
+        val rad = ui.pxF(28f)
+        val fill = NeumorphicCardView.withAlpha(
+            if (active) YadoTheme.PASTEL_BLUE else palette.surface,
+            if (active) 248 else 215
+        )
+        val lip = ui.pxF(5f)
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = rect,
+            radius = rad,
+            fillColor = fill,
+            palette = palette,
+            ui = ui,
+            lipDepth = lip,
+            pressedFraction = pressedFrac,
+            showSpecularPill = false
+        )
+        if (active) {
+            ClayDraw.drawClayFocusHalo(canvas, rect, rad, palette.focusRing, 1f, ui)
+        }
 
-        ringPaint.strokeWidth = ui.pxF(if (isFocused || hovered) 4f else 2f)
-        ringPaint.color = if (isFocused || hovered) palette.focusRing else palette.divider
-        canvas.drawRoundRect(rect, ui.pxF(28f), ui.pxF(28f), ringPaint)
-
-        iconPaint.color = palette.textPrimary
+        iconPaint.color = if (active) YadoTheme.BRAND_NAVY else palette.textPrimary
         iconPaint.textSize = min(width, height) * 0.42f
         val fm = iconPaint.fontMetrics
-        canvas.drawText(icon, width / 2f, height / 2f - (fm.ascent + fm.descent) / 2f, iconPaint)
+        val shiftY = (lip * 0.65f) * pressedFrac - lip * 0.45f
+        canvas.drawText(icon, rect.centerX(), rect.centerY() + shiftY - (fm.ascent + fm.descent) / 2f, iconPaint)
     }
 }

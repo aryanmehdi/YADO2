@@ -1,7 +1,6 @@
 package ir.aryanmedia.yado.ui.screens
 
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
@@ -12,7 +11,7 @@ import ir.aryanmedia.yado.model.CommercialPolicy
 import ir.aryanmedia.yado.ui.*
 
 /**
- * Dedicated Commercial Transparency, Child Privacy Policy & Parent Support screen.
+ * Dedicated Commercial Transparency, Child Privacy Policy & Parent Support screen styled in Kids Claymorphism.
  */
 class AboutPrivacyView(
     context: Context,
@@ -56,12 +55,16 @@ class AboutPrivacyView(
         fun addCard(icon: String, accent: Int, heading: String, body: String) {
             val card = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(ui.px(24f), ui.px(16f), ui.px(24f), ui.px(16f))
-                background = GradientDrawable().apply {
-                    cornerRadius = ui.pxF(22f)
-                    setColor(palette.surface)
-                    setStroke(ui.px(2f), palette.divider)
-                }
+                setPadding(ui.px(26f), ui.px(18f), ui.px(26f), ui.px(22f))
+                background = ClayDraw.drawable(
+                    ui = ui,
+                    palette = palette,
+                    fillColor = palette.surface,
+                    cornerRadius = ui.pxF(26f),
+                    lipDepth = ui.pxF(6.5f),
+                    accentBorderColor = NeumorphicCardView.withAlpha(accent, if (palette.dark) 120 else 100),
+                    showSpecularPill = true
+                )
             }
             val headerRow = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -71,8 +74,17 @@ class AboutPrivacyView(
             val ic = TextView(context).apply {
                 text = icon
                 typeface = Fonts.fa
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(28f))
-                setTextColor(accent)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(24f))
+                setTextColor(if (palette.dark) accent else YadoTheme.BRAND_NAVY)
+                gravity = Gravity.CENTER
+                background = ClayDraw.drawable(
+                    ui = ui,
+                    palette = palette,
+                    fillColor = YadoTheme.blendColor(palette.surface, accent, if (palette.dark) 0.34f else 0.55f),
+                    cornerRadius = ui.pxF(18f),
+                    lipDepth = ui.pxF(3.5f),
+                    showSpecularPill = false
+                )
             }
             val h = TextView(context).apply {
                 text = heading
@@ -81,12 +93,13 @@ class AboutPrivacyView(
                 setTextColor(palette.textPrimary)
                 gravity = Gravity.RIGHT
             }
-            headerRow.addView(ic, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+            val icSz = ui.px(54f)
+            headerRow.addView(ic, LinearLayout.LayoutParams(icSz, icSz).apply {
                 marginEnd = ui.px(12f)
             })
             headerRow.addView(h, LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
             card.addView(headerRow, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = ui.px(8f)
+                bottomMargin = ui.px(10f)
             })
 
             val b = TextView(context).apply {
@@ -99,7 +112,7 @@ class AboutPrivacyView(
             }
             card.addView(b)
             list.addView(card, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = ui.px(12f)
+                bottomMargin = ui.px(14f)
             })
         }
 
@@ -131,7 +144,7 @@ class AboutPrivacyView(
         closeBtn = ActionPillButton(context, ui, palette, "بازگشت", YadoTheme.PASTEL_BLUE) {
             onBack()
         }
-        list.addView(closeBtn, LinearLayout.LayoutParams(ui.px(260f), ui.px(72f)).apply {
+        list.addView(closeBtn, LinearLayout.LayoutParams(ui.px(260f), ui.px(76f)).apply {
             gravity = Gravity.CENTER_HORIZONTAL
             topMargin = ui.px(10f)
         })

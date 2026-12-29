@@ -58,39 +58,39 @@ object FaIcons {
 data class NamedColor(val name: String, val color: Int)
 
 object YadoTheme {
-    // Brand palette from colors and info.txt
-    val BRAND_CANVAS = Color.parseColor("#F2EFF7")
-    val BRAND_NAVY = Color.parseColor("#2B3A55")
-    val PASTEL_BLUE = Color.parseColor("#8EC5FC")
-    val PASTEL_CORAL = Color.parseColor("#FFA3A5")
-    val PASTEL_YELLOW = Color.parseColor("#FFE07D")
-    val PASTEL_MINT = Color.parseColor("#8CE0B5")
-    val PASTEL_LAVENDER = Color.parseColor("#C7B8EA")
-    val PASTEL_PEACH = Color.parseColor("#FFC3A0")
+    // Kids Claymorphism Brand Palette (playful puffy polymer-clay pastels + high-contrast navy text)
+    val BRAND_CANVAS = Color.parseColor("#F4F0FA")
+    val BRAND_NAVY = Color.parseColor("#23314D")
+    val PASTEL_BLUE = Color.parseColor("#7EC4FF")
+    val PASTEL_CORAL = Color.parseColor("#FF989C")
+    val PASTEL_YELLOW = Color.parseColor("#FFDC6E")
+    val PASTEL_MINT = Color.parseColor("#76DFAC")
+    val PASTEL_LAVENDER = Color.parseColor("#C4B0FA")
+    val PASTEL_PEACH = Color.parseColor("#FFB990")
 
     val SHAPE_PASTELS = intArrayOf(
-        Color.parseColor("#6BAEE8"),
-        Color.parseColor("#F2797D"),
-        Color.parseColor("#F3C44E"),
-        Color.parseColor("#5EC997"),
-        Color.parseColor("#A58AE0"),
-        Color.parseColor("#F4956A"),
-        Color.parseColor("#52C3D4"),
-        Color.parseColor("#E87EB3")
+        Color.parseColor("#65B2F5"),
+        Color.parseColor("#F77E85"),
+        Color.parseColor("#F7C844"),
+        Color.parseColor("#57CF97"),
+        Color.parseColor("#A688F2"),
+        Color.parseColor("#FA9562"),
+        Color.parseColor("#4BC6D9"),
+        Color.parseColor("#F07BB5")
     )
 
     // 16 presets (brand default + 15 colors) for fullscreen title text
     val TEXT_COLOR_PRESETS = listOf(
-        NamedColor("سرمه‌ای یادو (پیش‌فرض)", Color.parseColor("#2B3A55")),
+        NamedColor("سرمه‌ای یادو (پیش‌فرض)", Color.parseColor("#23314D")),
         NamedColor("سفید", Color.parseColor("#FFFFFF")),
         NamedColor("مشکی", Color.parseColor("#181A20")),
-        NamedColor("زرد آفتابی", Color.parseColor("#FFE07D")),
+        NamedColor("زرد آفتابی", Color.parseColor("#FFDC6E")),
         NamedColor("زرد طلایی", Color.parseColor("#FFD54F")),
-        NamedColor("آبی آسمانی", Color.parseColor("#8EC5FC")),
+        NamedColor("آبی آسمانی", Color.parseColor("#7EC4FF")),
         NamedColor("آبی تیره", Color.parseColor("#1565C0")),
-        NamedColor("مرجانی پاستیلی", Color.parseColor("#FFA3A5")),
+        NamedColor("مرجانی پاستیلی", Color.parseColor("#FF989C")),
         NamedColor("قرمز روشن", Color.parseColor("#E53935")),
-        NamedColor("سبز نعنایی", Color.parseColor("#8CE0B5")),
+        NamedColor("سبز نعنایی", Color.parseColor("#76DFAC")),
         NamedColor("سبز جنگلی", Color.parseColor("#2E7D32")),
         NamedColor("نارنجی", Color.parseColor("#FB8C00")),
         NamedColor("بنفش یاسی", Color.parseColor("#9575CD")),
@@ -101,14 +101,14 @@ object YadoTheme {
 
     // 16 presets (brand default + 15 colors) for fullscreen title pill background
     val BG_COLOR_PRESETS = listOf(
-        NamedColor("یاسی روشن یادو (پیش‌فرض)", Color.parseColor("#EBEEF7F7")),
-        NamedColor("سفید شفاف", Color.parseColor("#EBFFFFFF")),
+        NamedColor("یاسی روشن یادو (پیش‌فرض)", Color.parseColor("#F2F7F4FC")),
+        NamedColor("سفید شفاف", Color.parseColor("#F2FFFFFF")),
         NamedColor("مشکی نیمه‌شفاف", Color.parseColor("#D8181A24")),
-        NamedColor("سرمه‌ای تیره", Color.parseColor("#E62B3A55")),
-        NamedColor("آبی پاستیلی", Color.parseColor("#EB8EC5FC")),
-        NamedColor("مرجانی پاستیلی", Color.parseColor("#EBFFA3A5")),
-        NamedColor("زرد پاستیلی", Color.parseColor("#EBFFE07D")),
-        NamedColor("نعنایی پاستیلی", Color.parseColor("#EB8CE0B5")),
+        NamedColor("سرمه‌ای تیره", Color.parseColor("#E623314D")),
+        NamedColor("آبی پاستیلی", Color.parseColor("#EB7EC4FF")),
+        NamedColor("مرجانی پاستیلی", Color.parseColor("#EBFF989C")),
+        NamedColor("زرد پاستیلی", Color.parseColor("#EBFFDC6E")),
+        NamedColor("نعنایی پاستیلی", Color.parseColor("#EB76DFAC")),
         NamedColor("یاسی ملایم", Color.parseColor("#EBD9CFF2")),
         NamedColor("هلویی ملایم", Color.parseColor("#EBFFD6C2")),
         NamedColor("کرم گرم", Color.parseColor("#EBFFF6E0")),
@@ -122,7 +122,7 @@ object YadoTheme {
     // Single-color options for Shapes (autism-friendly mode)
     val SINGLE_SHAPE_COLORS = listOf(
         NamedColor("آبی آسمانی", Color.parseColor("#5DA9E9")),
-        NamedColor("سرمه‌ای یادو", Color.parseColor("#2B3A55")),
+        NamedColor("سرمه‌ای یادو", Color.parseColor("#23314D")),
         NamedColor("سبز نعنایی", Color.parseColor("#52C28F")),
         NamedColor("مرجانی ملایم", Color.parseColor("#EE7D82")),
         NamedColor("زرد طلایی", Color.parseColor("#ECC148")),
@@ -149,33 +149,63 @@ object YadoTheme {
     fun palette(dark: Boolean): Palette = if (!dark) {
         Palette(
             dark = false,
-            bg = Color.parseColor("#F2EFF7"),
-            surface = Color.parseColor("#F4F1F9"),
-            surfaceAlt = Color.parseColor("#EAE5F3"),
-            lightShadow = Color.parseColor("#D8FFFFFF"),
-            darkShadow = Color.parseColor("#FFD2C9E3"),
-            textPrimary = Color.parseColor("#2B3A55"),
-            textSecondary = Color.parseColor("#5D6C87"),
-            focusRing = Color.parseColor("#6BAEE8"),
-            accent = Color.parseColor("#7EB8F5"),
-            sidebarBg = Color.parseColor("#ECE7F4"),
-            divider = Color.parseColor("#DDD5EA")
+            bg = Color.parseColor("#F4F0FA"),
+            surface = Color.parseColor("#FFFFFF"),
+            surfaceAlt = Color.parseColor("#ECE5F8"),
+            lightShadow = Color.parseColor("#F2FFFFFF"),
+            darkShadow = Color.parseColor("#FFC9BCE2"),
+            textPrimary = Color.parseColor("#23314D"),
+            textSecondary = Color.parseColor("#5B6B8A"),
+            focusRing = Color.parseColor("#56A8FF"),
+            accent = Color.parseColor("#6BB8FF"),
+            sidebarBg = Color.parseColor("#FAF7FF"),
+            divider = Color.parseColor("#DDD3F0")
         )
     } else {
         Palette(
             dark = true,
-            bg = Color.parseColor("#181B28"),
-            surface = Color.parseColor("#222638"),
-            surfaceAlt = Color.parseColor("#292E44"),
-            lightShadow = Color.parseColor("#353C57"),
-            darkShadow = Color.parseColor("#FF0F111A"),
-            textPrimary = Color.parseColor("#F2EFF7"),
-            textSecondary = Color.parseColor("#B5BED4"),
-            focusRing = Color.parseColor("#8EC5FC"),
-            accent = Color.parseColor("#8EC5FC"),
-            sidebarBg = Color.parseColor("#1E2232"),
-            divider = Color.parseColor("#323850")
+            bg = Color.parseColor("#1A1E30"),
+            surface = Color.parseColor("#282E49"),
+            surfaceAlt = Color.parseColor("#323959"),
+            lightShadow = Color.parseColor("#4B5580"),
+            darkShadow = Color.parseColor("#FF0E101C"),
+            textPrimary = Color.parseColor("#F6F3FC"),
+            textSecondary = Color.parseColor("#BAC4DE"),
+            focusRing = Color.parseColor("#7EC4FF"),
+            accent = Color.parseColor("#7EC4FF"),
+            sidebarBg = Color.parseColor("#222740"),
+            divider = Color.parseColor("#3B4368")
         )
+    }
+
+    /** Darkens [color] toward black by [fraction] (0f..1f) while preserving alpha. */
+    fun shadeColor(color: Int, fraction: Float): Int {
+        val f = (1f - fraction.coerceIn(0f, 1f))
+        val a = Color.alpha(color)
+        val r = (Color.red(color) * f).roundToInt().coerceIn(0, 255)
+        val g = (Color.green(color) * f).roundToInt().coerceIn(0, 255)
+        val b = (Color.blue(color) * f).roundToInt().coerceIn(0, 255)
+        return Color.argb(a, r, g, b)
+    }
+
+    /** Lightens [color] toward white by [fraction] (0f..1f) while preserving alpha. */
+    fun tintColor(color: Int, fraction: Float): Int {
+        val f = fraction.coerceIn(0f, 1f)
+        val a = Color.alpha(color)
+        val r = (Color.red(color) + (255 - Color.red(color)) * f).roundToInt().coerceIn(0, 255)
+        val g = (Color.green(color) + (255 - Color.green(color)) * f).roundToInt().coerceIn(0, 255)
+        val b = (Color.blue(color) + (255 - Color.blue(color)) * f).roundToInt().coerceIn(0, 255)
+        return Color.argb(a, r, g, b)
+    }
+
+    /** Blends two opaque RGB colors by [ratio] (0f = a, 1f = b). */
+    fun blendColor(a: Int, b: Int, ratio: Float): Int {
+        val t = ratio.coerceIn(0f, 1f)
+        val inv = 1f - t
+        val r = (Color.red(a) * inv + Color.red(b) * t).roundToInt().coerceIn(0, 255)
+        val g = (Color.green(a) * inv + Color.green(b) * t).roundToInt().coerceIn(0, 255)
+        val bl = (Color.blue(a) * inv + Color.blue(b) * t).roundToInt().coerceIn(0, 255)
+        return Color.rgb(r, g, bl)
     }
 }
 

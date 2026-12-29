@@ -1,7 +1,6 @@
 package ir.aryanmedia.yado.ui.screens
 
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -12,6 +11,7 @@ import ir.aryanmedia.yado.ui.*
 
 /**
  * Calm, non-punitive Screen-Time Break screen shown when the parental session timer finishes.
+ * Features a bespoke 3D claymorphism sleepy crescent moon illustration.
  * Extension is intentionally omitted: the child exits cleanly and the next fresh launch starts a new session.
  */
 class ScreenTimeBreakView(
@@ -40,19 +40,16 @@ class ScreenTimeBreakView(
             setPadding(ui.px(40f), ui.px(24f), ui.px(40f), ui.px(24f))
         }
 
-        val iconTv = TextView(context).apply {
-            text = FaIcons.MOON
-            typeface = Fonts.fa
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(64f))
-            setTextColor(YadoTheme.PASTEL_LAVENDER)
-            gravity = Gravity.CENTER
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(NeumorphicCardView.withAlpha(YadoTheme.PASTEL_LAVENDER, if (palette.dark) 55 else 75))
-            }
-        }
-        val sz = ui.px(140f)
-        root.addView(iconTv, LinearLayout.LayoutParams(sz, sz).apply { bottomMargin = ui.px(18f) })
+        val heroMoon = ClayHeroIllustrationView(
+            context = context,
+            ui = ui,
+            palette = palette,
+            assetPath = "ui/clay_sleepy_moon.webp",
+            fallbackIcon = FaIcons.MOON,
+            accentTint = YadoTheme.PASTEL_LAVENDER
+        )
+        val sz = ui.px(210f)
+        root.addView(heroMoon, LinearLayout.LayoutParams(sz, sz).apply { bottomMargin = ui.px(18f) })
 
         val titleTv = TextView(context).apply {
             text = "وقت استراحته! آفرین، امروز خیلی خوب یاد گرفتی"
@@ -79,7 +76,7 @@ class ScreenTimeBreakView(
         val exitBtn = ActionPillButton(context, ui, palette, "خداحافظ یادو ۲ (خروج)", YadoTheme.PASTEL_MINT) {
             onGoodbyeExit()
         }
-        root.addView(exitBtn, LinearLayout.LayoutParams(ui.px(380f), ui.px(80f)))
+        root.addView(exitBtn, LinearLayout.LayoutParams(ui.px(390f), ui.px(84f)))
 
         host.addView(root, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         initialFocusView = exitBtn

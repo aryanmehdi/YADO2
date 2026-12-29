@@ -7,6 +7,7 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewTreeObserver
+import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -25,7 +26,7 @@ import kotlin.math.min
  * - 3 rows x 4 columns (12 items visible in viewport, smoothly scrollable for 13..20 items)
  * - Smaller than sub-menu cards, yet comfortably sized and legible on 10-foot TVs and mobile screens
  * - Optional tiny name label under each card (hideable in Settings for <2yr pre-readers)
- * - Large floating circular "اسلایدشو" Play button in the bottom-right corner
+ * - Large floating 3D claymorphism "اسلایدشو" Play button in the bottom-right corner
  * - Linked to [ScrollRailView] immediately beside the left sidebar
  */
 class ItemGridView(
@@ -141,7 +142,7 @@ class ItemGridView(
                         }
                     }
                 }
-                card.cardRadius = ui.pxF(22f)
+                card.cardRadius = ui.pxF(24f)
                 card.setOnClickListener {
                     card.playPressBounce()
                     onItemClick(itemIdx)
@@ -179,15 +180,15 @@ class ItemGridView(
         root.addView(scrollView, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
         addView(root, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
-        // Floating circular Slideshow button at bottom-right corner
+        // Floating 3D claymorphism Slideshow button at bottom-right corner
         slideshowBtn = FloatingSlideshowButton(context, ui, palette) {
             onSlideshowClick()
         }
-        val fabW = ui.px(124f)
-        val fabH = ui.px(138f)
+        val fabW = ui.px(134f)
+        val fabH = ui.px(148f)
         val fabLp = LayoutParams(fabW, fabH, Gravity.BOTTOM or Gravity.RIGHT).apply {
-            rightMargin = ui.px(32f)
-            bottomMargin = ui.px(24f)
+            rightMargin = ui.px(30f)
+            bottomMargin = ui.px(22f)
         }
         addView(slideshowBtn, fabLp)
 
@@ -235,9 +236,7 @@ private class FloatingSlideshowButton(
 ) : View(context) {
 
     private var hovered = false
-    private val circlePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private var pressedFrac = 0f
     private val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Fonts.fa
         textAlign = Paint.Align.CENTER
@@ -246,15 +245,23 @@ private class FloatingSlideshowButton(
         typeface = Fonts.koodak
         textAlign = Paint.Align.CENTER
     }
+    private val orbRect = RectF()
+    private val pillRect = RectF()
 
     init {
         isFocusable = true
         isFocusableInTouchMode = false
         isClickable = true
         setOnClickListener {
-            animate().scaleX(0.92f).scaleY(0.92f).setDuration(90).withEndAction {
-                animate().scaleX(if (isFocused) 1.07f else 1f).scaleY(if (isFocused) 1.07f else 1f).setDuration(140).start()
-            }.start()
+            animate().cancel()
+            scaleX = 1.08f
+            scaleY = 0.89f
+            animate()
+                .scaleX(if (isFocused) 1.07f else 1f)
+                .scaleY(if (isFocused) 1.07f else 1f)
+                .setDuration(240)
+                .setInterpolator(OvershootInterpolator(2.3f))
+                .start()
             onClickAction()
         }
         setOnHoverListener { _, ev ->
@@ -277,36 +284,63 @@ private class FloatingSlideshowButton(
         invalidate()
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> { pressedFrac = 1f; invalidate() }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { pressedFrac = 0f; invalidate() }
+        }
+        return super.onTouchEvent(event)
+    }
+
     override fun onDraw(canvas: Canvas) {
         val cx = width / 2f
-        val r = ui.pxF(44f)
-        val cy = ui.pxF(50f)
+        val r = ui.pxF(45f)
+        val cy = ui.pxF(52f)
+        val active = isFocused || hovered
 
-        shadowPaint.color = NeumorphicCardView.withAlpha(palette.darkShadow, 175)
-        canvas.drawCircle(cx + ui.pxF(4f), cy + ui.pxF(5f), r, shadowPaint)
-
-        circlePaint.color = if (isFocused || hovered) YadoTheme.PASTEL_CORAL else YadoTheme.PASTEL_BLUE
-        canvas.drawCircle(cx, cy, r, circlePaint)
-
-        ringPaint.strokeWidth = ui.pxF(if (isFocused || hovered) 4.5f else 2.5f)
-        ringPaint.color = if (isFocused || hovered) palette.textPrimary else Color.WHITE
-        canvas.drawCircle(cx, cy, r, ringPaint)
+        orbRect.set(cx - r, cy - r, cx + r, cy + r)
+        val orbFill = if (active) YadoTheme.PASTEL_CORAL else YadoTheme.PASTEL_BLUE
+        val lip = ui.pxF(6.5f)
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = orbRect,
+            radius = r,
+            fillColor = orbFill,
+            palette = palette,
+            ui = ui,
+            lipDepth = lip,
+            pressedFraction = pressedFrac,
+            showSpecularPill = true
+        )
+        if (active) {
+            ClayDraw.drawClayFocusHalo(canvas, orbRect, r, palette.focusRing, 1f, ui)
+        }
 
         iconPaint.color = YadoTheme.BRAND_NAVY
         iconPaint.textSize = ui.pxF(32f)
         val fm = iconPaint.fontMetrics
-        canvas.drawText(FaIcons.PLAY, cx + ui.pxF(3f), cy - (fm.ascent + fm.descent) / 2f, iconPaint)
+        val shiftY = (lip * 0.65f) * pressedFrac - lip * 0.45f
+        canvas.drawText(FaIcons.PLAY, cx + ui.pxF(3f), cy + shiftY - (fm.ascent + fm.descent) / 2f, iconPaint)
 
-        // Pill behind "اسلایدشو" label so it reads crisply over any card underneath
+        // Puffy clay pill behind "اسلایدشو" label
         val label = "اسلایدشو"
         labelPaint.textSize = ui.pxF(21f)
-        val tw = labelPaint.measureText(label) + ui.pxF(22f)
-        val ly = cy + r + ui.pxF(22f)
-        val pill = RectF(cx - tw / 2f, ly - ui.pxF(22f), cx + tw / 2f, ly + ui.pxF(10f))
-        circlePaint.color = NeumorphicCardView.withAlpha(palette.surface, 235)
-        canvas.drawRoundRect(pill, ui.pxF(14f), ui.pxF(14f), circlePaint)
+        val tw = labelPaint.measureText(label) + ui.pxF(26f)
+        val ly = cy + r + ui.pxF(25f)
+        pillRect.set(cx - tw / 2f, ly - ui.pxF(22f), cx + tw / 2f, ly + ui.pxF(12f))
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = pillRect,
+            radius = ui.pxF(16f),
+            fillColor = palette.surface,
+            palette = palette,
+            ui = ui,
+            lipDepth = ui.pxF(3.5f),
+            showSpecularPill = false
+        )
 
         labelPaint.color = palette.textPrimary
-        canvas.drawText(label, cx, ly, labelPaint)
+        val lfm = labelPaint.fontMetrics
+        canvas.drawText(label, cx, (pillRect.centerY() - ui.pxF(1.5f)) - (lfm.ascent + lfm.descent) / 2f, labelPaint)
     }
 }

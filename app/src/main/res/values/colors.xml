@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#F2EFF7</color>
-    <color name="canvas_light">#F2EFF7</color>
-    <color name="slate_navy">#2B3A55</color>
-    <color name="pastel_blue">#8EC5FC</color>
-    <color name="pastel_coral">#FFA3A5</color>
-    <color name="pastel_yellow">#FFE07D</color>
-    <color name="pastel_mint">#8CE0B5</color>
+    <color name="ic_launcher_background">#F4F0FA</color>
+    <color name="canvas_light">#F4F0FA</color>
+    <color name="slate_navy">#23314D</color>
+    <color name="pastel_blue">#7EC4FF</color>
+    <color name="pastel_coral">#FF989C</color>
+    <color name="pastel_yellow">#FFDC6E</color>
+    <color name="pastel_mint">#76DFAC</color>
 </resources>

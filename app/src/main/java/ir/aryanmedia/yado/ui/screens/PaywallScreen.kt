@@ -1,7 +1,6 @@
 package ir.aryanmedia.yado.ui.screens
 
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -17,7 +16,8 @@ import ir.aryanmedia.yado.model.ParentGateMath
 import ir.aryanmedia.yado.ui.*
 
 /**
- * Parent-Gated Freemium Paywall screen for YADO 2 (v3.1.0).
+ * Parent-Gated Freemium Paywall screen for YADO 2 (v3.2.0).
+ * Styled in puffy Kids Claymorphism with bespoke 3D clay illustrations for Parent Gate & Treasure Chest.
  * - Adult-level math gate (multiplication / 2-digit addition, 4 choices) + 15s cooldown on wrong answer.
  * - Real Cafe Bazaar AIDL v3 purchase & cross-device restore (Phone + Android TV).
  * - Preview unlock button is strictly stripped from Release builds (BuildConfig.DEBUG only).
@@ -58,17 +58,19 @@ class PaywallView(
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(ui.px(36f), ui.px(24f), ui.px(36f), ui.px(24f))
+            setPadding(ui.px(36f), ui.px(20f), ui.px(36f), ui.px(20f))
         }
 
-        val lockIcon = TextView(context).apply {
-            text = FaIcons.LOCK
-            typeface = Fonts.fa
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(52f))
-            setTextColor(YadoTheme.PASTEL_YELLOW)
-            gravity = Gravity.CENTER
-        }
-        root.addView(lockIcon, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+        val heroLock = ClayHeroIllustrationView(
+            context = context,
+            ui = ui,
+            palette = palette,
+            assetPath = "ui/clay_parents.webp",
+            fallbackIcon = FaIcons.LOCK,
+            accentTint = YadoTheme.PASTEL_YELLOW
+        )
+        val hSz = ui.px(164f)
+        root.addView(heroLock, LinearLayout.LayoutParams(hSz, hSz).apply {
             bottomMargin = ui.px(12f)
         })
 
@@ -95,7 +97,7 @@ class PaywallView(
             gravity = Gravity.CENTER
         }
         root.addView(prompt, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(24f)
+            bottomMargin = ui.px(22f)
         })
 
         val btnRow = LinearLayout(context).apply {
@@ -133,18 +135,18 @@ class PaywallView(
                 }
             }
             if (firstBtn == null) firstBtn = btn
-            btnRow.addView(btn, LinearLayout.LayoutParams(ui.px(150f), ui.px(76f)).apply {
+            btnRow.addView(btn, LinearLayout.LayoutParams(ui.px(154f), ui.px(80f)).apply {
                 if (i < challenge.choices.lastIndex) marginEnd = ui.px(14f)
             })
         }
         root.addView(btnRow, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(22f)
+            bottomMargin = ui.px(20f)
         })
 
         val backBtn = ActionPillButton(context, ui, palette, "بازگشت به دسته‌های رایگان", palette.surfaceAlt) {
             onBack()
         }
-        root.addView(backBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(68f)))
+        root.addView(backBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(72f)))
 
         host.addView(root, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         initialFocusView = firstBtn ?: backBtn
@@ -160,18 +162,31 @@ class PaywallView(
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(ui.px(32f), ui.px(18f), ui.px(32f), ui.px(28f))
+            setPadding(ui.px(32f), ui.px(14f), ui.px(32f), ui.px(28f))
         }
+
+        val heroTreasure = ClayHeroIllustrationView(
+            context = context,
+            ui = ui,
+            palette = palette,
+            assetPath = "ui/clay_treasure.webp",
+            fallbackIcon = FaIcons.STAR,
+            accentTint = YadoTheme.PASTEL_YELLOW
+        )
+        val tSz = ui.px(144f)
+        root.addView(heroTreasure, LinearLayout.LayoutParams(tSz, tSz).apply {
+            bottomMargin = ui.px(8f)
+        })
 
         val titleTv = TextView(context).apply {
             text = "نسخه کامل یادو ۲ — یک‌بار خرید، برای همیشه"
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(42f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(40f))
             setTextColor(palette.textPrimary)
             gravity = Gravity.CENTER
         }
         root.addView(titleTv, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(8f)
+            bottomMargin = ui.px(6f)
         })
 
         val statusTv = TextView(context).apply {
@@ -186,7 +201,7 @@ class PaywallView(
             bottomMargin = ui.px(14f)
         })
 
-        // Two-column comparison card (Free vs Full)
+        // Two-column clay comparison cards (Free vs Full)
         val cardsRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -255,8 +270,8 @@ class PaywallView(
                 }
             }
         }
-        row1.addView(buyBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(74f)).apply { marginEnd = ui.px(16f) })
-        row1.addView(restoreBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(74f)))
+        row1.addView(buyBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(78f)).apply { marginEnd = ui.px(16f) })
+        row1.addView(restoreBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(78f)))
         root.addView(row1, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
             bottomMargin = ui.px(14f)
         })
@@ -281,13 +296,13 @@ class PaywallView(
                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                 onUnlocked()
             }
-            row2.addView(previewBtn, LinearLayout.LayoutParams(ui.px(420f), ui.px(66f)).apply { marginEnd = ui.px(16f) })
+            row2.addView(previewBtn, LinearLayout.LayoutParams(ui.px(420f), ui.px(70f)).apply { marginEnd = ui.px(16f) })
         }
 
         val closeBtn = ActionPillButton(context, ui, palette, "بازگشت", palette.surfaceAlt) {
             onBack()
         }
-        row2.addView(closeBtn, LinearLayout.LayoutParams(ui.px(240f), ui.px(66f)))
+        row2.addView(closeBtn, LinearLayout.LayoutParams(ui.px(240f), ui.px(70f)))
         root.addView(row2, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
 
         scroll.addView(root, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
@@ -303,12 +318,16 @@ class PaywallView(
     private fun buildTierBox(title: String, accent: Int, items: List<String>): View {
         val box = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(ui.px(22f), ui.px(16f), ui.px(22f), ui.px(16f))
-            background = GradientDrawable().apply {
-                cornerRadius = ui.pxF(22f)
-                setColor(palette.surface)
-                setStroke(ui.px(3f), accent)
-            }
+            setPadding(ui.px(26f), ui.px(20f), ui.px(26f), ui.px(24f))
+            background = ClayDraw.drawable(
+                ui = ui,
+                palette = palette,
+                fillColor = palette.surface,
+                cornerRadius = ui.pxF(28f),
+                lipDepth = ui.pxF(7f),
+                accentBorderColor = accent,
+                showSpecularPill = true
+            )
         }
         val h = TextView(context).apply {
             text = title

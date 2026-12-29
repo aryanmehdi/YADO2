@@ -7,11 +7,11 @@ import android.os.Looper
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.animation.OvershootInterpolator
 import android.widget.LinearLayout
-import kotlin.math.roundToInt
 
 /**
- * Narrow, icon-only left control rail using Font Awesome Solid 900.
+ * Narrow, icon-only left control rail styled in puffy Kids Claymorphism using Font Awesome Solid 900.
  * Topmost icon collapses/expands the rail; remaining icons provide Home, Settings (with 2s hold
  * or double-OK parental lock), Help, Mute/Unmute, and Dark/Light mode.
  */
@@ -66,8 +66,6 @@ class SidebarView(
     private val darkBtn: SidebarIconButton
     private val bodyButtons: List<SidebarIconButton>
 
-    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val bgRect = RectF()
 
     init {
@@ -149,13 +147,19 @@ class SidebarView(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val r = ui.pxF(26f)
-        bgRect.set(ui.pxF(2f), ui.pxF(2f), w - ui.pxF(2f), h - ui.pxF(2f))
-        bgPaint.color = NeumorphicCardView.withAlpha(palette.sidebarBg, if (collapsed) 215 else 242)
-        canvas.drawRoundRect(bgRect, r, r, bgPaint)
-        borderPaint.strokeWidth = ui.pxF(2f)
-        borderPaint.color = palette.divider
-        canvas.drawRoundRect(bgRect, r, r, borderPaint)
+        val r = ui.pxF(28f)
+        val pad = ui.pxF(3f)
+        bgRect.set(pad, pad, w - pad, h - ui.pxF(6f))
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = bgRect,
+            radius = r,
+            fillColor = NeumorphicCardView.withAlpha(palette.sidebarBg, if (collapsed) 232 else 248),
+            palette = palette,
+            ui = ui,
+            lipDepth = ui.pxF(5f),
+            showSpecularPill = false
+        )
     }
 }
 
@@ -169,19 +173,29 @@ open class SidebarIconButton(
 ) : View(context) {
 
     private var hovered = false
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var pressedFrac = 0f
     private val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Fonts.fa
         textAlign = Paint.Align.CENTER
     }
-    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val rect = RectF()
 
     init {
         isFocusable = true
         isFocusableInTouchMode = false
         isClickable = true
-        setOnClickListener { onClickAction() }
+        setOnClickListener {
+            animate().cancel()
+            scaleX = 1.07f
+            scaleY = 0.90f
+            animate()
+                .scaleX(if (isFocused) 1.08f else 1f)
+                .scaleY(if (isFocused) 1.08f else 1f)
+                .setDuration(220)
+                .setInterpolator(OvershootInterpolator(2.2f))
+                .start()
+            onClickAction()
+        }
         setOnHoverListener { _, ev ->
             when (ev.actionMasked) {
                 MotionEvent.ACTION_HOVER_ENTER -> { hovered = true; invalidate(); true }
@@ -198,27 +212,64 @@ open class SidebarIconButton(
 
     override fun onFocusChanged(gainFocus: Boolean, direction: Int, previouslyFocusedRect: Rect?) {
         super.onFocusChanged(gainFocus, direction, previouslyFocusedRect)
-        animate().scaleX(if (gainFocus) 1.08f else 1f).scaleY(if (gainFocus) 1.08f else 1f).setDuration(130).start()
+        animate().scaleX(if (gainFocus) 1.08f else 1f).scaleY(if (gainFocus) 1.08f else 1f).setDuration(140).start()
         invalidate()
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                pressedFrac = 1f
+                invalidate()
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                pressedFrac = 0f
+                invalidate()
+            }
+        }
+        return super.onTouchEvent(event)
     }
 
     override fun onDraw(canvas: Canvas) {
         val pad = ui.pxF(4f)
-        val r = ui.pxF(18f)
-        rect.set(pad, pad, width - pad, height - pad)
+        val r = ui.pxF(19f)
+        rect.set(pad, pad * 0.7f, width - pad, height - pad * 1.2f)
 
-        paint.color = if (isFocused || hovered) palette.surfaceAlt else palette.surface
-        canvas.drawRoundRect(rect, r, r, paint)
+        val active = isFocused || hovered
+        val baseFill = if (active) {
+            YadoTheme.blendColor(palette.surface, accent, if (palette.dark) 0.34f else 0.48f)
+        } else {
+            YadoTheme.blendColor(palette.surface, accent, if (palette.dark) 0.14f else 0.18f)
+        }
 
-        ringPaint.strokeWidth = ui.pxF(if (isFocused || hovered) 3.5f else 1.5f)
-        ringPaint.color = if (isFocused || hovered) accent else palette.divider
-        canvas.drawRoundRect(rect, r, r, ringPaint)
+        val lip = ui.pxF(4.5f)
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = rect,
+            radius = r,
+            fillColor = baseFill,
+            palette = palette,
+            ui = ui,
+            lipDepth = lip,
+            pressedFraction = pressedFrac,
+            accentBorderColor = if (active) accent else null,
+            showSpecularPill = false
+        )
 
-        iconPaint.color = if (isFocused || hovered) accent else palette.textPrimary
-        iconPaint.textSize = minOf(width, height) * 0.40f
+        if (active) {
+            ClayDraw.drawClayFocusHalo(canvas, rect, r, accent, 0.90f, ui)
+        }
+
+        iconPaint.color = if (active) {
+            if (palette.dark) Color.WHITE else YadoTheme.BRAND_NAVY
+        } else {
+            if (palette.dark) accent else YadoTheme.BRAND_NAVY
+        }
+        iconPaint.textSize = minOf(width, height) * 0.39f
         val fm = iconPaint.fontMetrics
-        val cy = height / 2f - (fm.ascent + fm.descent) / 2f
-        canvas.drawText(icon, width / 2f, cy, iconPaint)
+        val shiftY = (lip * 0.65f) * pressedFrac - lip * 0.45f
+        val cy = rect.centerY() + shiftY - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(icon, rect.centerX(), cy, iconPaint)
 
         drawExtra(canvas, rect)
     }
@@ -363,7 +414,6 @@ class ScrollRailView(
     private var thumbFraction = 0f
     private var thumbExtent = 0.4f
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
     private var dragging = false
 
@@ -407,25 +457,33 @@ class ScrollRailView(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val trackW = ui.pxF(12f)
+        val trackW = ui.pxF(14f)
         val cx = w / 2f
         val pad = ui.pxF(10f)
         rect.set(cx - trackW / 2f, pad, cx + trackW / 2f, h - pad)
-        trackPaint.color = NeumorphicCardView.withAlpha(palette.divider, 180)
+        trackPaint.color = NeumorphicCardView.withAlpha(palette.divider, if (palette.dark) 165 else 205)
         canvas.drawRoundRect(rect, trackW / 2f, trackW / 2f, trackPaint)
 
         val usable = rect.height()
-        val thumbH = (usable * thumbExtent).coerceAtLeast(ui.pxF(56f))
+        val thumbH = (usable * thumbExtent).coerceAtLeast(ui.pxF(58f))
         val top = rect.top + (usable - thumbH) * thumbFraction
-        val thumbW = if (dragging) ui.pxF(16f) else ui.pxF(12f)
+        val thumbW = if (dragging) ui.pxF(18f) else ui.pxF(14f)
         rect.set(cx - thumbW / 2f, top, cx + thumbW / 2f, top + thumbH)
-        thumbPaint.color = if (dragging) YadoTheme.PASTEL_CORAL else YadoTheme.PASTEL_BLUE
-        canvas.drawRoundRect(rect, thumbW / 2f, thumbW / 2f, thumbPaint)
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = rect,
+            radius = thumbW / 2f,
+            fillColor = if (dragging) YadoTheme.PASTEL_CORAL else YadoTheme.PASTEL_BLUE,
+            palette = palette,
+            ui = ui,
+            lipDepth = ui.pxF(3f),
+            showSpecularPill = false
+        )
     }
 }
 
 /**
- * Fixed top-right pastel neumorphic Back button visible in Mobile Mode so users can navigate
+ * Fixed top-right pastel claymorphism Back button visible in Mobile Mode so users can navigate
  * back comfortably with their right thumb across every screen.
  */
 class MobileBackButton(
@@ -439,14 +497,14 @@ class MobileBackButton(
         typeface = Fonts.fa
         textAlign = Paint.Align.CENTER
     }
-    private val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val medallionRect = RectF()
 
     init {
         isFocusable = false
         isFocusableInTouchMode = false
         isClickable = true
-        cardRadius = ui.pxF(24f)
+        cardRadius = ui.pxF(26f)
+        fillColor = YadoTheme.PASTEL_PEACH
         setOnClickListener {
             playPressBounce()
             onBackAction()
@@ -455,23 +513,19 @@ class MobileBackButton(
 
     override fun applyPalette(p: YadoTheme.Palette) {
         curPalette = p
+        fillColor = if (p.dark) YadoTheme.blendColor(p.surface, YadoTheme.PASTEL_PEACH, 0.35f) else YadoTheme.PASTEL_PEACH
         super.applyPalette(p)
         invalidate()
     }
 
-    override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
-        val cx = width / 2f
-        val cy = height / 2f
-        val innerR = minOf(width, height) * 0.34f
-        badgePaint.color = withAlpha(YadoTheme.PASTEL_PEACH, if (curPalette.dark) 62 else 90)
-        canvas.drawCircle(cx, cy, innerR, badgePaint)
-        ringPaint.color = YadoTheme.PASTEL_PEACH
-        ringPaint.strokeWidth = ui.pxF(2.5f)
-        canvas.drawCircle(cx, cy, innerR, ringPaint)
+    override fun drawCardContent(canvas: Canvas, bounds: RectF) {
+        val cx = bounds.centerX()
+        val cy = bounds.centerY()
+        val side = minOf(bounds.width(), bounds.height()) * 0.68f
+        medallionRect.set(cx - side / 2f, cy - side / 2f, cx + side / 2f, cy + side / 2f)
 
-        iconPaint.color = if (curPalette.dark) YadoTheme.PASTEL_PEACH else curPalette.textPrimary
-        iconPaint.textSize = minOf(width, height) * 0.40f
+        iconPaint.color = if (curPalette.dark) YadoTheme.PASTEL_PEACH else YadoTheme.BRAND_NAVY
+        iconPaint.textSize = minOf(bounds.width(), bounds.height()) * 0.44f
         val fm = iconPaint.fontMetrics
         val textY = cy - (fm.ascent + fm.descent) / 2f
         canvas.drawText(FaIcons.ARROW_RIGHT, cx, textY, iconPaint)

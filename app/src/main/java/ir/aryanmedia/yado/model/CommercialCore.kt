@@ -97,12 +97,12 @@ enum class AgeProfile(
 }
 
 /**
- * Freemium & Cafe Bazaar commercial policy for YADO 2 (v3.1.0).
+ * Freemium & Cafe Bazaar commercial policy for YADO 2 (v3.2.0).
  * 4 popular starter groups (46 cards across 4 core domains) stay free forever with zero time limits.
  * A single lifetime purchase unlocks all 40 groups (541 cards) across phone and Android TV.
  */
 object CommercialPolicy {
-    const val APP_VERSION_DISPLAY = "3.1.0"
+    const val APP_VERSION_DISPLAY = "3.2.0"
     const val PUBLISHER_FA = "آرین مدیا"
     const val PUBLISHER_EN = "Aryan Media"
     const val SUPPORT_EMAIL = "support@aryanmedia.ir"
