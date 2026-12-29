@@ -1,6 +1,7 @@
 package ir.aryanmedia.yado
 
 import android.app.Activity
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -104,6 +105,7 @@ class MainActivity : Activity() {
     private var hasStoppedOnce = false
     private var splashRunnable: Runnable? = null
     private lateinit var screenTimeTracker: ScreenTimeTracker
+    private var screenTimeWarningShown = false
     private val screenTimeCheckRunnable = object : Runnable {
         override fun run() {
             if (!exiting && !isFinishing && ::screenTimeTracker.isInitialized) {
@@ -114,9 +116,17 @@ class MainActivity : Activity() {
                     currentRoute is Route.Paywall ||
                     currentRoute is Route.AboutPrivacy
                 if (!exempt && screenTimeTracker.isExpired(now)) {
+                    screenTimeWarningShown = false
                     app.audio.stopVoice()
                     app.audio.playVoice(app.catalog.pickGoodbye())
                     navigateTo(Route.ScreenTimeBreak, pushToStack = false, playTransitionSfx = false)
+                } else if (!exempt && !screenTimeWarningShown && screenTimeTracker.isNearExpiry(now)) {
+                    screenTimeWarningShown = true
+                    Toast.makeText(
+                        this@MainActivity,
+                        "یک دقیقه تا زمان استراحت یادو ۲ باقی مانده است.",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
             if (!exiting && !isFinishing) {
@@ -129,8 +139,22 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         volumeControlStream = AudioManager.STREAM_MUSIC
         app = application as YadoApp
-        screenTimeTracker = ScreenTimeTracker(app.prefs.screenTimeLimitMin, System.currentTimeMillis())
+        screenTimeTracker = ScreenTimeTracker(
+            limitMinutes = app.prefs.screenTimeLimitMin,
+            nowMs = System.currentTimeMillis(),
+            savedSessionStartMs = app.prefs.screenTimeSessionStartMs,
+            savedExtraMillis = app.prefs.screenTimeExtraMs,
+            onStateChanged = { startMs, extraMs ->
+                app.prefs.screenTimeSessionStartMs = startMs
+                app.prefs.screenTimeExtraMs = extraMs
+            }
+        )
         handler.postDelayed(screenTimeCheckRunnable, 15_000L)
+        app.billing.connect(onAutoUnlocked = {
+            if (!isFinishing && !exiting) {
+                (currentScreenView as? PaywallView)?.refreshStatus()
+            }
+        })
         app.audio.preloadSfx(app.catalog)
         app.audio.resume()
 
@@ -844,6 +868,14 @@ class MainActivity : Activity() {
                 this, ui, palette, app.billing,
                 blockedGroupTitle = route.blockedGroupTitle,
                 bypassParentGate = route.bypassParentGate,
+                onStartPurchase = {
+                    val res = app.billing.startLifetimePurchase(this)
+                    Toast.makeText(this, res.messageFa, Toast.LENGTH_LONG).show()
+                    if (res.success && app.billing.isFullUnlocked) {
+                        val prev = if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex) else Route.MainMenu
+                        navigateTo(prev, pushToStack = false, playTransitionSfx = false)
+                    }
+                },
                 onUnlocked = {
                     val prev = if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex) else Route.MainMenu
                     navigateTo(prev, pushToStack = false, playTransitionSfx = false)
@@ -855,6 +887,7 @@ class MainActivity : Activity() {
                 this, ui, palette,
                 onGoodbyeExit = { triggerGoodbyeExit() },
                 onExtendTenMinutes = {
+                    screenTimeWarningShown = false
                     screenTimeTracker.extendMinutes(10, System.currentTimeMillis())
                     Toast.makeText(this, "زمان بازی ۱۰ دقیقه دیگر تمدید شد.", Toast.LENGTH_SHORT).show()
                     navigateTo(Route.MainMenu, pushToStack = false)
@@ -1014,8 +1047,24 @@ class MainActivity : Activity() {
         }
     }
 
+    @Deprecated("Required for pure-SDK Cafe Bazaar AIDL startIntentSenderForResult")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val handled = app.billing.handleActivityResult(requestCode, resultCode, data) { outcome ->
+            Toast.makeText(this, outcome.messageFa, Toast.LENGTH_LONG).show()
+            (currentScreenView as? PaywallView)?.refreshStatus()
+            if (outcome.success && app.billing.isFullUnlocked && currentRoute is Route.Paywall) {
+                val prev = if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex) else Route.MainMenu
+                navigateTo(prev, pushToStack = false, playTransitionSfx = false)
+            }
+        }
+        if (!handled) {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        app.billing.disconnect()
         SparkleBus.listener = null
         handler.removeCallbacksAndMessages(null)
         app.audio.stopVoice()

@@ -402,13 +402,26 @@ class Prefs(context: Context) {
         get() = sp.getInt("screen_time_limit_min", 0)
         set(v) = sp.edit().putInt("screen_time_limit_min", v.coerceAtLeast(0)).apply()
 
-    var fullVersionUnlocked: Boolean
-        get() = sp.getBoolean("full_version_unlocked", false)
-        set(v) = sp.edit().putBoolean("full_version_unlocked", v).apply()
+    var bazaarPurchaseData: String
+        get() = sp.getString("bazaar_purchase_data", "") ?: ""
+        set(v) = sp.edit().putString("bazaar_purchase_data", v).apply()
 
-    var purchaseSource: String
-        get() = sp.getString("purchase_source", "") ?: ""
-        set(v) = sp.edit().putString("purchase_source", v).apply()
+    var bazaarPurchaseSignature: String
+        get() = sp.getString("bazaar_purchase_signature", "") ?: ""
+        set(v) = sp.edit().putString("bazaar_purchase_signature", v).apply()
+
+    // Strictly honored only when BuildConfig.DEBUG == true
+    var debugPreviewUnlocked: Boolean
+        get() = sp.getBoolean("debug_preview_unlocked", false)
+        set(v) = sp.edit().putBoolean("debug_preview_unlocked", v).apply()
+
+    var screenTimeSessionStartMs: Long
+        get() = sp.getLong("screen_time_session_start_ms", 0L)
+        set(v) = sp.edit().putLong("screen_time_session_start_ms", v).apply()
+
+    var screenTimeExtraMs: Long
+        get() = sp.getLong("screen_time_extra_ms", 0L)
+        set(v) = sp.edit().putLong("screen_time_extra_ms", v).apply()
 
     fun applyAgeProfile(profile: AgeProfile) {
         val p = profile.preset()

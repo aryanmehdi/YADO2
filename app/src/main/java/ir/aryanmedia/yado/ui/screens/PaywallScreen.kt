@@ -10,16 +10,17 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import ir.aryanmedia.yado.BuildConfig
 import ir.aryanmedia.yado.model.BazaarBillingManager
 import ir.aryanmedia.yado.model.CommercialPolicy
+import ir.aryanmedia.yado.model.ParentGateMath
 import ir.aryanmedia.yado.ui.*
-import java.util.Random
 
 /**
- * Parent-Gated Freemium Paywall screen for YADO 2.
- * Step 1: Lightweight Persian parent math gate so kids never accidentally reach purchase controls.
- * Step 2: Transparent Free vs Full Lifetime Unlock breakdown, Cafe Bazaar checkout,
- *         Phone + Android TV automatic purchase restoration, and a clearly marked Preview Unlock toggle for testing.
+ * Parent-Gated Freemium Paywall screen for YADO 2 (v3.1.0).
+ * - Adult-level math gate (multiplication / 2-digit addition, 4 choices) + 15s cooldown on wrong answer.
+ * - Real Cafe Bazaar AIDL v3 purchase & cross-device restore (Phone + Android TV).
+ * - Preview unlock button is strictly stripped from Release builds (BuildConfig.DEBUG only).
  */
 class PaywallView(
     context: Context,
@@ -28,12 +29,15 @@ class PaywallView(
     private val billing: BazaarBillingManager,
     private val blockedGroupTitle: String?,
     private val bypassParentGate: Boolean,
+    private val onStartPurchase: () -> Unit,
     private val onUnlocked: () -> Unit,
     private val onBack: () -> Unit
 ) : FrameLayout(context) {
 
     private val host: FrameLayout
     private var initialFocusView: View? = null
+    private var gateLockedUntilMs: Long = 0L
+    private var statusTvRef: TextView? = null
 
     init {
         layoutDirection = LAYOUT_DIRECTION_RTL
@@ -49,16 +53,7 @@ class PaywallView(
 
     private fun showParentGate() {
         host.removeAllViews()
-        val rng = Random()
-        val a = 2 + rng.nextInt(5)
-        val b = 2 + rng.nextInt(4)
-        val answer = a + b
-        val choices = linkedSetOf(answer)
-        while (choices.size < 3) {
-            val cand = (answer - 2 + rng.nextInt(5)).coerceAtLeast(1)
-            choices.add(cand)
-        }
-        val shuffled = choices.toList().shuffled(rng)
+        val challenge = ParentGateMath.generate()
 
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -84,7 +79,7 @@ class PaywallView(
                 "بخش مخصوص والدین — باز کردن نسخه کامل"
             }
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(40f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(38f))
             setTextColor(palette.textPrimary)
             gravity = Gravity.CENTER
         }
@@ -93,7 +88,7 @@ class PaywallView(
         })
 
         val prompt = TextView(context).apply {
-            text = "برای ورود والدین، حاصل جمع زیر را انتخاب کنید:   ${QuizPlayView.toPersianDigits(a)} + ${QuizPlayView.toPersianDigits(b)} = ؟"
+            text = "برای ورود والدین، حاصل زیر را انتخاب کنید:   ${QuizPlayView.toPersianDigits(challenge.left)} ${challenge.operatorSymbol} ${QuizPlayView.toPersianDigits(challenge.right)} = ؟"
             typeface = Fonts.koodak
             setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(30f))
             setTextColor(palette.textSecondary)
@@ -109,22 +104,37 @@ class PaywallView(
             layoutDirection = LAYOUT_DIRECTION_RTL
         }
         var firstBtn: View? = null
-        shuffled.forEachIndexed { i, value ->
+        challenge.choices.forEachIndexed { i, value ->
             val btn = ActionPillButton(
                 context, ui, palette,
                 QuizPlayView.toPersianDigits(value),
                 YadoTheme.PASTEL_BLUE
             ) {
-                if (value == answer) {
+                val now = System.currentTimeMillis()
+                if (ParentGateMath.isLockedOut(gateLockedUntilMs, now)) {
+                    val sec = ParentGateMath.remainingLockoutSeconds(gateLockedUntilMs, now)
+                    Toast.makeText(
+                        context,
+                        "لطفاً ${QuizPlayView.toPersianDigits(sec)} ثانیه صبر کنید و دوباره امتحان کنید.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@ActionPillButton
+                }
+                if (value == challenge.answer) {
                     showOfferContent()
                 } else {
-                    Toast.makeText(context, "پاسخ درست نیست، دوباره امتحان کنید.", Toast.LENGTH_SHORT).show()
+                    gateLockedUntilMs = now + ParentGateMath.WRONG_ATTEMPT_LOCKOUT_MS
+                    Toast.makeText(
+                        context,
+                        "پاسخ درست نیست. برای امنیت کودک ۱۵ ثانیه قفل شد.",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     showParentGate()
                 }
             }
             if (firstBtn == null) firstBtn = btn
-            btnRow.addView(btn, LinearLayout.LayoutParams(ui.px(170f), ui.px(78f)).apply {
-                if (i < shuffled.lastIndex) marginEnd = ui.px(18f)
+            btnRow.addView(btn, LinearLayout.LayoutParams(ui.px(150f), ui.px(76f)).apply {
+                if (i < challenge.choices.lastIndex) marginEnd = ui.px(14f)
             })
         }
         root.addView(btnRow, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
@@ -156,7 +166,7 @@ class PaywallView(
         val titleTv = TextView(context).apply {
             text = "نسخه کامل یادو ۲ — یک‌بار خرید، برای همیشه"
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(44f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(42f))
             setTextColor(palette.textPrimary)
             gravity = Gravity.CENTER
         }
@@ -167,12 +177,13 @@ class PaywallView(
         val statusTv = TextView(context).apply {
             text = "وضعیت فعلی: ${billing.statusLabelFa()}"
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(25f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(24f))
             setTextColor(YadoTheme.PASTEL_BLUE)
             gravity = Gravity.CENTER
         }
+        statusTvRef = statusTv
         root.addView(statusTv, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(16f)
+            bottomMargin = ui.px(14f)
         })
 
         // Two-column comparison card (Free vs Full)
@@ -189,7 +200,7 @@ class PaywallView(
                 items = listOf(
                     "۴ دسته محبوب (حیوانات خانگی، میوه‌ها، رنگ‌ها، اعداد ۰ تا ۹)",
                     "۴۶ کارت آموزشی با صدای گوینده و سوال‌بازی",
-                    "۱۰۰٪ آفلاین و بدون تبلیغات"
+                    "۱۰۰٪ آفلاین، بدون اینترنت و بدون تبلیغات"
                 )
             ),
             LinearLayout.LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = ui.px(16f) }
@@ -210,21 +221,21 @@ class PaywallView(
 
         val maxW = ui.px(1240f).coerceAtMost(ui.widthPx - ui.px(100f))
         root.addView(cardsRow, LinearLayout.LayoutParams(maxW, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(18f)
+            bottomMargin = ui.px(14f)
         })
 
         val trustNote = TextView(context).apply {
-            text = "پرداخت امن از طریق کافه‌بازار (${CommercialPolicy.FULL_UNLOCK_SKU}) — بدون اشتراک ماهانه و بدون تمدید خودکار."
+            text = "پرداخت امن درون‌برنامه‌ای کافه‌بازار (${CommercialPolicy.FULL_UNLOCK_SKU}) — بدون اشتراک ماهانه. روی تلویزیون بدون کافه‌بازار می‌توانید با همین حساب روی گوشی بخرید و بعد بازیابی کنید. پشتیبانی: ${CommercialPolicy.SUPPORT_EMAIL}"
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(22f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(20f))
             setTextColor(palette.textSecondary)
             gravity = Gravity.CENTER
         }
         root.addView(trustNote, LinearLayout.LayoutParams(maxW, LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = ui.px(18f)
+            bottomMargin = ui.px(16f)
         })
 
-        // Action buttons
+        // Primary commercial action buttons
         val row1 = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -232,14 +243,17 @@ class PaywallView(
         }
 
         val buyBtn = ActionPillButton(context, ui, palette, "خرید دائمی از کافه‌بازار", YadoTheme.PASTEL_YELLOW) {
-            val res = billing.startLifetimePurchase()
-            Toast.makeText(context, res.messageFa, Toast.LENGTH_LONG).show()
-            if (billing.isFullUnlocked) onUnlocked()
+            onStartPurchase()
         }
         val restoreBtn = ActionPillButton(context, ui, palette, "بازیابی خرید (موبایل و TV)", YadoTheme.PASTEL_BLUE) {
-            val res = billing.restorePurchases()
-            Toast.makeText(context, res.messageFa, Toast.LENGTH_LONG).show()
-            if (billing.isFullUnlocked) onUnlocked()
+            statusTv.text = "در حال استعلام خرید قبلی از کافه‌بازار..."
+            billing.restorePurchases { res ->
+                statusTv.text = "وضعیت فعلی: ${billing.statusLabelFa()}"
+                Toast.makeText(context, res.messageFa, Toast.LENGTH_LONG).show()
+                if (res.success && billing.isFullUnlocked) {
+                    onUnlocked()
+                }
+            }
         }
         row1.addView(buyBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(74f)).apply { marginEnd = ui.px(16f) })
         row1.addView(restoreBtn, LinearLayout.LayoutParams(ui.px(360f), ui.px(74f)))
@@ -253,29 +267,37 @@ class PaywallView(
             layoutDirection = LAYOUT_DIRECTION_RTL
         }
 
-        val previewLabel = if (billing.isFullUnlocked) {
-            "بازگشت به حالت رایگان (قفل کردن برای تست)"
-        } else {
-            "فعال‌سازی پیش‌نمایش نسخه کامل (برای تست یادو ۲)"
+        // STRICTLY DEBUG-ONLY: never exists in Release APK
+        if (BuildConfig.DEBUG) {
+            val previewLabel = if (billing.isFullUnlocked) {
+                "[DEBUG] بازگشت به حالت رایگان"
+            } else {
+                "[DEBUG] پیش‌نمایش نسخه کامل"
+            }
+            val previewBtn = ActionPillButton(context, ui, palette, previewLabel, YadoTheme.PASTEL_MINT) {
+                val next = !billing.isFullUnlocked
+                billing.setPreviewUnlocked(next)
+                val msg = if (next) "حالت پیش‌نمایش Debug فعال شد." else "حالت رایگان فعال شد."
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                onUnlocked()
+            }
+            row2.addView(previewBtn, LinearLayout.LayoutParams(ui.px(420f), ui.px(66f)).apply { marginEnd = ui.px(16f) })
         }
-        val previewBtn = ActionPillButton(context, ui, palette, previewLabel, YadoTheme.PASTEL_MINT) {
-            val next = !billing.isFullUnlocked
-            billing.setPreviewUnlocked(next)
-            val msg = if (next) "نسخه کامل در حالت پیش‌نمایش باز شد (همه ۴۰ دسته در دسترس است)." else "حالت نسخه رایگان فعال شد (۴ دسته باز، ۳۶ دسته قفل)."
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-            onUnlocked()
-        }
+
         val closeBtn = ActionPillButton(context, ui, palette, "بازگشت", palette.surfaceAlt) {
             onBack()
         }
-        row2.addView(previewBtn, LinearLayout.LayoutParams(ui.px(510f), ui.px(68f)).apply { marginEnd = ui.px(16f) })
-        row2.addView(closeBtn, LinearLayout.LayoutParams(ui.px(210f), ui.px(68f)))
+        row2.addView(closeBtn, LinearLayout.LayoutParams(ui.px(240f), ui.px(66f)))
         root.addView(row2, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
 
         scroll.addView(root, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         host.addView(scroll, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        initialFocusView = previewBtn
-        previewBtn.post { previewBtn.requestFocus() }
+        initialFocusView = buyBtn
+        buyBtn.post { buyBtn.requestFocus() }
+    }
+
+    fun refreshStatus() {
+        statusTvRef?.text = "وضعیت فعلی: ${billing.statusLabelFa()}"
     }
 
     private fun buildTierBox(title: String, accent: Int, items: List<String>): View {
@@ -291,7 +313,7 @@ class PaywallView(
         val h = TextView(context).apply {
             text = title
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(29f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(28f))
             setTextColor(palette.textPrimary)
             gravity = Gravity.RIGHT
         }
@@ -302,7 +324,7 @@ class PaywallView(
             val tv = TextView(context).apply {
                 text = "✓  $line"
                 typeface = Fonts.koodak
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(23f))
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(22f))
                 setTextColor(palette.textSecondary)
                 gravity = Gravity.RIGHT
             }

@@ -1,9 +1,22 @@
-name: Build & Test YADO 2 APK
+name: Build, Test & Release YADO 2 APK
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+    inputs:
+      require_release_signing:
+        description: 'Fail build if official release keystore secrets are missing (Cafe Bazaar store build)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -23,15 +36,22 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Decode release keystore (optional)
+      - name: Decode release keystore & enforce signing policy
         env:
           YADO_KEYSTORE_BASE64: ${{ secrets.YADO_KEYSTORE_BASE64 }}
+          REQUIRE_SIGNING_INPUT: ${{ inputs.require_release_signing }}
         run: |
           if [ -n "$YADO_KEYSTORE_BASE64" ]; then
             echo "$YADO_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yado-release.jks"
             echo "YADO_KEYSTORE_PATH=$RUNNER_TEMP/yado-release.jks" >> "$GITHUB_ENV"
+            echo "HAS_RELEASE_KEYSTORE=true" >> "$GITHUB_ENV"
           else
-            echo "No release keystore secret configured; Gradle will use debug signing fallback."
+            echo "HAS_RELEASE_KEYSTORE=false" >> "$GITHUB_ENV"
+            if [ "$REQUIRE_SIGNING_INPUT" = "true" ] || [[ "${GITHUB_REF_NAME}" == store-* ]]; then
+              echo "::error::Missing official release keystore secrets (YADO_KEYSTORE_BASE64). Refusing to produce a store build without release signing."
+              exit 1
+            fi
+            echo "::warning::Official release keystore secret not configured; Release APK will remain unsigned (never silently debug-signed)."
           fi
 
       - name: Run Unit Tests & Build APKs
@@ -39,16 +59,34 @@ jobs:
           YADO_KEYSTORE_PASSWORD: ${{ secrets.YADO_KEYSTORE_PASSWORD }}
           YADO_KEY_ALIAS: ${{ secrets.YADO_KEY_ALIAS }}
           YADO_KEY_PASSWORD: ${{ secrets.YADO_KEY_PASSWORD }}
-        run: gradle testDebugUnitTest assembleDebug assembleRelease --no-daemon
+          YADO_BAZAAR_RSA_PUBLIC_KEY: ${{ secrets.YADO_BAZAAR_RSA_PUBLIC_KEY }}
+        run: |
+          gradle testDebugUnitTest assembleDebug assembleRelease --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/YADO2-v3.1.0-debug.apk
+          if [ "$HAS_RELEASE_KEYSTORE" = "true" ] && [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk dist/YADO2-v3.1.0-release-signed.apk
+          elif [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/YADO2-v3.1.0-release-unsigned.apk
+          fi
+          ls -lh dist/
 
       - name: Upload YADO 2 Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: yado2-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: yado2-v3.1.0-debug-apk
+          path: dist/YADO2-v3.1.0-debug.apk
 
       - name: Upload YADO 2 Release APK
+        if: hashFiles('dist/YADO2-v3.1.0-release-*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: yado2-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          name: yado2-v3.1.0-release-apk
+          path: dist/YADO2-v3.1.0-release-*.apk
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.apk             --title "یادو ۲ — نسخه ${GITHUB_REF_NAME}"             --notes "نسخه ارتقایافته بر اساس ممیزی فنی شورای تخصصی: پرداخت واقعی کافه‌بازار (AIDL v3 + تایید امضای RSA-SHA1 + بازیابی خودکار خرید)، حذف دکمه پیش‌نمایش از نسخه Release، فعال‌سازی واقعی R8، دروازه والدین بزرگسال با قفل ۱۵ ثانیه‌ای، و تایمر پایدار زمان بازی."             --latest || gh release upload "${GITHUB_REF_NAME}" dist/*.apk --clobber
