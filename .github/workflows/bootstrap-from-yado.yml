@@ -1,0 +1,30 @@
+name: Bootstrap YADO2 from YADO
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/bootstrap-from-yado.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout YADO2
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Clone YADO (read-only) and copy assets & source
+        run: |
+          git clone --depth 1 https://github.com/aryanmehdi/YADO.git /tmp/yado_src
+          rm -rf /tmp/yado_src/.git /tmp/yado_src/.github
+          cp -a /tmp/yado_src/. .
+          git config user.name "YADO2 Bootstrap Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: import base codebase and 1,932 media assets from aryanmehdi/YADO v2.8.2" || true
+          git push origin main
