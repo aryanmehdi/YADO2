@@ -125,9 +125,7 @@ class AboutPrivacyView(
             FaIcons.QUESTION_CIRCLE,
             YadoTheme.PASTEL_PEACH,
             "ناشر و پشتیبانی والدین",
-            "ناشر: ${CommercialPolicy.PUBLISHER_FA} (${CommercialPolicy.PUBLISHER_EN}) — نسخه ${CommercialPolicy.APP_VERSION_DISPLAY}
-ایمیل پشتیبانی: ${CommercialPolicy.SUPPORT_EMAIL}
-وب‌سایت: ${CommercialPolicy.SUPPORT_WEBSITE}"
+            "ناشر: ${CommercialPolicy.PUBLISHER_FA} (${CommercialPolicy.PUBLISHER_EN}) — نسخه ${CommercialPolicy.APP_VERSION_DISPLAY}\nایمیل پشتیبانی: ${CommercialPolicy.SUPPORT_EMAIL}\nوب‌سایت: ${CommercialPolicy.SUPPORT_WEBSITE}"
         )
 
         closeBtn = ActionPillButton(context, ui, palette, "بازگشت", YadoTheme.PASTEL_BLUE) {

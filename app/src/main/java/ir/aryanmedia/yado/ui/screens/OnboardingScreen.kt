@@ -284,7 +284,7 @@ class OnboardingView(
                 title = profile.title,
                 subtitle = profile.shortSubtitle,
                 accentColor = accents[idx % accents.size],
-                isSelectedCard = (profile == selectedProfile)
+                chosen = (profile == selectedProfile)
             ) {
                 selectedProfile = profile
                 cards.forEachIndexed { j, cardView ->
