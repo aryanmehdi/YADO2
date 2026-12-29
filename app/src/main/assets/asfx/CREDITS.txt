@@ -1,0 +1,312 @@
+YADO (یادو) Animal Sound Effects — Source & License Attribution
+================================================================
+NOTE: Most clips are CC0 / Public Domain / CC BY / CC BY-SA / Mixkit Free.
+Clips explicitly approved for personal/educational use are marked
+[PERSONAL/NON-COMMERCIAL ONLY] or [PERSONAL/EDUCATIONAL ONLY] and must
+be replaced before any commercial or public store distribution.
+
+- animals_birds_00.ogg (گنجشک): File:Passer domesticus - House Sparrow - XC86749.ogg
+  License: CC BY-SA 3.0 | Author: Jonathon Jongsma
+  Source: https://commons.wikimedia.org/wiki/File:Passer_domesticus_-_House_Sparrow_-_XC86749.ogg
+- animals_birds_01.ogg (کلاغ): File:Corvus brachyrhynchos call.ogg
+  License: Public domain | Author: United States Geological Survey
+  Source: https://commons.wikimedia.org/wiki/File:Corvus_brachyrhynchos_call.ogg
+- animals_birds_02.ogg (کبوتر): File:Columba livia - Rock Dove XC539061.mp3
+  License: CC BY-SA 4.0 | Author: Marie-Lan Taÿ Pamart
+  Source: https://commons.wikimedia.org/wiki/File:Columba_livia_-_Rock_Dove_XC539061.mp3
+- animals_birds_03.ogg (جغد): File:Strix aluco male.oga
+  License: CC BY-SA 4.0 | Author: Vianney Bajart
+  Source: https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga
+- animals_birds_04.ogg (عقاب): File:Haliaeetus leucogaster - White-bellied Sea Eagle XC492979.mp3
+  License: CC BY-SA 4.0 | Author: Manoj Karingamadathil
+  Source: https://commons.wikimedia.org/wiki/File:Haliaeetus_leucogaster_-_White-bellied_Sea_Eagle_XC492979.mp3
+- animals_birds_05.ogg (طاووس): File:MalePeacockCall.ogg
+  License: CC BY-SA 3.0 | Author: Perlscrypt
+  Source: https://commons.wikimedia.org/wiki/File:MalePeacockCall.ogg
+- animals_birds_06.ogg (فلامینگو): File:Phoenicopterus roseus - Greater Flamingo XC432217.mp3
+  License: CC BY-SA 4.0 | Author: Joost van Bruggen
+  Source: https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3
+- animals_birds_07.ogg (لک‌لک): File:Ciconia ciconia bill-clattering.ogg
+  License: CC BY-SA 3.0 | Author: felix.blume
+  Source: https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg
+- animals_birds_08.ogg (دارکوب): File:Dendrocopos major - Great Spotted Woodpecker XC542957.mp3
+  License: CC BY-SA 4.0 | Author: Benoît Van Hecke
+  Source: https://commons.wikimedia.org/wiki/File:Dendrocopos_major_-_Great_Spotted_Woodpecker_XC542957.mp3
+- animals_birds_09.ogg (پرستو): File:Hirundo rustica - Barn Swallow - XC83449.ogg
+  License: CC BY-SA 3.0 | Author: Jonathon Jongsma
+  Source: https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-_Barn_Swallow_-_XC83449.ogg
+- animals_birds_10.ogg (پلیکان): File:Great White Pelican (Pelecanus onocrotalus) sounds.ogg
+  License: CC BY 4.0 | Author: Marco Dragonetti
+  Source: https://commons.wikimedia.org/wiki/File:Great_White_Pelican_(Pelecanus_onocrotalus)_sounds.ogg
+- animals_birds_11.ogg (توکان): File:Toco Toucan call (Ramphastos toco).ogg
+  License: CC BY 4.0 | Author: Fabrício Grigolin
+  Source: https://commons.wikimedia.org/wiki/File:Toco_Toucan_call_(Ramphastos_toco).ogg
+- animals_birds_12.ogg (شاهین): File:Peregrine falcon call recorded in February 2010 at Yana, Karnataka.wav
+  License: CC BY-SA 4.0 | Author: Sharadapte
+  Source: https://commons.wikimedia.org/wiki/File:Peregrine_falcon_call_recorded_in_February_2010_at_Yana,_Karnataka.wav
+- animals_birds_13.ogg (کرکس): BBC NHU NHU05051058: Vulture calls
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05051058
+- animals_birds_14.ogg (مرغ مگس‌خوار): File:Adelomyia melanogenys - Speckled Hummingbird XC250444.mp3
+  License: CC BY-SA 4.0 | Author: Niels Krabbe
+  Source: https://commons.wikimedia.org/wiki/File:Adelomyia_melanogenys_-_Speckled_Hummingbird_XC250444.mp3
+- animals_birds_15.ogg (هدهد): File:Upupa epops.ogg
+  License: CC BY-SA 3.0 | Author: Vladimir Yu. Arkhipov, Arkhivov
+  Source: https://commons.wikimedia.org/wiki/File:Upupa_epops.ogg
+- animals_birds_16.ogg (حواصیل): BBC NHU NHU05091056: Grey Heron arrival call
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05091056
+- animals_birds_17.ogg (مرغ دریایی): File:XC707075 - European Herring Gull - Larus argentatus.mp3
+  License: CC0 | Author: Sonothèque ADVL
+  Source: https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3
+- animals_birds_18.ogg (بلبل): File:Luscinia megarhynchos - Common Nightingale XC130814.mp3
+  License: CC BY-SA 4.0 | Author: Sander Pieterse
+  Source: https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_Nightingale_XC130814.mp3
+- animals_birds_19.ogg (قرقاول): File:Phasianus colchicus.ogg
+  License: Public domain | Author: Unknown authorUnknown author
+  Source: https://commons.wikimedia.org/wiki/File:Phasianus_colchicus.ogg
+- animals_dino_00.ogg (تی‌رکس): T-Rex Roar (SFX) (SoundBible #1552)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1552-T-Rex-Roar.html
+- animals_dino_01.ogg (تریسراتوپس): Dinosaur (SFX for Triceratops) (SoundBible #1711)
+  License: Public domain | Author: SoundBible
+  Source: https://soundbible.com/1711-Dinosaur.html
+- animals_dino_02.ogg (براکیوسوروس): Dinosaur Footstep (SFX for Brachiosaurus) (SoundBible #164)
+  License: Personal Use Only [PERSONAL/NON-COMMERCIAL ONLY] | Author: SoundBible
+  Source: https://soundbible.com/164-Dinosaur-Footstep.html
+- animals_dino_03.ogg (استگوسوروس): Dragon Roaring (SFX for Stegosaurus) (SoundBible #543)
+  License: Attribution 3.0 | Author: SoundBible
+  Source: https://soundbible.com/543-Dragon-Roaring.html
+- animals_dino_04.ogg (پتروداکتیل): Pterodactyl Screech (SFX) (SoundBible #1860)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1860-Pterodactyl-Screech.html
+- animals_dino_05.ogg (آنکیلوسوروس): Mixkit SFX #1976: Dinosaur monster roar (for Ankylosaurus)
+  License: Mixkit Sound Effects Free License | Author: Mixkit
+  Source: https://mixkit.co/free-sound-effects/roar/
+- animals_dino_06.ogg (ولوسیراپتور): Velociraptor Call (SFX) (SoundBible #1373)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1373-Velociraptor-Call.html
+- animals_dino_07.ogg (اسپینوسوروس): Dinosaur Roar (SFX for Spinosaurus) (SoundBible #1165)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1165-Dinosaur-Roar.html
+- animals_dino_08.ogg (دیپلودوکوس): Mixkit SFX #1972: Giant monster roar (for Diplodocus)
+  License: Mixkit Sound Effects Free License | Author: Mixkit
+  Source: https://mixkit.co/free-sound-effects/roar/
+- animals_dino_09.ogg (پاراسورولوفوس): Tyrannosaurus Rex bellow (SFX for Parasaurolophus) (SoundBible #1319)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1319-Tyrannosaurus-Rex.html
+- animals_dino_10.ogg (ایگوانودون): Mixkit SFX #1977: Fantasy monster grunt (for Iguanodon)
+  License: Mixkit Sound Effects Free License | Author: Mixkit
+  Source: https://mixkit.co/free-sound-effects/roar/
+- animals_dino_11.ogg (پلیزیوسوروس): Mixkit SFX #1737: Wild beast roar echo (for Plesiosaurus)
+  License: Mixkit Sound Effects Free License | Author: Mixkit
+  Source: https://mixkit.co/free-sound-effects/roar/
+- animals_dino_12.ogg (موساسوروس): Alligator Crocodile Growl (SFX for Mosasaurus) (SoundBible #560)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/560-Alligator-Crocodile-Growl.html
+- animals_dino_13.ogg (آلوسوروس): Tyrannosaurus Rex Roar (SFX for Allosaurus) (SoundBible #1748)
+  License: Public Domain | Author: SoundBible
+  Source: https://soundbible.com/1748-Tyrannosaurus-Rex-Roar.html
+- animals_dino_14.ogg (کارنوتوروس): Tyrannosaurus Rex Growl (SFX for Carnotaurus) (SoundBible #1782)
+  License: Public Domain | Author: SoundBible
+  Source: https://soundbible.com/1782-Tyrannosaurus-Rex-.html
+- animals_dino_15.ogg (پاکی‌سفالوسوروس): Mixkit SFX #1727: Angry dragon roar echo (for Pachycephalosaurus)
+  License: Mixkit Sound Effects Free License | Author: Mixkit
+  Source: https://mixkit.co/free-sound-effects/roar/
+- animals_dino_16.ogg (دیلوفوسوروس): Raptor Call (SFX for Dilophosaurus) (SoundBible #1372)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1372-Raptor-Call.html
+- animals_dino_17.ogg (آرکئوپتریکس): Pterodactyl Call (SFX for Archaeopteryx) (SoundBible #1242)
+  License: CC BY-NC 3.0 [PERSONAL/NON-COMMERCIAL ONLY] | Author: SoundBible
+  Source: https://soundbible.com/1242-Pterodactyl.html
+- animals_farm_00.ogg (گاو): File:Single Cow Moo.ogg
+  License: CC0 | Author: Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg
+- animals_farm_01.ogg (گوسفند): File:Sheep bleating.ogg
+  License: Public domain | Author: earthcalling
+  Source: https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg
+- animals_farm_02.ogg (اسب): File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga
+  License: CC BY 4.0 | Author: Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M
+  Source: https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga
+- animals_farm_03.ogg (مرغ): File:Hens leaving coop.ogg
+  License: Public domain | Author: alys
+  Source: https://commons.wikimedia.org/wiki/File:Hens_leaving_coop.ogg
+- animals_farm_04.ogg (خروس): File:Rooster crowing.ogg
+  License: CC BY-SA 4.0 | Author: Filo gèn'
+  Source: https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg
+- animals_farm_05.ogg (جوجه): Chick that chirp (BigSoundBank #0672)
+  License: CC0 | Author: Joseph SARDIN (BigSoundBank)
+  Source: https://bigsoundbank.com/chick-that-chirp-s0672.html
+- animals_farm_06.ogg (بز): File:Herd of goats bleating.ogg
+  License: Public domain | Author: stephan
+  Source: https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg
+- animals_farm_07.ogg (الاغ): File:157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav
+  License: CC0 | Author: felix-blume
+  Source: https://commons.wikimedia.org/wiki/File:157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav
+- animals_farm_08.ogg (بوقلمون): Turkey Gobble (SoundBible #1315)
+  License: CC BY-NC 3.0 [PERSONAL/NON-COMMERCIAL ONLY] | Author: nwtf.org (via SoundBible)
+  Source: https://soundbible.com/1315-Turkey-Gobble.html
+- animals_farm_09.ogg (غاز): File:Geese Honking (distant).ogg
+  License: Public domain | Author: U.S. Fish and Wildlife Service
+  Source: https://commons.wikimedia.org/wiki/File:Geese_Honking_(distant).ogg
+- animals_farm_10.ogg (گاومیش): Bison (Yellowstone NPS, substitute for Water Buffalo) (SoundBible #918)
+  License: Public Domain | Author: Yellowstone NPS (via SoundBible)
+  Source: https://soundbible.com/918-Bison.html
+- animals_farm_12.ogg (کبک): File:Rufous-throated Partridge.ogg
+  License: CC BY-SA 4.0 | Author: Iamsalin
+  Source: https://commons.wikimedia.org/wiki/File:Rufous-throated_Partridge.ogg
+- animals_farm_13.ogg (بلدرچین): File:Common Quail (Coturnix coturnix) (W1CDR0001390 BD1).ogg
+  License: CC BY-SA 4.0 | Author: Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Common_Quail_(Coturnix_coturnix)_(W1CDR0001390_BD1).ogg
+- animals_forest_00.ogg (خرس): File:Bear growl.ogg
+  License: CC BY 3.0 | Author: Shizhao
+  Source: https://commons.wikimedia.org/wiki/File:Bear_growl.ogg
+- animals_forest_01.ogg (گرگ): File:Wolf howls.ogg
+  License: Public domain | Author: See source
+  Source: https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+- animals_forest_02.ogg (روباه): BBC NHU NHU05079185: Red Fox (Vulpes vulpes) vixen barking
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05079185
+- animals_forest_03.ogg (گراز وحشی): File:Boar.Grwls(1).ogg
+  License: CC BY-SA 4.0 | Author: GrWolf1129
+  Source: https://commons.wikimedia.org/wiki/File:Boar.Grwls(1).ogg
+- animals_forest_04.ogg (سنجاب): File:A three-striped palm squirrel (Funambulus palmarum) chirping 16January2015.oga
+  License: CC BY-SA 4.0 | Author: Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/Category:Audio_files_of_animal_sounds
+- animals_forest_05.ogg (جوجه‌تیغی): BBC NHU NHU05079054: Hedgehog snorting
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05079054
+- animals_forest_06.ogg (راکون): Raccoon (SoundBible #1853)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/1853-Raccoon.html
+- animals_forest_07.ogg (راسو): BBC NHU NHU05034137: Weasel squeaking in defence
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05034137
+- animals_forest_08.ogg (پاندا): File:Giant panda twittering.ogg
+  License: Public domain | Author: Wikimedia Commons contributor (Public domain)
+  Source: https://commons.wikimedia.org/wiki/File:Giant_panda_twittering.ogg
+- animals_forest_09.ogg (کوالا): File:Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001.ogv
+  License: CC BY 2.5 | Author: Charlton B, Ellis W, McKinnon A, Brumm J, Nilsson K, Fitch W
+  Source: https://commons.wikimedia.org/wiki/File:Perception-of-Male-Caller-Identity-in-Koalas-(Phascolarctos-cinereus)-Acoustic-Analysis-and-pone.0020329.s001.ogv
+- animals_forest_11.ogg (لیمور): File:Red Ruffed Lemurs.ogg
+  License: CC BY-SA 3.0 | Author: Saberswordsmen1
+  Source: https://commons.wikimedia.org/wiki/File:Red_Ruffed_Lemurs.ogg
+- animals_forest_13.ogg (گوزن): File:Hirsch roehrt.ogg
+  License: CC BY-SA 3.0 | Author: Jugrü
+  Source: https://commons.wikimedia.org/wiki/File:Hirsch_roehrt.ogg
+- animals_insects_01.ogg (زنبور عسل): File:Bee buzzing sound (animal noises).opus
+  License: CC BY 3.0 | Author: Free Sounds Library User Spanac
+  Source: https://commons.wikimedia.org/wiki/File:Bee_buzzing_sound_(animal_noises).opus
+- animals_insects_06.ogg (ملخ): File:BioAcoustica 404-17 Chorthippus binotatus 469 .flac
+  License: CC BY 3.0 | Author: Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:BioAcoustica_404-17_Chorthippus_binotatus_469_.flac
+- animals_insects_08.ogg (مگس): Fly Buzzing (SoundBible #396)
+  License: CC BY 3.0 | Author: Mike Koenig (SoundBible)
+  Source: https://soundbible.com/396-Fly-Buzzing.html
+- animals_insects_09.ogg (پشه): File:Komar.flac
+  License: CC BY-SA 4.0 | Author: Muczek123
+  Source: https://commons.wikimedia.org/wiki/File:Komar.flac
+- animals_insects_14.ogg (جیرجیرک): File:Cricket Gryllus bimaculatus Chirps.oga
+  License: CC BY-SA 4.0 | Author: Rickjpelleg
+  Source: https://commons.wikimedia.org/wiki/File:Cricket_Gryllus_bimaculatus_Chirps.oga
+- animals_insects_15.ogg (زنبور قرمز): Wasp (SoundBible #980)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/980-Wasp.html
+- animals_insects_17.ogg (شاپرک): BBC NHU NHU05095197: Death's-head Hawk Moth squeaks
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05095197
+- animals_pets_00.ogg (سگ): File:Bark Huayra.ogg
+  License: CC BY-SA 3.0 | Author: redpanal.org
+  Source: https://commons.wikimedia.org/wiki/File:Bark_Huayra.ogg
+- animals_pets_01.ogg (گربه): File:Meow.ogg
+  License: CC BY-SA 3.0 | Author: The original uploader was Dcrosby at English Wikipedia.
+  Source: https://commons.wikimedia.org/wiki/File:Meow.ogg
+- animals_pets_04.ogg (طوطی): File:Scarlet macaw 01.wav
+  License: CC BY-SA 4.0 | Author: Ganesh Mohan T
+  Source: https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav
+- animals_pets_05.ogg (قناری): File:Long-range-Order-in-Canary-Song-pcbi.1003052.s001.oga
+  License: CC BY 2.5 | Author: Markowitz J, Ivie E, Kligler L, Gardner T
+  Source: https://commons.wikimedia.org/wiki/File:Long-range-Order-in-Canary-Song-pcbi.1003052.s001.oga
+- animals_pets_06.ogg (همستر): Guinea Pig (substitute for Hamster) (SoundBible #2144)
+  License: CC BY 3.0 | Author: SoundBible
+  Source: https://soundbible.com/2144-Guinea-Pig.html
+- animals_pets_07.ogg (مرغ عشق): File:Budgerigar chirping.ogg
+  License: Public domain | Author: mary905
+  Source: https://commons.wikimedia.org/wiki/File:Budgerigar_chirping.ogg
+- animals_pets_08.ogg (لاک‌پشت خانگی): BBC NHU NHU05099045: Leopard Tortoise eating cactus & hissing
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05099045
+- animals_pets_09.ogg (عروس هلندی): File:Nymphicus hollandicus call.ogg
+  License: CC BY-SA 3.0 | Author: ZooFari
+  Source: https://commons.wikimedia.org/wiki/File:Nymphicus_hollandicus_call.ogg
+- animals_pets_10.ogg (کاسکو): File:Psittacus erithacus making some noise.ogg
+  License: CC BY 3.0 | Author: Amada44
+  Source: https://commons.wikimedia.org/wiki/File:Psittacus_erithacus_making_some_noise.ogg
+- animals_pets_11.ogg (فنچ): File:Taeniopygia guttata song - pone.0025506.s001.oga
+  License: CC BY 2.5 | Author: Blättler F, Hahnloser R
+  Source: https://commons.wikimedia.org/wiki/File:Taeniopygia_guttata_song_-_pone.0025506.s001.oga
+- animals_sea_01.ogg (دلفین): File:161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav
+  License: CC0 | Author: The user Felix.Blume
+
+https://freesound.org/people/felix.blume/
+  Source: https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav
+- animals_sea_02.ogg (نهنگ): BBC NHU NHU10219973: Humpback Whale song
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU10219973
+- animals_sea_04.ogg (خرچنگ): BBC NHU NHU05078135: Crab scuttling across sand
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05078135
+- animals_sea_06.ogg (لاک‌پشت دریایی): File:Dermochelys coriacea 001.ogg (Leatherback sea turtle)
+  License: CC BY 2.5 | Author: Philippe Kurlapski (Wikimedia Commons)
+  Source: https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_001.ogg
+- animals_sea_14.ogg (ماهی بادکنکی): BBC NHU NHU05010054: Pufferfish (Tetraodon cutcutia) calls
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05010054
+- animals_sea_17.ogg (مارماهی): BBC NHU NHU05004117: Electric Eel pulses
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05004117
+- animals_wild_00.ogg (شیر): File:Lion Mad.ogg
+  License: CC BY-SA 4.0 | Author: Bilberryerer
+  Source: https://commons.wikimedia.org/wiki/File:Lion_Mad.ogg
+- animals_wild_01.ogg (فیل): File:Elephant voice - trumpeting.ogg
+  License: CC0 | Author: தகவலுழவன்
+  Source: https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg
+- animals_wild_02.ogg (زرافه): File:Giraffe Hum.oga
+  License: CC BY-SA 4.0 | Author: Anton Baotic, Florian Sicks and Angela S. Stoeger
+  Source: https://commons.wikimedia.org/wiki/File:Giraffe_Hum.oga
+- animals_wild_03.ogg (میمون): Gibbon Monkey (SoundBible #2145)
+  License: CC BY 3.0 | Author: Daniel Simon (via SoundBible)
+  Source: https://soundbible.com/2145-Gibbon-Monkey.html
+- animals_wild_04.ogg (گورخر): File:Grévys zebra (Sound Effects).ogg
+  License: CC BY-SA 4.0 | Author: DiegoC472
+  Source: https://commons.wikimedia.org/wiki/File:Gr%C3%A9vys_zebra_(Sound_Effects).ogg
+- animals_wild_05.ogg (ببر): File:439280 schots angry-tiger.wav
+  License: CC0 | Author: schots
+  Source: https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav
+- animals_wild_06.ogg (پلنگ): Jaguar (user-approved substitute for Leopard) (SoundBible #1130)
+  License: Personal Use Only [PERSONAL/NON-COMMERCIAL ONLY] | Author: SoundBible
+  Source: https://soundbible.com/1130-Jaguar.html
+- animals_wild_07.ogg (کرگدن): BBC NHU NHU05102195: Black Rhinoceros grunting roar
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU05102195
+- animals_wild_08.ogg (اسب آبی): Hippos In A River (SoundBible #225)
+  License: Personal Use Only [PERSONAL/NON-COMMERCIAL ONLY] | Author: SoundBible
+  Source: https://soundbible.com/225-Hippos-In-A-River.html
+- animals_wild_09.ogg (کانگورو): BBC NHU NHU9679424: Kangaroo grunts
+  License: BBC RemArc License [PERSONAL/EDUCATIONAL ONLY] | Author: BBC Natural History Unit / BBC Sound Effects
+  Source: https://sound-effects.bbcrewind.co.uk/search?q=NHU9679424
+- animals_wild_10.ogg (یوز ایرانی): File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga
+  License: CC BY 4.0 | Author: Smirnova D, Volodin I, Demina T, Volodina E
+  Source: https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga
+- animals_wild_11.ogg (کفتار): File:Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S7.oga
+  License: CC BY 2.0 | Author: Mathevon N, Koralek A, Weldele M, Glickman S, Theunissen F
+  Source: https://commons.wikimedia.org/wiki/File:Giggling_call_of_a_spotted_hyena_(Crocuta_crocuta)_-_1472-6785-10-9-S7.oga
+- animals_wild_12.ogg (گوریل): Gorilla (SoundBible #1149)
+  License: Public domain | Author: SoundBible
+  Source: https://soundbible.com/1149-Gorilla.html
+- animals_wild_13.ogg (بوفالو): File:Bison.ogg
+  License: Public domain | Author: National Park Service
+  Source: https://commons.wikimedia.org/wiki/File:Bison.ogg
+- animals_wild_14.ogg (آهو): File:Fallow Deer (Dama dama) (W1CDR0001444 BD17).ogg (close relative for Gazelle/آهو)
+  License: CC BY-SA 4.0 | Author: Wikimedia Commons
+  Source: https://commons.wikimedia.org/wiki/File:Fallow_Deer_(Dama_dama)_(W1CDR0001444_BD17).ogg

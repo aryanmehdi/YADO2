@@ -1,0 +1,4939 @@
+{
+  "phrases": {
+    "welcome": "v/phrase_welcome.ogg",
+    "goodbye": "v/phrase_goodbye.ogg",
+    "quiz_menu": "v/phrase_quiz_menu.ogg",
+    "see_and_hear": "v/phrase_see_and_hear.ogg",
+    "welcomePool": [
+      "v/phrase_welcome.ogg",
+      "v/phrase_welcome_1.ogg",
+      "v/phrase_welcome_2.ogg",
+      "v/phrase_welcome_3.ogg",
+      "v/phrase_welcome_4.ogg",
+      "v/phrase_welcome_5.ogg",
+      "v/phrase_welcome_6.ogg",
+      "v/phrase_welcome_7.ogg",
+      "v/phrase_welcome_8.ogg",
+      "v/phrase_welcome_9.ogg",
+      "v/phrase_welcome_10.ogg",
+      "v/phrase_welcome_11.ogg",
+      "v/phrase_welcome_12.ogg",
+      "v/phrase_welcome_13.ogg",
+      "v/phrase_welcome_14.ogg",
+      "v/phrase_welcome_15.ogg"
+    ],
+    "goodbyePool": [
+      "v/phrase_goodbye.ogg",
+      "v/phrase_goodbye_1.ogg",
+      "v/phrase_goodbye_2.ogg",
+      "v/phrase_goodbye_3.ogg",
+      "v/phrase_goodbye_4.ogg",
+      "v/phrase_goodbye_5.ogg",
+      "v/phrase_goodbye_6.ogg",
+      "v/phrase_goodbye_7.ogg",
+      "v/phrase_goodbye_8.ogg",
+      "v/phrase_goodbye_9.ogg",
+      "v/phrase_goodbye_10.ogg",
+      "v/phrase_goodbye_11.ogg",
+      "v/phrase_goodbye_12.ogg",
+      "v/phrase_goodbye_13.ogg",
+      "v/phrase_goodbye_14.ogg",
+      "v/phrase_goodbye_15.ogg"
+    ],
+    "seeAndHearPool": [
+      "v/phrase_see_and_hear.ogg",
+      "v/phrase_see_and_hear_1.ogg",
+      "v/phrase_see_and_hear_2.ogg",
+      "v/phrase_see_and_hear_3.ogg",
+      "v/phrase_see_and_hear_4.ogg",
+      "v/phrase_see_and_hear_5.ogg",
+      "v/phrase_see_and_hear_6.ogg",
+      "v/phrase_see_and_hear_7.ogg",
+      "v/phrase_see_and_hear_8.ogg",
+      "v/phrase_see_and_hear_9.ogg",
+      "v/phrase_see_and_hear_10.ogg",
+      "v/phrase_see_and_hear_11.ogg",
+      "v/phrase_see_and_hear_12.ogg",
+      "v/phrase_see_and_hear_13.ogg",
+      "v/phrase_see_and_hear_14.ogg",
+      "v/phrase_see_and_hear_15.ogg"
+    ],
+    "quizCompletePool": [
+      "v/qd_0.ogg",
+      "v/qd_1.ogg",
+      "v/qd_2.ogg",
+      "v/qd_3.ogg",
+      "v/qd_4.ogg",
+      "v/qd_5.ogg",
+      "v/qd_6.ogg",
+      "v/qd_7.ogg",
+      "v/qd_8.ogg",
+      "v/qd_9.ogg",
+      "v/qd_10.ogg",
+      "v/qd_11.ogg",
+      "v/qd_12.ogg",
+      "v/qd_13.ogg",
+      "v/qd_14.ogg"
+    ]
+  },
+  "quizMenuClips": {
+    "qm_animals": "v/qm_animals.ogg",
+    "qm_jobs": "v/qm_jobs.ogg",
+    "qm_shapes": "v/qm_shapes.ogg",
+    "qm_colors": "v/qm_colors.ogg",
+    "qm_plants": "v/qm_plants.ogg",
+    "qm_fruits": "v/qm_fruits.ogg",
+    "qm_veg": "v/qm_veg.ogg",
+    "qm_animals_pets": "v/qm_animals_pets.ogg",
+    "qm_animals_farm": "v/qm_animals_farm.ogg",
+    "qm_animals_wild": "v/qm_animals_wild.ogg",
+    "qm_animals_sea": "v/qm_animals_sea.ogg",
+    "qm_animals_birds": "v/qm_animals_birds.ogg",
+    "qm_animals_insects": "v/qm_animals_insects.ogg",
+    "qm_animals_dino": "v/qm_animals_dino.ogg",
+    "qm_animals_forest": "v/qm_animals_forest.ogg",
+    "qm_level_1": "v/qm_level_1.ogg",
+    "qm_level_2": "v/qm_level_2.ogg",
+    "qm_level_3": "v/qm_level_3.ogg",
+    "qm_level_4": "v/qm_level_4.ogg",
+    "menu_animals": "v/menu_animals.ogg",
+    "menu_plants": "v/menu_plants.ogg",
+    "menu_shapes_colors": "v/menu_shapes_colors.ogg",
+    "qm_shapes_colors": "v/qm_shapes_colors.ogg",
+    "qmode_sound_to_image": "v/qmode_sound_to_image.ogg",
+    "qmode_text_to_image": "v/qmode_text_to_image.ogg",
+    "qmode_job_tools": "v/qmode_job_tools.ogg",
+    "qmode_animal_sound": "v/qmode_animal_sound.ogg",
+    "menu_numbers": "v/menu_numbers.ogg",
+    "menu_alphabet": "v/menu_alphabet.ogg",
+    "qm_numbers": "v/qm_numbers.ogg",
+    "qm_alphabet": "v/qm_alphabet.ogg",
+    "menu_foods": "v/menu_foods.ogg",
+    "qm_foods": "v/qm_foods.ogg",
+    "menu_vehicles": "v/menu_vehicles.ogg",
+    "qm_vehicles": "v/qm_vehicles.ogg",
+    "menu_clothes": "v/menu_clothes.ogg",
+    "qm_clothes": "v/qm_clothes.ogg",
+    "menu_sports": "v/menu_sports.ogg",
+    "qm_sports": "v/qm_sports.ogg",
+    "qmode_sports_tools": "v/qmode_sports_tools.ogg"
+  },
+  "quizQuestions": {
+    "general": [
+      "v/qg_0.ogg",
+      "v/qg_1.ogg",
+      "v/qg_2.ogg",
+      "v/qg_3.ogg",
+      "v/qg_4.ogg",
+      "v/qg_5.ogg",
+      "v/qg_6.ogg",
+      "v/qg_7.ogg",
+      "v/qg_8.ogg",
+      "v/qg_9.ogg",
+      "v/qg_10.ogg",
+      "v/qg_11.ogg",
+      "v/qg_12.ogg",
+      "v/qg_13.ogg",
+      "v/qg_14.ogg",
+      "v/qg_15.ogg",
+      "v/qg_16.ogg",
+      "v/qg_17.ogg",
+      "v/qg_18.ogg",
+      "v/qg_19.ogg",
+      "v/qg_20.ogg",
+      "v/qg_21.ogg",
+      "v/qg_22.ogg",
+      "v/qg_23.ogg"
+    ],
+    "jobs": [
+      "v/qj_0.ogg",
+      "v/qj_1.ogg",
+      "v/qj_2.ogg",
+      "v/qj_3.ogg",
+      "v/qj_4.ogg",
+      "v/qj_5.ogg",
+      "v/qj_6.ogg",
+      "v/qj_7.ogg",
+      "v/qj_8.ogg",
+      "v/qj_9.ogg",
+      "v/qj_10.ogg",
+      "v/qj_11.ogg",
+      "v/qj_12.ogg",
+      "v/qj_13.ogg",
+      "v/qj_14.ogg",
+      "v/qj_15.ogg",
+      "v/qj_16.ogg",
+      "v/qj_17.ogg",
+      "v/qj_18.ogg",
+      "v/qj_19.ogg",
+      "v/qj_20.ogg",
+      "v/qj_21.ogg",
+      "v/qj_22.ogg",
+      "v/qj_23.ogg",
+      "v/qj_24.ogg"
+    ],
+    "sports": [
+      "v/qs_0.ogg",
+      "v/qs_1.ogg",
+      "v/qs_2.ogg",
+      "v/qs_3.ogg",
+      "v/qs_4.ogg",
+      "v/qs_5.ogg",
+      "v/qs_6.ogg",
+      "v/qs_7.ogg",
+      "v/qs_8.ogg",
+      "v/qs_9.ogg",
+      "v/qs_10.ogg",
+      "v/qs_11.ogg",
+      "v/qs_12.ogg",
+      "v/qs_13.ogg",
+      "v/qs_14.ogg"
+    ]
+  },
+  "quizFeedback": {
+    "correct": [
+      "v/qc_0.ogg",
+      "v/qc_1.ogg",
+      "v/qc_2.ogg",
+      "v/qc_3.ogg",
+      "v/qc_4.ogg",
+      "v/qc_5.ogg",
+      "v/qc_6.ogg",
+      "v/qc_7.ogg",
+      "v/qc_8.ogg",
+      "v/qc_9.ogg",
+      "v/qc_10.ogg",
+      "v/qc_11.ogg",
+      "v/qc_12.ogg",
+      "v/qc_13.ogg",
+      "v/qc_14.ogg",
+      "v/qc_15.ogg",
+      "v/qc_16.ogg",
+      "v/qc_17.ogg",
+      "v/qc_18.ogg",
+      "v/qc_19.ogg",
+      "v/qc_20.ogg",
+      "v/qc_21.ogg",
+      "v/qc_22.ogg",
+      "v/qc_23.ogg",
+      "v/qc_24.ogg",
+      "v/qc_25.ogg",
+      "v/qc_26.ogg",
+      "v/qc_27.ogg",
+      "v/qc_28.ogg"
+    ],
+    "wrong": [
+      "v/qw_0.ogg",
+      "v/qw_1.ogg",
+      "v/qw_2.ogg",
+      "v/qw_3.ogg",
+      "v/qw_4.ogg",
+      "v/qw_5.ogg",
+      "v/qw_6.ogg",
+      "v/qw_7.ogg",
+      "v/qw_8.ogg",
+      "v/qw_9.ogg",
+      "v/qw_10.ogg",
+      "v/qw_11.ogg",
+      "v/qw_12.ogg",
+      "v/qw_13.ogg",
+      "v/qw_14.ogg",
+      "v/qw_15.ogg",
+      "v/qw_16.ogg",
+      "v/qw_17.ogg",
+      "v/qw_18.ogg",
+      "v/qw_19.ogg",
+      "v/qw_20.ogg",
+      "v/qw_21.ogg",
+      "v/qw_22.ogg",
+      "v/qw_23.ogg",
+      "v/qw_24.ogg",
+      "v/qw_25.ogg",
+      "v/qw_26.ogg"
+    ]
+  },
+  "sfx": {
+    "clicks": [
+      "sfx/click_1.ogg",
+      "sfx/click_2.ogg",
+      "sfx/click_3.ogg",
+      "sfx/click_4.ogg",
+      "sfx/click_5.ogg"
+    ],
+    "wrong": "sfx/wrong_buzz.ogg",
+    "correct": "sfx/correct_chime.ogg",
+    "transition": "sfx/transition_whoosh.ogg",
+    "fanfare": "sfx/quiz_fanfare.ogg"
+  },
+  "groups": [
+    {
+      "id": "animals_pets",
+      "title": "حیوانات خانگی و زینتی",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_pets.webp",
+      "quizCardAsset": "c/quiz_animals_pets.webp",
+      "voiceClip": "v/animals_pets_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_pets.ogg",
+      "items": [
+        {
+          "id": "animals_pets_00",
+          "name": "سگ",
+          "voiceClip": "v/animals_pets_00.ogg",
+          "thumbAsset": "t/animals_pets_00.webp",
+          "imageAsset": "i/animals_pets_00.webp",
+          "wideAsset": "w/animals_pets_00.webp",
+          "animalSoundAsset": "asfx/animals_pets_00.ogg"
+        },
+        {
+          "id": "animals_pets_01",
+          "name": "گربه",
+          "voiceClip": "v/animals_pets_01.ogg",
+          "thumbAsset": "t/animals_pets_01.webp",
+          "imageAsset": "i/animals_pets_01.webp",
+          "wideAsset": "w/animals_pets_01.webp",
+          "animalSoundAsset": "asfx/animals_pets_01.ogg"
+        },
+        {
+          "id": "animals_pets_02",
+          "name": "خرگوش",
+          "voiceClip": "v/animals_pets_02.ogg",
+          "thumbAsset": "t/animals_pets_02.webp",
+          "imageAsset": "i/animals_pets_02.webp",
+          "wideAsset": "w/animals_pets_02.webp"
+        },
+        {
+          "id": "animals_pets_03",
+          "name": "ماهی قرمز",
+          "voiceClip": "v/animals_pets_03.ogg",
+          "thumbAsset": "t/animals_pets_03.webp",
+          "imageAsset": "i/animals_pets_03.webp",
+          "wideAsset": "w/animals_pets_03.webp"
+        },
+        {
+          "id": "animals_pets_04",
+          "name": "طوطی",
+          "voiceClip": "v/animals_pets_04.ogg",
+          "thumbAsset": "t/animals_pets_04.webp",
+          "imageAsset": "i/animals_pets_04.webp",
+          "wideAsset": "w/animals_pets_04.webp",
+          "animalSoundAsset": "asfx/animals_pets_04.ogg"
+        },
+        {
+          "id": "animals_pets_05",
+          "name": "قناری",
+          "voiceClip": "v/animals_pets_05.ogg",
+          "thumbAsset": "t/animals_pets_05.webp",
+          "imageAsset": "i/animals_pets_05.webp",
+          "wideAsset": "w/animals_pets_05.webp",
+          "animalSoundAsset": "asfx/animals_pets_05.ogg"
+        },
+        {
+          "id": "animals_pets_06",
+          "name": "همستر",
+          "voiceClip": "v/animals_pets_06.ogg",
+          "thumbAsset": "t/animals_pets_06.webp",
+          "imageAsset": "i/animals_pets_06.webp",
+          "wideAsset": "w/animals_pets_06.webp",
+          "animalSoundAsset": "asfx/animals_pets_06.ogg"
+        },
+        {
+          "id": "animals_pets_07",
+          "name": "مرغ عشق",
+          "voiceClip": "v/animals_pets_07.ogg",
+          "thumbAsset": "t/animals_pets_07.webp",
+          "imageAsset": "i/animals_pets_07.webp",
+          "wideAsset": "w/animals_pets_07.webp",
+          "animalSoundAsset": "asfx/animals_pets_07.ogg"
+        },
+        {
+          "id": "animals_pets_08",
+          "name": "لاک‌پشت خانگی",
+          "voiceClip": "v/animals_pets_08.ogg",
+          "thumbAsset": "t/animals_pets_08.webp",
+          "imageAsset": "i/animals_pets_08.webp",
+          "wideAsset": "w/animals_pets_08.webp",
+          "animalSoundAsset": "asfx/animals_pets_08.ogg"
+        },
+        {
+          "id": "animals_pets_09",
+          "name": "عروس هلندی",
+          "voiceClip": "v/animals_pets_09.ogg",
+          "thumbAsset": "t/animals_pets_09.webp",
+          "imageAsset": "i/animals_pets_09.webp",
+          "wideAsset": "w/animals_pets_09.webp",
+          "animalSoundAsset": "asfx/animals_pets_09.ogg"
+        },
+        {
+          "id": "animals_pets_10",
+          "name": "کاسکو",
+          "voiceClip": "v/animals_pets_10.ogg",
+          "thumbAsset": "t/animals_pets_10.webp",
+          "imageAsset": "i/animals_pets_10.webp",
+          "wideAsset": "w/animals_pets_10.webp",
+          "animalSoundAsset": "asfx/animals_pets_10.ogg"
+        },
+        {
+          "id": "animals_pets_11",
+          "name": "فنچ",
+          "voiceClip": "v/animals_pets_11.ogg",
+          "thumbAsset": "t/animals_pets_11.webp",
+          "imageAsset": "i/animals_pets_11.webp",
+          "wideAsset": "w/animals_pets_11.webp",
+          "animalSoundAsset": "asfx/animals_pets_11.ogg"
+        }
+      ]
+    },
+    {
+      "id": "animals_farm",
+      "title": "حیوانات مزرعه و اهلی",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_farm.webp",
+      "quizCardAsset": "c/quiz_animals_farm.webp",
+      "voiceClip": "v/animals_farm_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_farm.ogg",
+      "items": [
+        {
+          "id": "animals_farm_00",
+          "name": "گاو",
+          "voiceClip": "v/animals_farm_00.ogg",
+          "thumbAsset": "t/animals_farm_00.webp",
+          "imageAsset": "i/animals_farm_00.webp",
+          "wideAsset": "w/animals_farm_00.webp",
+          "animalSoundAsset": "asfx/animals_farm_00.ogg"
+        },
+        {
+          "id": "animals_farm_01",
+          "name": "گوسفند",
+          "voiceClip": "v/animals_farm_01.ogg",
+          "thumbAsset": "t/animals_farm_01.webp",
+          "imageAsset": "i/animals_farm_01.webp",
+          "wideAsset": "w/animals_farm_01.webp",
+          "animalSoundAsset": "asfx/animals_farm_01.ogg"
+        },
+        {
+          "id": "animals_farm_02",
+          "name": "اسب",
+          "voiceClip": "v/animals_farm_02.ogg",
+          "thumbAsset": "t/animals_farm_02.webp",
+          "imageAsset": "i/animals_farm_02.webp",
+          "wideAsset": "w/animals_farm_02.webp",
+          "animalSoundAsset": "asfx/animals_farm_02.ogg"
+        },
+        {
+          "id": "animals_farm_03",
+          "name": "مرغ",
+          "voiceClip": "v/animals_farm_03.ogg",
+          "thumbAsset": "t/animals_farm_03.webp",
+          "imageAsset": "i/animals_farm_03.webp",
+          "wideAsset": "w/animals_farm_03.webp",
+          "animalSoundAsset": "asfx/animals_farm_03.ogg"
+        },
+        {
+          "id": "animals_farm_04",
+          "name": "خروس",
+          "voiceClip": "v/animals_farm_04.ogg",
+          "thumbAsset": "t/animals_farm_04.webp",
+          "imageAsset": "i/animals_farm_04.webp",
+          "wideAsset": "w/animals_farm_04.webp",
+          "animalSoundAsset": "asfx/animals_farm_04.ogg"
+        },
+        {
+          "id": "animals_farm_05",
+          "name": "جوجه",
+          "voiceClip": "v/animals_farm_05.ogg",
+          "thumbAsset": "t/animals_farm_05.webp",
+          "imageAsset": "i/animals_farm_05.webp",
+          "wideAsset": "w/animals_farm_05.webp",
+          "animalSoundAsset": "asfx/animals_farm_05.ogg"
+        },
+        {
+          "id": "animals_farm_06",
+          "name": "بز",
+          "voiceClip": "v/animals_farm_06.ogg",
+          "thumbAsset": "t/animals_farm_06.webp",
+          "imageAsset": "i/animals_farm_06.webp",
+          "wideAsset": "w/animals_farm_06.webp",
+          "animalSoundAsset": "asfx/animals_farm_06.ogg"
+        },
+        {
+          "id": "animals_farm_07",
+          "name": "الاغ",
+          "voiceClip": "v/animals_farm_07.ogg",
+          "thumbAsset": "t/animals_farm_07.webp",
+          "imageAsset": "i/animals_farm_07.webp",
+          "wideAsset": "w/animals_farm_07.webp",
+          "animalSoundAsset": "asfx/animals_farm_07.ogg"
+        },
+        {
+          "id": "animals_farm_08",
+          "name": "بوقلمون",
+          "voiceClip": "v/animals_farm_08.ogg",
+          "thumbAsset": "t/animals_farm_08.webp",
+          "imageAsset": "i/animals_farm_08.webp",
+          "wideAsset": "w/animals_farm_08.webp",
+          "animalSoundAsset": "asfx/animals_farm_08.ogg"
+        },
+        {
+          "id": "animals_farm_09",
+          "name": "غاز",
+          "voiceClip": "v/animals_farm_09.ogg",
+          "thumbAsset": "t/animals_farm_09.webp",
+          "imageAsset": "i/animals_farm_09.webp",
+          "wideAsset": "w/animals_farm_09.webp",
+          "animalSoundAsset": "asfx/animals_farm_09.ogg"
+        },
+        {
+          "id": "animals_farm_10",
+          "name": "گاومیش",
+          "voiceClip": "v/animals_farm_10.ogg",
+          "thumbAsset": "t/animals_farm_10.webp",
+          "imageAsset": "i/animals_farm_10.webp",
+          "wideAsset": "w/animals_farm_10.webp",
+          "animalSoundAsset": "asfx/animals_farm_10.ogg"
+        },
+        {
+          "id": "animals_farm_11",
+          "name": "قاطر",
+          "voiceClip": "v/animals_farm_11.ogg",
+          "thumbAsset": "t/animals_farm_11.webp",
+          "imageAsset": "i/animals_farm_11.webp",
+          "wideAsset": "w/animals_farm_11.webp"
+        },
+        {
+          "id": "animals_farm_12",
+          "name": "کبک",
+          "voiceClip": "v/animals_farm_12.ogg",
+          "thumbAsset": "t/animals_farm_12.webp",
+          "imageAsset": "i/animals_farm_12.webp",
+          "wideAsset": "w/animals_farm_12.webp",
+          "animalSoundAsset": "asfx/animals_farm_12.ogg"
+        },
+        {
+          "id": "animals_farm_13",
+          "name": "بلدرچین",
+          "voiceClip": "v/animals_farm_13.ogg",
+          "thumbAsset": "t/animals_farm_13.webp",
+          "imageAsset": "i/animals_farm_13.webp",
+          "wideAsset": "w/animals_farm_13.webp",
+          "animalSoundAsset": "asfx/animals_farm_13.ogg"
+        }
+      ]
+    },
+    {
+      "id": "animals_wild",
+      "title": "حیوانات وحشی",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_wild.webp",
+      "quizCardAsset": "c/quiz_animals_wild.webp",
+      "voiceClip": "v/animals_wild_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_wild.ogg",
+      "items": [
+        {
+          "id": "animals_wild_00",
+          "name": "شیر",
+          "voiceClip": "v/animals_wild_00.ogg",
+          "thumbAsset": "t/animals_wild_00.webp",
+          "imageAsset": "i/animals_wild_00.webp",
+          "wideAsset": "w/animals_wild_00.webp",
+          "animalSoundAsset": "asfx/animals_wild_00.ogg"
+        },
+        {
+          "id": "animals_wild_01",
+          "name": "فیل",
+          "voiceClip": "v/animals_wild_01.ogg",
+          "thumbAsset": "t/animals_wild_01.webp",
+          "imageAsset": "i/animals_wild_01.webp",
+          "wideAsset": "w/animals_wild_01.webp",
+          "animalSoundAsset": "asfx/animals_wild_01.ogg"
+        },
+        {
+          "id": "animals_wild_02",
+          "name": "زرافه",
+          "voiceClip": "v/animals_wild_02.ogg",
+          "thumbAsset": "t/animals_wild_02.webp",
+          "imageAsset": "i/animals_wild_02.webp",
+          "wideAsset": "w/animals_wild_02.webp",
+          "animalSoundAsset": "asfx/animals_wild_02.ogg"
+        },
+        {
+          "id": "animals_wild_03",
+          "name": "میمون",
+          "voiceClip": "v/animals_wild_03.ogg",
+          "thumbAsset": "t/animals_wild_03.webp",
+          "imageAsset": "i/animals_wild_03.webp",
+          "wideAsset": "w/animals_wild_03.webp",
+          "animalSoundAsset": "asfx/animals_wild_03.ogg"
+        },
+        {
+          "id": "animals_wild_04",
+          "name": "گورخر",
+          "voiceClip": "v/animals_wild_04.ogg",
+          "thumbAsset": "t/animals_wild_04.webp",
+          "imageAsset": "i/animals_wild_04.webp",
+          "wideAsset": "w/animals_wild_04.webp",
+          "animalSoundAsset": "asfx/animals_wild_04.ogg"
+        },
+        {
+          "id": "animals_wild_05",
+          "name": "ببر",
+          "voiceClip": "v/animals_wild_05.ogg",
+          "thumbAsset": "t/animals_wild_05.webp",
+          "imageAsset": "i/animals_wild_05.webp",
+          "wideAsset": "w/animals_wild_05.webp",
+          "animalSoundAsset": "asfx/animals_wild_05.ogg"
+        },
+        {
+          "id": "animals_wild_06",
+          "name": "پلنگ",
+          "voiceClip": "v/animals_wild_06.ogg",
+          "thumbAsset": "t/animals_wild_06.webp",
+          "imageAsset": "i/animals_wild_06.webp",
+          "wideAsset": "w/animals_wild_06.webp",
+          "animalSoundAsset": "asfx/animals_wild_06.ogg"
+        },
+        {
+          "id": "animals_wild_07",
+          "name": "کرگدن",
+          "voiceClip": "v/animals_wild_07.ogg",
+          "thumbAsset": "t/animals_wild_07.webp",
+          "imageAsset": "i/animals_wild_07.webp",
+          "wideAsset": "w/animals_wild_07.webp",
+          "animalSoundAsset": "asfx/animals_wild_07.ogg"
+        },
+        {
+          "id": "animals_wild_08",
+          "name": "اسب آبی",
+          "voiceClip": "v/animals_wild_08.ogg",
+          "thumbAsset": "t/animals_wild_08.webp",
+          "imageAsset": "i/animals_wild_08.webp",
+          "wideAsset": "w/animals_wild_08.webp",
+          "animalSoundAsset": "asfx/animals_wild_08.ogg"
+        },
+        {
+          "id": "animals_wild_09",
+          "name": "کانگورو",
+          "voiceClip": "v/animals_wild_09.ogg",
+          "thumbAsset": "t/animals_wild_09.webp",
+          "imageAsset": "i/animals_wild_09.webp",
+          "wideAsset": "w/animals_wild_09.webp",
+          "animalSoundAsset": "asfx/animals_wild_09.ogg"
+        },
+        {
+          "id": "animals_wild_10",
+          "name": "یوز ایرانی",
+          "voiceClip": "v/animals_wild_10.ogg",
+          "thumbAsset": "t/animals_wild_10.webp",
+          "imageAsset": "i/animals_wild_10.webp",
+          "wideAsset": "w/animals_wild_10.webp",
+          "animalSoundAsset": "asfx/animals_wild_10.ogg"
+        },
+        {
+          "id": "animals_wild_11",
+          "name": "کفتار",
+          "voiceClip": "v/animals_wild_11.ogg",
+          "thumbAsset": "t/animals_wild_11.webp",
+          "imageAsset": "i/animals_wild_11.webp",
+          "wideAsset": "w/animals_wild_11.webp",
+          "animalSoundAsset": "asfx/animals_wild_11.ogg"
+        },
+        {
+          "id": "animals_wild_12",
+          "name": "گوریل",
+          "voiceClip": "v/animals_wild_12.ogg",
+          "thumbAsset": "t/animals_wild_12.webp",
+          "imageAsset": "i/animals_wild_12.webp",
+          "wideAsset": "w/animals_wild_12.webp",
+          "animalSoundAsset": "asfx/animals_wild_12.ogg"
+        },
+        {
+          "id": "animals_wild_13",
+          "name": "بوفالو",
+          "voiceClip": "v/animals_wild_13.ogg",
+          "thumbAsset": "t/animals_wild_13.webp",
+          "imageAsset": "i/animals_wild_13.webp",
+          "wideAsset": "w/animals_wild_13.webp",
+          "animalSoundAsset": "asfx/animals_wild_13.ogg"
+        },
+        {
+          "id": "animals_wild_14",
+          "name": "آهو",
+          "voiceClip": "v/animals_wild_14.ogg",
+          "thumbAsset": "t/animals_wild_14.webp",
+          "imageAsset": "i/animals_wild_14.webp",
+          "wideAsset": "w/animals_wild_14.webp",
+          "animalSoundAsset": "asfx/animals_wild_14.ogg"
+        }
+      ]
+    },
+    {
+      "id": "animals_forest",
+      "title": "حیوانات جنگل",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_forest.webp",
+      "quizCardAsset": "c/quiz_animals_forest.webp",
+      "voiceClip": "v/animals_forest_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_forest.ogg",
+      "items": [
+        {
+          "id": "animals_forest_00",
+          "name": "خرس",
+          "voiceClip": "v/animals_forest_00.ogg",
+          "thumbAsset": "t/animals_forest_00.webp",
+          "imageAsset": "i/animals_forest_00.webp",
+          "wideAsset": "w/animals_forest_00.webp",
+          "animalSoundAsset": "asfx/animals_forest_00.ogg"
+        },
+        {
+          "id": "animals_forest_01",
+          "name": "گرگ",
+          "voiceClip": "v/animals_forest_01.ogg",
+          "thumbAsset": "t/animals_forest_01.webp",
+          "imageAsset": "i/animals_forest_01.webp",
+          "wideAsset": "w/animals_forest_01.webp",
+          "animalSoundAsset": "asfx/animals_forest_01.ogg"
+        },
+        {
+          "id": "animals_forest_02",
+          "name": "روباه",
+          "voiceClip": "v/animals_forest_02.ogg",
+          "thumbAsset": "t/animals_forest_02.webp",
+          "imageAsset": "i/animals_forest_02.webp",
+          "wideAsset": "w/animals_forest_02.webp",
+          "animalSoundAsset": "asfx/animals_forest_02.ogg"
+        },
+        {
+          "id": "animals_forest_03",
+          "name": "گراز وحشی",
+          "voiceClip": "v/animals_forest_03.ogg",
+          "thumbAsset": "t/animals_forest_03.webp",
+          "imageAsset": "i/animals_forest_03.webp",
+          "wideAsset": "w/animals_forest_03.webp",
+          "animalSoundAsset": "asfx/animals_forest_03.ogg"
+        },
+        {
+          "id": "animals_forest_04",
+          "name": "سنجاب",
+          "voiceClip": "v/animals_forest_04.ogg",
+          "thumbAsset": "t/animals_forest_04.webp",
+          "imageAsset": "i/animals_forest_04.webp",
+          "wideAsset": "w/animals_forest_04.webp",
+          "animalSoundAsset": "asfx/animals_forest_04.ogg"
+        },
+        {
+          "id": "animals_forest_05",
+          "name": "جوجه‌تیغی",
+          "voiceClip": "v/animals_forest_05.ogg",
+          "thumbAsset": "t/animals_forest_05.webp",
+          "imageAsset": "i/animals_forest_05.webp",
+          "wideAsset": "w/animals_forest_05.webp",
+          "animalSoundAsset": "asfx/animals_forest_05.ogg"
+        },
+        {
+          "id": "animals_forest_06",
+          "name": "راکون",
+          "voiceClip": "v/animals_forest_06.ogg",
+          "thumbAsset": "t/animals_forest_06.webp",
+          "imageAsset": "i/animals_forest_06.webp",
+          "wideAsset": "w/animals_forest_06.webp",
+          "animalSoundAsset": "asfx/animals_forest_06.ogg"
+        },
+        {
+          "id": "animals_forest_07",
+          "name": "راسو",
+          "voiceClip": "v/animals_forest_07.ogg",
+          "thumbAsset": "t/animals_forest_07.webp",
+          "imageAsset": "i/animals_forest_07.webp",
+          "wideAsset": "w/animals_forest_07.webp",
+          "animalSoundAsset": "asfx/animals_forest_07.ogg"
+        },
+        {
+          "id": "animals_forest_08",
+          "name": "پاندا",
+          "voiceClip": "v/animals_forest_08.ogg",
+          "thumbAsset": "t/animals_forest_08.webp",
+          "imageAsset": "i/animals_forest_08.webp",
+          "wideAsset": "w/animals_forest_08.webp",
+          "animalSoundAsset": "asfx/animals_forest_08.ogg"
+        },
+        {
+          "id": "animals_forest_09",
+          "name": "کوالا",
+          "voiceClip": "v/animals_forest_09.ogg",
+          "thumbAsset": "t/animals_forest_09.webp",
+          "imageAsset": "i/animals_forest_09.webp",
+          "wideAsset": "w/animals_forest_09.webp",
+          "animalSoundAsset": "asfx/animals_forest_09.ogg"
+        },
+        {
+          "id": "animals_forest_10",
+          "name": "تنبل",
+          "voiceClip": "v/animals_forest_10.ogg",
+          "thumbAsset": "t/animals_forest_10.webp",
+          "imageAsset": "i/animals_forest_10.webp",
+          "wideAsset": "w/animals_forest_10.webp"
+        },
+        {
+          "id": "animals_forest_11",
+          "name": "لیمور",
+          "voiceClip": "v/animals_forest_11.ogg",
+          "thumbAsset": "t/animals_forest_11.webp",
+          "imageAsset": "i/animals_forest_11.webp",
+          "wideAsset": "w/animals_forest_11.webp",
+          "animalSoundAsset": "asfx/animals_forest_11.ogg"
+        },
+        {
+          "id": "animals_forest_12",
+          "name": "مورچه‌خوار",
+          "voiceClip": "v/animals_forest_12.ogg",
+          "thumbAsset": "t/animals_forest_12.webp",
+          "imageAsset": "i/animals_forest_12.webp",
+          "wideAsset": "w/animals_forest_12.webp"
+        },
+        {
+          "id": "animals_forest_13",
+          "name": "گوزن",
+          "voiceClip": "v/animals_forest_13.ogg",
+          "thumbAsset": "t/animals_forest_13.webp",
+          "imageAsset": "i/animals_forest_13.webp",
+          "wideAsset": "w/animals_forest_13.webp",
+          "animalSoundAsset": "asfx/animals_forest_13.ogg"
+        }
+      ]
+    },
+    {
+      "id": "animals_sea",
+      "title": "آبزیان و حیوانات دریایی",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_sea.webp",
+      "quizCardAsset": "c/quiz_animals_sea.webp",
+      "voiceClip": "v/animals_sea_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_sea.ogg",
+      "items": [
+        {
+          "id": "animals_sea_00",
+          "name": "ماهی",
+          "voiceClip": "v/animals_sea_00.ogg",
+          "thumbAsset": "t/animals_sea_00.webp",
+          "imageAsset": "i/animals_sea_00.webp",
+          "wideAsset": "w/animals_sea_00.webp"
+        },
+        {
+          "id": "animals_sea_01",
+          "name": "دلفین",
+          "voiceClip": "v/animals_sea_01.ogg",
+          "thumbAsset": "t/animals_sea_01.webp",
+          "imageAsset": "i/animals_sea_01.webp",
+          "wideAsset": "w/animals_sea_01.webp",
+          "animalSoundAsset": "asfx/animals_sea_01.ogg"
+        },
+        {
+          "id": "animals_sea_02",
+          "name": "نهنگ",
+          "voiceClip": "v/animals_sea_02.ogg",
+          "thumbAsset": "t/animals_sea_02.webp",
+          "imageAsset": "i/animals_sea_02.webp",
+          "wideAsset": "w/animals_sea_02.webp",
+          "animalSoundAsset": "asfx/animals_sea_02.ogg"
+        },
+        {
+          "id": "animals_sea_03",
+          "name": "هشت‌پا",
+          "voiceClip": "v/animals_sea_03.ogg",
+          "thumbAsset": "t/animals_sea_03.webp",
+          "imageAsset": "i/animals_sea_03.webp",
+          "wideAsset": "w/animals_sea_03.webp"
+        },
+        {
+          "id": "animals_sea_04",
+          "name": "خرچنگ",
+          "voiceClip": "v/animals_sea_04.ogg",
+          "thumbAsset": "t/animals_sea_04.webp",
+          "imageAsset": "i/animals_sea_04.webp",
+          "wideAsset": "w/animals_sea_04.webp",
+          "animalSoundAsset": "asfx/animals_sea_04.ogg"
+        },
+        {
+          "id": "animals_sea_05",
+          "name": "ستاره دریایی",
+          "voiceClip": "v/animals_sea_05.ogg",
+          "thumbAsset": "t/animals_sea_05.webp",
+          "imageAsset": "i/animals_sea_05.webp",
+          "wideAsset": "w/animals_sea_05.webp"
+        },
+        {
+          "id": "animals_sea_06",
+          "name": "لاک‌پشت دریایی",
+          "voiceClip": "v/animals_sea_06.ogg",
+          "thumbAsset": "t/animals_sea_06.webp",
+          "imageAsset": "i/animals_sea_06.webp",
+          "wideAsset": "w/animals_sea_06.webp",
+          "animalSoundAsset": "asfx/animals_sea_06.ogg"
+        },
+        {
+          "id": "animals_sea_07",
+          "name": "عروس دریایی",
+          "voiceClip": "v/animals_sea_07.ogg",
+          "thumbAsset": "t/animals_sea_07.webp",
+          "imageAsset": "i/animals_sea_07.webp",
+          "wideAsset": "w/animals_sea_07.webp"
+        },
+        {
+          "id": "animals_sea_08",
+          "name": "کوسه",
+          "voiceClip": "v/animals_sea_08.ogg",
+          "thumbAsset": "t/animals_sea_08.webp",
+          "imageAsset": "i/animals_sea_08.webp",
+          "wideAsset": "w/animals_sea_08.webp"
+        },
+        {
+          "id": "animals_sea_09",
+          "name": "اسب دریایی",
+          "voiceClip": "v/animals_sea_09.ogg",
+          "thumbAsset": "t/animals_sea_09.webp",
+          "imageAsset": "i/animals_sea_09.webp",
+          "wideAsset": "w/animals_sea_09.webp"
+        },
+        {
+          "id": "animals_sea_10",
+          "name": "دلقک ماهی",
+          "voiceClip": "v/animals_sea_10.ogg",
+          "thumbAsset": "t/animals_sea_10.webp",
+          "imageAsset": "i/animals_sea_10.webp",
+          "wideAsset": "w/animals_sea_10.webp"
+        },
+        {
+          "id": "animals_sea_11",
+          "name": "میگو",
+          "voiceClip": "v/animals_sea_11.ogg",
+          "thumbAsset": "t/animals_sea_11.webp",
+          "imageAsset": "i/animals_sea_11.webp",
+          "wideAsset": "w/animals_sea_11.webp"
+        },
+        {
+          "id": "animals_sea_12",
+          "name": "سفره ماهی",
+          "voiceClip": "v/animals_sea_12.ogg",
+          "thumbAsset": "t/animals_sea_12.webp",
+          "imageAsset": "i/animals_sea_12.webp",
+          "wideAsset": "w/animals_sea_12.webp"
+        },
+        {
+          "id": "animals_sea_13",
+          "name": "شمشیر ماهی",
+          "voiceClip": "v/animals_sea_13.ogg",
+          "thumbAsset": "t/animals_sea_13.webp",
+          "imageAsset": "i/animals_sea_13.webp",
+          "wideAsset": "w/animals_sea_13.webp"
+        },
+        {
+          "id": "animals_sea_14",
+          "name": "ماهی بادکنکی",
+          "voiceClip": "v/animals_sea_14.ogg",
+          "thumbAsset": "t/animals_sea_14.webp",
+          "imageAsset": "i/animals_sea_14.webp",
+          "wideAsset": "w/animals_sea_14.webp",
+          "animalSoundAsset": "asfx/animals_sea_14.ogg"
+        },
+        {
+          "id": "animals_sea_15",
+          "name": "صدف مروارید",
+          "voiceClip": "v/animals_sea_15.ogg",
+          "thumbAsset": "t/animals_sea_15.webp",
+          "imageAsset": "i/animals_sea_15.webp",
+          "wideAsset": "w/animals_sea_15.webp"
+        },
+        {
+          "id": "animals_sea_16",
+          "name": "شاه میگو",
+          "voiceClip": "v/animals_sea_16.ogg",
+          "thumbAsset": "t/animals_sea_16.webp",
+          "imageAsset": "i/animals_sea_16.webp",
+          "wideAsset": "w/animals_sea_16.webp"
+        },
+        {
+          "id": "animals_sea_17",
+          "name": "مارماهی",
+          "voiceClip": "v/animals_sea_17.ogg",
+          "thumbAsset": "t/animals_sea_17.webp",
+          "imageAsset": "i/animals_sea_17.webp",
+          "wideAsset": "w/animals_sea_17.webp",
+          "animalSoundAsset": "asfx/animals_sea_17.ogg"
+        },
+        {
+          "id": "animals_sea_18",
+          "name": "ماهی مرکب",
+          "voiceClip": "v/animals_sea_18.ogg",
+          "thumbAsset": "t/animals_sea_18.webp",
+          "imageAsset": "i/animals_sea_18.webp",
+          "wideAsset": "w/animals_sea_18.webp"
+        }
+      ]
+    },
+    {
+      "id": "animals_birds",
+      "title": "پرندگان",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_birds.webp",
+      "quizCardAsset": "c/quiz_animals_birds.webp",
+      "voiceClip": "v/animals_birds_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_birds.ogg",
+      "items": [
+        {
+          "id": "animals_birds_00",
+          "name": "گنجشک",
+          "voiceClip": "v/animals_birds_00.ogg",
+          "thumbAsset": "t/animals_birds_00.webp",
+          "imageAsset": "i/animals_birds_00.webp",
+          "wideAsset": "w/animals_birds_00.webp",
+          "animalSoundAsset": "asfx/animals_birds_00.ogg"
+        },
+        {
+          "id": "animals_birds_01",
+          "name": "کلاغ",
+          "voiceClip": "v/animals_birds_01.ogg",
+          "thumbAsset": "t/animals_birds_01.webp",
+          "imageAsset": "i/animals_birds_01.webp",
+          "wideAsset": "w/animals_birds_01.webp",
+          "animalSoundAsset": "asfx/animals_birds_01.ogg"
+        },
+        {
+          "id": "animals_birds_02",
+          "name": "کبوتر",
+          "voiceClip": "v/animals_birds_02.ogg",
+          "thumbAsset": "t/animals_birds_02.webp",
+          "imageAsset": "i/animals_birds_02.webp",
+          "wideAsset": "w/animals_birds_02.webp",
+          "animalSoundAsset": "asfx/animals_birds_02.ogg"
+        },
+        {
+          "id": "animals_birds_03",
+          "name": "جغد",
+          "voiceClip": "v/animals_birds_03.ogg",
+          "thumbAsset": "t/animals_birds_03.webp",
+          "imageAsset": "i/animals_birds_03.webp",
+          "wideAsset": "w/animals_birds_03.webp",
+          "animalSoundAsset": "asfx/animals_birds_03.ogg"
+        },
+        {
+          "id": "animals_birds_04",
+          "name": "عقاب",
+          "voiceClip": "v/animals_birds_04.ogg",
+          "thumbAsset": "t/animals_birds_04.webp",
+          "imageAsset": "i/animals_birds_04.webp",
+          "wideAsset": "w/animals_birds_04.webp",
+          "animalSoundAsset": "asfx/animals_birds_04.ogg"
+        },
+        {
+          "id": "animals_birds_05",
+          "name": "طاووس",
+          "voiceClip": "v/animals_birds_05.ogg",
+          "thumbAsset": "t/animals_birds_05.webp",
+          "imageAsset": "i/animals_birds_05.webp",
+          "wideAsset": "w/animals_birds_05.webp",
+          "animalSoundAsset": "asfx/animals_birds_05.ogg"
+        },
+        {
+          "id": "animals_birds_06",
+          "name": "فلامینگو",
+          "voiceClip": "v/animals_birds_06.ogg",
+          "thumbAsset": "t/animals_birds_06.webp",
+          "imageAsset": "i/animals_birds_06.webp",
+          "wideAsset": "w/animals_birds_06.webp",
+          "animalSoundAsset": "asfx/animals_birds_06.ogg"
+        },
+        {
+          "id": "animals_birds_07",
+          "name": "لک‌لک",
+          "voiceClip": "v/animals_birds_07.ogg",
+          "thumbAsset": "t/animals_birds_07.webp",
+          "imageAsset": "i/animals_birds_07.webp",
+          "wideAsset": "w/animals_birds_07.webp",
+          "animalSoundAsset": "asfx/animals_birds_07.ogg"
+        },
+        {
+          "id": "animals_birds_08",
+          "name": "دارکوب",
+          "voiceClip": "v/animals_birds_08.ogg",
+          "thumbAsset": "t/animals_birds_08.webp",
+          "imageAsset": "i/animals_birds_08.webp",
+          "wideAsset": "w/animals_birds_08.webp",
+          "animalSoundAsset": "asfx/animals_birds_08.ogg"
+        },
+        {
+          "id": "animals_birds_09",
+          "name": "پرستو",
+          "voiceClip": "v/animals_birds_09.ogg",
+          "thumbAsset": "t/animals_birds_09.webp",
+          "imageAsset": "i/animals_birds_09.webp",
+          "wideAsset": "w/animals_birds_09.webp",
+          "animalSoundAsset": "asfx/animals_birds_09.ogg"
+        },
+        {
+          "id": "animals_birds_10",
+          "name": "پلیکان",
+          "voiceClip": "v/animals_birds_10.ogg",
+          "thumbAsset": "t/animals_birds_10.webp",
+          "imageAsset": "i/animals_birds_10.webp",
+          "wideAsset": "w/animals_birds_10.webp",
+          "animalSoundAsset": "asfx/animals_birds_10.ogg"
+        },
+        {
+          "id": "animals_birds_11",
+          "name": "توکان",
+          "voiceClip": "v/animals_birds_11.ogg",
+          "thumbAsset": "t/animals_birds_11.webp",
+          "imageAsset": "i/animals_birds_11.webp",
+          "wideAsset": "w/animals_birds_11.webp",
+          "animalSoundAsset": "asfx/animals_birds_11.ogg"
+        },
+        {
+          "id": "animals_birds_12",
+          "name": "شاهین",
+          "voiceClip": "v/animals_birds_12.ogg",
+          "thumbAsset": "t/animals_birds_12.webp",
+          "imageAsset": "i/animals_birds_12.webp",
+          "wideAsset": "w/animals_birds_12.webp",
+          "animalSoundAsset": "asfx/animals_birds_12.ogg"
+        },
+        {
+          "id": "animals_birds_13",
+          "name": "کرکس",
+          "voiceClip": "v/animals_birds_13.ogg",
+          "thumbAsset": "t/animals_birds_13.webp",
+          "imageAsset": "i/animals_birds_13.webp",
+          "wideAsset": "w/animals_birds_13.webp",
+          "animalSoundAsset": "asfx/animals_birds_13.ogg"
+        },
+        {
+          "id": "animals_birds_14",
+          "name": "مرغ مگس‌خوار",
+          "voiceClip": "v/animals_birds_14.ogg",
+          "thumbAsset": "t/animals_birds_14.webp",
+          "imageAsset": "i/animals_birds_14.webp",
+          "wideAsset": "w/animals_birds_14.webp",
+          "animalSoundAsset": "asfx/animals_birds_14.ogg"
+        },
+        {
+          "id": "animals_birds_15",
+          "name": "هدهد",
+          "voiceClip": "v/animals_birds_15.ogg",
+          "thumbAsset": "t/animals_birds_15.webp",
+          "imageAsset": "i/animals_birds_15.webp",
+          "wideAsset": "w/animals_birds_15.webp",
+          "animalSoundAsset": "asfx/animals_birds_15.ogg"
+        },
+        {
+          "id": "animals_birds_16",
+          "name": "حواصیل",
+          "voiceClip": "v/animals_birds_16.ogg",
+          "thumbAsset": "t/animals_birds_16.webp",
+          "imageAsset": "i/animals_birds_16.webp",
+          "wideAsset": "w/animals_birds_16.webp",
+          "animalSoundAsset": "asfx/animals_birds_16.ogg"
+        },
+        {
+          "id": "animals_birds_17",
+          "name": "مرغ دریایی",
+          "voiceClip": "v/animals_birds_17.ogg",
+          "thumbAsset": "t/animals_birds_17.webp",
+          "imageAsset": "i/animals_birds_17.webp",
+          "wideAsset": "w/animals_birds_17.webp",
+          "animalSoundAsset": "asfx/animals_birds_17.ogg"
+        },
+        {
+          "id": "animals_birds_18",
+          "name": "بلبل",
+          "voiceClip": "v/animals_birds_18.ogg",
+          "thumbAsset": "t/animals_birds_18.webp",
+          "imageAsset": "i/animals_birds_18.webp",
+          "wideAsset": "w/animals_birds_18.webp",
+          "animalSoundAsset": "asfx/animals_birds_18.ogg"
+        },
+        {
+          "id": "animals_birds_19",
+          "name": "قرقاول",
+          "voiceClip": "v/animals_birds_19.ogg",
+          "thumbAsset": "t/animals_birds_19.webp",
+          "imageAsset": "i/animals_birds_19.webp",
+          "wideAsset": "w/animals_birds_19.webp",
+          "animalSoundAsset": "asfx/animals_birds_19.ogg"
+        }
+      ]
+    },
+    {
+      "id": "animals_insects",
+      "title": "حشرات و بندپایان کوچک",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_insects.webp",
+      "quizCardAsset": "c/quiz_animals_insects.webp",
+      "voiceClip": "v/animals_insects_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_insects.ogg",
+      "items": [
+        {
+          "id": "animals_insects_00",
+          "name": "پروانه",
+          "voiceClip": "v/animals_insects_00.ogg",
+          "thumbAsset": "t/animals_insects_00.webp",
+          "imageAsset": "i/animals_insects_00.webp",
+          "wideAsset": "w/animals_insects_00.webp"
+        },
+        {
+          "id": "animals_insects_01",
+          "name": "زنبور عسل",
+          "voiceClip": "v/animals_insects_01.ogg",
+          "thumbAsset": "t/animals_insects_01.webp",
+          "imageAsset": "i/animals_insects_01.webp",
+          "wideAsset": "w/animals_insects_01.webp",
+          "animalSoundAsset": "asfx/animals_insects_01.ogg"
+        },
+        {
+          "id": "animals_insects_02",
+          "name": "کفشدوزک",
+          "voiceClip": "v/animals_insects_02.ogg",
+          "thumbAsset": "t/animals_insects_02.webp",
+          "imageAsset": "i/animals_insects_02.webp",
+          "wideAsset": "w/animals_insects_02.webp"
+        },
+        {
+          "id": "animals_insects_03",
+          "name": "مورچه",
+          "voiceClip": "v/animals_insects_03.ogg",
+          "thumbAsset": "t/animals_insects_03.webp",
+          "imageAsset": "i/animals_insects_03.webp",
+          "wideAsset": "w/animals_insects_03.webp"
+        },
+        {
+          "id": "animals_insects_04",
+          "name": "حلزون",
+          "voiceClip": "v/animals_insects_04.ogg",
+          "thumbAsset": "t/animals_insects_04.webp",
+          "imageAsset": "i/animals_insects_04.webp",
+          "wideAsset": "w/animals_insects_04.webp"
+        },
+        {
+          "id": "animals_insects_05",
+          "name": "کرم خاکی",
+          "voiceClip": "v/animals_insects_05.ogg",
+          "thumbAsset": "t/animals_insects_05.webp",
+          "imageAsset": "i/animals_insects_05.webp",
+          "wideAsset": "w/animals_insects_05.webp"
+        },
+        {
+          "id": "animals_insects_06",
+          "name": "ملخ",
+          "voiceClip": "v/animals_insects_06.ogg",
+          "thumbAsset": "t/animals_insects_06.webp",
+          "imageAsset": "i/animals_insects_06.webp",
+          "wideAsset": "w/animals_insects_06.webp",
+          "animalSoundAsset": "asfx/animals_insects_06.ogg"
+        },
+        {
+          "id": "animals_insects_07",
+          "name": "سنجاقک",
+          "voiceClip": "v/animals_insects_07.ogg",
+          "thumbAsset": "t/animals_insects_07.webp",
+          "imageAsset": "i/animals_insects_07.webp",
+          "wideAsset": "w/animals_insects_07.webp"
+        },
+        {
+          "id": "animals_insects_08",
+          "name": "مگس",
+          "voiceClip": "v/animals_insects_08.ogg",
+          "thumbAsset": "t/animals_insects_08.webp",
+          "imageAsset": "i/animals_insects_08.webp",
+          "wideAsset": "w/animals_insects_08.webp",
+          "animalSoundAsset": "asfx/animals_insects_08.ogg"
+        },
+        {
+          "id": "animals_insects_09",
+          "name": "پشه",
+          "voiceClip": "v/animals_insects_09.ogg",
+          "thumbAsset": "t/animals_insects_09.webp",
+          "imageAsset": "i/animals_insects_09.webp",
+          "wideAsset": "w/animals_insects_09.webp",
+          "animalSoundAsset": "asfx/animals_insects_09.ogg"
+        },
+        {
+          "id": "animals_insects_10",
+          "name": "عنکبوت",
+          "voiceClip": "v/animals_insects_10.ogg",
+          "thumbAsset": "t/animals_insects_10.webp",
+          "imageAsset": "i/animals_insects_10.webp",
+          "wideAsset": "w/animals_insects_10.webp"
+        },
+        {
+          "id": "animals_insects_11",
+          "name": "هزارپا",
+          "voiceClip": "v/animals_insects_11.ogg",
+          "thumbAsset": "t/animals_insects_11.webp",
+          "imageAsset": "i/animals_insects_11.webp",
+          "wideAsset": "w/animals_insects_11.webp"
+        },
+        {
+          "id": "animals_insects_12",
+          "name": "آخوندک",
+          "voiceClip": "v/animals_insects_12.ogg",
+          "thumbAsset": "t/animals_insects_12.webp",
+          "imageAsset": "i/animals_insects_12.webp",
+          "wideAsset": "w/animals_insects_12.webp"
+        },
+        {
+          "id": "animals_insects_13",
+          "name": "کرم شب‌تاب",
+          "voiceClip": "v/animals_insects_13.ogg",
+          "thumbAsset": "t/animals_insects_13.webp",
+          "imageAsset": "i/animals_insects_13.webp",
+          "wideAsset": "w/animals_insects_13.webp"
+        },
+        {
+          "id": "animals_insects_14",
+          "name": "جیرجیرک",
+          "voiceClip": "v/animals_insects_14.ogg",
+          "thumbAsset": "t/animals_insects_14.webp",
+          "imageAsset": "i/animals_insects_14.webp",
+          "wideAsset": "w/animals_insects_14.webp",
+          "animalSoundAsset": "asfx/animals_insects_14.ogg"
+        },
+        {
+          "id": "animals_insects_15",
+          "name": "زنبور قرمز",
+          "voiceClip": "v/animals_insects_15.ogg",
+          "thumbAsset": "t/animals_insects_15.webp",
+          "imageAsset": "i/animals_insects_15.webp",
+          "wideAsset": "w/animals_insects_15.webp",
+          "animalSoundAsset": "asfx/animals_insects_15.ogg"
+        },
+        {
+          "id": "animals_insects_16",
+          "name": "کرم ابریشم",
+          "voiceClip": "v/animals_insects_16.ogg",
+          "thumbAsset": "t/animals_insects_16.webp",
+          "imageAsset": "i/animals_insects_16.webp",
+          "wideAsset": "w/animals_insects_16.webp"
+        },
+        {
+          "id": "animals_insects_17",
+          "name": "شاپرک",
+          "voiceClip": "v/animals_insects_17.ogg",
+          "thumbAsset": "t/animals_insects_17.webp",
+          "imageAsset": "i/animals_insects_17.webp",
+          "wideAsset": "w/animals_insects_17.webp",
+          "animalSoundAsset": "asfx/animals_insects_17.ogg"
+        },
+        {
+          "id": "animals_insects_18",
+          "name": "سوسک",
+          "voiceClip": "v/animals_insects_18.ogg",
+          "thumbAsset": "t/animals_insects_18.webp",
+          "imageAsset": "i/animals_insects_18.webp",
+          "wideAsset": "w/animals_insects_18.webp",
+          "animalSoundAsset": null
+        }
+      ]
+    },
+    {
+      "id": "animals_dino",
+      "title": "دایناسورها",
+      "domain": "animals",
+      "level": 0,
+      "cardAsset": "c/animals_dino.webp",
+      "quizCardAsset": "c/quiz_animals_dino.webp",
+      "voiceClip": "v/animals_dino_hdr.ogg",
+      "quizVoiceClip": "v/qm_animals_dino.ogg",
+      "items": [
+        {
+          "id": "animals_dino_00",
+          "name": "تی‌رکس",
+          "voiceClip": "v/animals_dino_00.ogg",
+          "thumbAsset": "t/animals_dino_00.webp",
+          "imageAsset": "i/animals_dino_00.webp",
+          "wideAsset": "w/animals_dino_00.webp",
+          "animalSoundAsset": "asfx/animals_dino_00.ogg"
+        },
+        {
+          "id": "animals_dino_01",
+          "name": "تریسراتوپس",
+          "voiceClip": "v/animals_dino_01.ogg",
+          "thumbAsset": "t/animals_dino_01.webp",
+          "imageAsset": "i/animals_dino_01.webp",
+          "wideAsset": "w/animals_dino_01.webp",
+          "animalSoundAsset": "asfx/animals_dino_01.ogg"
+        },
+        {
+          "id": "animals_dino_02",
+          "name": "براکیوسوروس",
+          "voiceClip": "v/animals_dino_02.ogg",
+          "thumbAsset": "t/animals_dino_02.webp",
+          "imageAsset": "i/animals_dino_02.webp",
+          "wideAsset": "w/animals_dino_02.webp",
+          "animalSoundAsset": "asfx/animals_dino_02.ogg"
+        },
+        {
+          "id": "animals_dino_03",
+          "name": "استگوسوروس",
+          "voiceClip": "v/animals_dino_03.ogg",
+          "thumbAsset": "t/animals_dino_03.webp",
+          "imageAsset": "i/animals_dino_03.webp",
+          "wideAsset": "w/animals_dino_03.webp",
+          "animalSoundAsset": "asfx/animals_dino_03.ogg"
+        },
+        {
+          "id": "animals_dino_04",
+          "name": "پتروداکتیل",
+          "voiceClip": "v/animals_dino_04.ogg",
+          "thumbAsset": "t/animals_dino_04.webp",
+          "imageAsset": "i/animals_dino_04.webp",
+          "wideAsset": "w/animals_dino_04.webp",
+          "animalSoundAsset": "asfx/animals_dino_04.ogg"
+        },
+        {
+          "id": "animals_dino_05",
+          "name": "آنکیلوسوروس",
+          "voiceClip": "v/animals_dino_05.ogg",
+          "thumbAsset": "t/animals_dino_05.webp",
+          "imageAsset": "i/animals_dino_05.webp",
+          "wideAsset": "w/animals_dino_05.webp",
+          "animalSoundAsset": "asfx/animals_dino_05.ogg"
+        },
+        {
+          "id": "animals_dino_06",
+          "name": "ولوسیراپتور",
+          "voiceClip": "v/animals_dino_06.ogg",
+          "thumbAsset": "t/animals_dino_06.webp",
+          "imageAsset": "i/animals_dino_06.webp",
+          "wideAsset": "w/animals_dino_06.webp",
+          "animalSoundAsset": "asfx/animals_dino_06.ogg"
+        },
+        {
+          "id": "animals_dino_07",
+          "name": "اسپینوسوروس",
+          "voiceClip": "v/animals_dino_07.ogg",
+          "thumbAsset": "t/animals_dino_07.webp",
+          "imageAsset": "i/animals_dino_07.webp",
+          "wideAsset": "w/animals_dino_07.webp",
+          "animalSoundAsset": "asfx/animals_dino_07.ogg"
+        },
+        {
+          "id": "animals_dino_08",
+          "name": "دیپلودوکوس",
+          "voiceClip": "v/animals_dino_08.ogg",
+          "thumbAsset": "t/animals_dino_08.webp",
+          "imageAsset": "i/animals_dino_08.webp",
+          "wideAsset": "w/animals_dino_08.webp",
+          "animalSoundAsset": "asfx/animals_dino_08.ogg"
+        },
+        {
+          "id": "animals_dino_09",
+          "name": "پاراسورولوفوس",
+          "voiceClip": "v/animals_dino_09.ogg",
+          "thumbAsset": "t/animals_dino_09.webp",
+          "imageAsset": "i/animals_dino_09.webp",
+          "wideAsset": "w/animals_dino_09.webp",
+          "animalSoundAsset": "asfx/animals_dino_09.ogg"
+        },
+        {
+          "id": "animals_dino_10",
+          "name": "ایگوانودون",
+          "voiceClip": "v/animals_dino_10.ogg",
+          "thumbAsset": "t/animals_dino_10.webp",
+          "imageAsset": "i/animals_dino_10.webp",
+          "wideAsset": "w/animals_dino_10.webp",
+          "animalSoundAsset": "asfx/animals_dino_10.ogg"
+        },
+        {
+          "id": "animals_dino_11",
+          "name": "پلیزیوسوروس",
+          "voiceClip": "v/animals_dino_11.ogg",
+          "thumbAsset": "t/animals_dino_11.webp",
+          "imageAsset": "i/animals_dino_11.webp",
+          "wideAsset": "w/animals_dino_11.webp",
+          "animalSoundAsset": "asfx/animals_dino_11.ogg"
+        },
+        {
+          "id": "animals_dino_12",
+          "name": "موساسوروس",
+          "voiceClip": "v/animals_dino_12.ogg",
+          "thumbAsset": "t/animals_dino_12.webp",
+          "imageAsset": "i/animals_dino_12.webp",
+          "wideAsset": "w/animals_dino_12.webp",
+          "animalSoundAsset": "asfx/animals_dino_12.ogg"
+        },
+        {
+          "id": "animals_dino_13",
+          "name": "آلوسوروس",
+          "voiceClip": "v/animals_dino_13.ogg",
+          "thumbAsset": "t/animals_dino_13.webp",
+          "imageAsset": "i/animals_dino_13.webp",
+          "wideAsset": "w/animals_dino_13.webp",
+          "animalSoundAsset": "asfx/animals_dino_13.ogg"
+        },
+        {
+          "id": "animals_dino_14",
+          "name": "کارنوتوروس",
+          "voiceClip": "v/animals_dino_14.ogg",
+          "thumbAsset": "t/animals_dino_14.webp",
+          "imageAsset": "i/animals_dino_14.webp",
+          "wideAsset": "w/animals_dino_14.webp",
+          "animalSoundAsset": "asfx/animals_dino_14.ogg"
+        },
+        {
+          "id": "animals_dino_15",
+          "name": "پاکی‌سفالوسوروس",
+          "voiceClip": "v/animals_dino_15.ogg",
+          "thumbAsset": "t/animals_dino_15.webp",
+          "imageAsset": "i/animals_dino_15.webp",
+          "wideAsset": "w/animals_dino_15.webp",
+          "animalSoundAsset": "asfx/animals_dino_15.ogg"
+        },
+        {
+          "id": "animals_dino_16",
+          "name": "دیلوفوسوروس",
+          "voiceClip": "v/animals_dino_16.ogg",
+          "thumbAsset": "t/animals_dino_16.webp",
+          "imageAsset": "i/animals_dino_16.webp",
+          "wideAsset": "w/animals_dino_16.webp",
+          "animalSoundAsset": "asfx/animals_dino_16.ogg"
+        },
+        {
+          "id": "animals_dino_17",
+          "name": "آرکئوپتریکس",
+          "voiceClip": "v/animals_dino_17.ogg",
+          "thumbAsset": "t/animals_dino_17.webp",
+          "imageAsset": "i/animals_dino_17.webp",
+          "wideAsset": "w/animals_dino_17.webp",
+          "animalSoundAsset": "asfx/animals_dino_17.ogg"
+        }
+      ]
+    },
+    {
+      "id": "jobs_1",
+      "title": "دسته اول",
+      "domain": "jobs",
+      "level": 1,
+      "cardAsset": "c/jobs_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/jobs_1_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "jobs_1_00",
+          "name": "پزشک",
+          "voiceClip": "v/jobs_1_00.ogg",
+          "thumbAsset": "t/jobs_1_00.webp",
+          "imageAsset": "i/jobs_1_00.webp",
+          "wideAsset": "w/jobs_1_00.webp"
+        },
+        {
+          "id": "jobs_1_01",
+          "name": "پرستار",
+          "voiceClip": "v/jobs_1_01.ogg",
+          "thumbAsset": "t/jobs_1_01.webp",
+          "imageAsset": "i/jobs_1_01.webp",
+          "wideAsset": "w/jobs_1_01.webp"
+        },
+        {
+          "id": "jobs_1_02",
+          "name": "پلیس",
+          "voiceClip": "v/jobs_1_02.ogg",
+          "thumbAsset": "t/jobs_1_02.webp",
+          "imageAsset": "i/jobs_1_02.webp",
+          "wideAsset": "w/jobs_1_02.webp"
+        },
+        {
+          "id": "jobs_1_03",
+          "name": "آتش‌نشان",
+          "voiceClip": "v/jobs_1_03.ogg",
+          "thumbAsset": "t/jobs_1_03.webp",
+          "imageAsset": "i/jobs_1_03.webp",
+          "wideAsset": "w/jobs_1_03.webp"
+        },
+        {
+          "id": "jobs_1_04",
+          "name": "معلم",
+          "voiceClip": "v/jobs_1_04.ogg",
+          "thumbAsset": "t/jobs_1_04.webp",
+          "imageAsset": "i/jobs_1_04.webp",
+          "wideAsset": "w/jobs_1_04.webp"
+        },
+        {
+          "id": "jobs_1_05",
+          "name": "آشپز",
+          "voiceClip": "v/jobs_1_05.ogg",
+          "thumbAsset": "t/jobs_1_05.webp",
+          "imageAsset": "i/jobs_1_05.webp",
+          "wideAsset": "w/jobs_1_05.webp"
+        },
+        {
+          "id": "jobs_1_06",
+          "name": "نانوا",
+          "voiceClip": "v/jobs_1_06.ogg",
+          "thumbAsset": "t/jobs_1_06.webp",
+          "imageAsset": "i/jobs_1_06.webp",
+          "wideAsset": "w/jobs_1_06.webp"
+        },
+        {
+          "id": "jobs_1_07",
+          "name": "راننده",
+          "voiceClip": "v/jobs_1_07.ogg",
+          "thumbAsset": "t/jobs_1_07.webp",
+          "imageAsset": "i/jobs_1_07.webp",
+          "wideAsset": "w/jobs_1_07.webp"
+        },
+        {
+          "id": "jobs_1_08",
+          "name": "فروشنده",
+          "voiceClip": "v/jobs_1_08.ogg",
+          "thumbAsset": "t/jobs_1_08.webp",
+          "imageAsset": "i/jobs_1_08.webp",
+          "wideAsset": "w/jobs_1_08.webp"
+        },
+        {
+          "id": "jobs_1_09",
+          "name": "تعمیرکار",
+          "voiceClip": "v/jobs_1_09.ogg",
+          "thumbAsset": "t/jobs_1_09.webp",
+          "imageAsset": "i/jobs_1_09.webp",
+          "wideAsset": "w/jobs_1_09.webp"
+        },
+        {
+          "id": "jobs_1_10",
+          "name": "آرایشگر",
+          "voiceClip": "v/jobs_1_10.ogg",
+          "thumbAsset": "t/jobs_1_10.webp",
+          "imageAsset": "i/jobs_1_10.webp",
+          "wideAsset": "w/jobs_1_10.webp"
+        },
+        {
+          "id": "jobs_1_11",
+          "name": "کشاورز",
+          "voiceClip": "v/jobs_1_11.ogg",
+          "thumbAsset": "t/jobs_1_11.webp",
+          "imageAsset": "i/jobs_1_11.webp",
+          "wideAsset": "w/jobs_1_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "jobs_2",
+      "title": "دسته دوم",
+      "domain": "jobs",
+      "level": 2,
+      "cardAsset": "c/jobs_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/jobs_2_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "jobs_2_00",
+          "name": "دندان‌پزشک",
+          "voiceClip": "v/jobs_2_00.ogg",
+          "thumbAsset": "t/jobs_2_00.webp",
+          "imageAsset": "i/jobs_2_00.webp",
+          "wideAsset": "w/jobs_2_00.webp"
+        },
+        {
+          "id": "jobs_2_01",
+          "name": "دامپزشک",
+          "voiceClip": "v/jobs_2_01.ogg",
+          "thumbAsset": "t/jobs_2_01.webp",
+          "imageAsset": "i/jobs_2_01.webp",
+          "wideAsset": "w/jobs_2_01.webp"
+        },
+        {
+          "id": "jobs_2_02",
+          "name": "خلبان",
+          "voiceClip": "v/jobs_2_02.ogg",
+          "thumbAsset": "t/jobs_2_02.webp",
+          "imageAsset": "i/jobs_2_02.webp",
+          "wideAsset": "w/jobs_2_02.webp"
+        },
+        {
+          "id": "jobs_2_03",
+          "name": "عکاس و فیلم‌بردار",
+          "voiceClip": "v/jobs_2_03.ogg",
+          "thumbAsset": "t/jobs_2_03.webp",
+          "imageAsset": "i/jobs_2_03.webp",
+          "wideAsset": "w/jobs_2_03.webp"
+        },
+        {
+          "id": "jobs_2_04",
+          "name": "طراح و تدوینگر",
+          "voiceClip": "v/jobs_2_04.ogg",
+          "thumbAsset": "t/jobs_2_04.webp",
+          "imageAsset": "i/jobs_2_04.webp",
+          "wideAsset": "w/jobs_2_04.webp"
+        },
+        {
+          "id": "jobs_2_05",
+          "name": "کارمند",
+          "voiceClip": "v/jobs_2_05.ogg",
+          "thumbAsset": "t/jobs_2_05.webp",
+          "imageAsset": "i/jobs_2_05.webp",
+          "wideAsset": "w/jobs_2_05.webp"
+        },
+        {
+          "id": "jobs_2_06",
+          "name": "نقاش",
+          "voiceClip": "v/jobs_2_06.ogg",
+          "thumbAsset": "t/jobs_2_06.webp",
+          "imageAsset": "i/jobs_2_06.webp",
+          "wideAsset": "w/jobs_2_06.webp"
+        },
+        {
+          "id": "jobs_2_07",
+          "name": "نجار",
+          "voiceClip": "v/jobs_2_07.ogg",
+          "thumbAsset": "t/jobs_2_07.webp",
+          "imageAsset": "i/jobs_2_07.webp",
+          "wideAsset": "w/jobs_2_07.webp"
+        },
+        {
+          "id": "jobs_2_08",
+          "name": "خیاط",
+          "voiceClip": "v/jobs_2_08.ogg",
+          "thumbAsset": "t/jobs_2_08.webp",
+          "imageAsset": "i/jobs_2_08.webp",
+          "wideAsset": "w/jobs_2_08.webp"
+        },
+        {
+          "id": "jobs_2_09",
+          "name": "پستچی",
+          "voiceClip": "v/jobs_2_09.ogg",
+          "thumbAsset": "t/jobs_2_09.webp",
+          "imageAsset": "i/jobs_2_09.webp",
+          "wideAsset": "w/jobs_2_09.webp"
+        },
+        {
+          "id": "jobs_2_10",
+          "name": "باغبان",
+          "voiceClip": "v/jobs_2_10.ogg",
+          "thumbAsset": "t/jobs_2_10.webp",
+          "imageAsset": "i/jobs_2_10.webp",
+          "wideAsset": "w/jobs_2_10.webp"
+        },
+        {
+          "id": "jobs_2_11",
+          "name": "پاکبان",
+          "voiceClip": "v/jobs_2_11.ogg",
+          "thumbAsset": "t/jobs_2_11.webp",
+          "imageAsset": "i/jobs_2_11.webp",
+          "wideAsset": "w/jobs_2_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "jobs_3",
+      "title": "دسته سوم",
+      "domain": "jobs",
+      "level": 3,
+      "cardAsset": "c/jobs_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/jobs_3_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "jobs_3_00",
+          "name": "فضانورد",
+          "voiceClip": "v/jobs_3_00.ogg",
+          "thumbAsset": "t/jobs_3_00.webp",
+          "imageAsset": "i/jobs_3_00.webp",
+          "wideAsset": "w/jobs_3_00.webp"
+        },
+        {
+          "id": "jobs_3_01",
+          "name": "مهندس",
+          "voiceClip": "v/jobs_3_01.ogg",
+          "thumbAsset": "t/jobs_3_01.webp",
+          "imageAsset": "i/jobs_3_01.webp",
+          "wideAsset": "w/jobs_3_01.webp"
+        },
+        {
+          "id": "jobs_3_02",
+          "name": "دانشمند",
+          "voiceClip": "v/jobs_3_02.ogg",
+          "thumbAsset": "t/jobs_3_02.webp",
+          "imageAsset": "i/jobs_3_02.webp",
+          "wideAsset": "w/jobs_3_02.webp"
+        },
+        {
+          "id": "jobs_3_03",
+          "name": "داروساز",
+          "voiceClip": "v/jobs_3_03.ogg",
+          "thumbAsset": "t/jobs_3_03.webp",
+          "imageAsset": "i/jobs_3_03.webp",
+          "wideAsset": "w/jobs_3_03.webp"
+        },
+        {
+          "id": "jobs_3_04",
+          "name": "برنامه‌نویس",
+          "voiceClip": "v/jobs_3_04.ogg",
+          "thumbAsset": "t/jobs_3_04.webp",
+          "imageAsset": "i/jobs_3_04.webp",
+          "wideAsset": "w/jobs_3_04.webp"
+        },
+        {
+          "id": "jobs_3_05",
+          "name": "خبرنگار",
+          "voiceClip": "v/jobs_3_05.ogg",
+          "thumbAsset": "t/jobs_3_05.webp",
+          "imageAsset": "i/jobs_3_05.webp",
+          "wideAsset": "w/jobs_3_05.webp"
+        },
+        {
+          "id": "jobs_3_06",
+          "name": "ملوان",
+          "voiceClip": "v/jobs_3_06.ogg",
+          "thumbAsset": "t/jobs_3_06.webp",
+          "imageAsset": "i/jobs_3_06.webp",
+          "wideAsset": "w/jobs_3_06.webp"
+        },
+        {
+          "id": "jobs_3_07",
+          "name": "مهماندار",
+          "voiceClip": "v/jobs_3_07.ogg",
+          "thumbAsset": "t/jobs_3_07.webp",
+          "imageAsset": "i/jobs_3_07.webp",
+          "wideAsset": "w/jobs_3_07.webp"
+        },
+        {
+          "id": "jobs_3_08",
+          "name": "قناد",
+          "voiceClip": "v/jobs_3_08.ogg",
+          "thumbAsset": "t/jobs_3_08.webp",
+          "imageAsset": "i/jobs_3_08.webp",
+          "wideAsset": "w/jobs_3_08.webp"
+        },
+        {
+          "id": "jobs_3_09",
+          "name": "قاضی",
+          "voiceClip": "v/jobs_3_09.ogg",
+          "thumbAsset": "t/jobs_3_09.webp",
+          "imageAsset": "i/jobs_3_09.webp",
+          "wideAsset": "w/jobs_3_09.webp"
+        },
+        {
+          "id": "jobs_3_10",
+          "name": "کتابدار",
+          "voiceClip": "v/jobs_3_10.ogg",
+          "thumbAsset": "t/jobs_3_10.webp",
+          "imageAsset": "i/jobs_3_10.webp",
+          "wideAsset": "w/jobs_3_10.webp"
+        },
+        {
+          "id": "jobs_3_11",
+          "name": "نوازنده",
+          "voiceClip": "v/jobs_3_11.ogg",
+          "thumbAsset": "t/jobs_3_11.webp",
+          "imageAsset": "i/jobs_3_11.webp",
+          "wideAsset": "w/jobs_3_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "jobs_4",
+      "title": "دسته چهارم",
+      "domain": "jobs",
+      "level": 4,
+      "cardAsset": "c/jobs_4.webp",
+      "quizCardAsset": "c/level_4.webp",
+      "voiceClip": "v/jobs_4_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_4.ogg",
+      "items": [
+        {
+          "id": "jobs_4_00",
+          "name": "بازیگر",
+          "voiceClip": "v/jobs_4_00.ogg",
+          "thumbAsset": "t/jobs_4_00.webp",
+          "imageAsset": "i/jobs_4_00.webp",
+          "wideAsset": "w/jobs_4_00.webp"
+        },
+        {
+          "id": "jobs_4_01",
+          "name": "خواننده",
+          "voiceClip": "v/jobs_4_01.ogg",
+          "thumbAsset": "t/jobs_4_01.webp",
+          "imageAsset": "i/jobs_4_01.webp",
+          "wideAsset": "w/jobs_4_01.webp"
+        },
+        {
+          "id": "jobs_4_02",
+          "name": "کارگردان",
+          "voiceClip": "v/jobs_4_02.ogg",
+          "thumbAsset": "t/jobs_4_02.webp",
+          "imageAsset": "i/jobs_4_02.webp",
+          "wideAsset": "w/jobs_4_02.webp"
+        },
+        {
+          "id": "jobs_4_03",
+          "name": "نویسنده",
+          "voiceClip": "v/jobs_4_03.ogg",
+          "thumbAsset": "t/jobs_4_03.webp",
+          "imageAsset": "i/jobs_4_03.webp",
+          "wideAsset": "w/jobs_4_03.webp"
+        },
+        {
+          "id": "jobs_4_04",
+          "name": "ورزشکار",
+          "voiceClip": "v/jobs_4_04.ogg",
+          "thumbAsset": "t/jobs_4_04.webp",
+          "imageAsset": "i/jobs_4_04.webp",
+          "wideAsset": "w/jobs_4_04.webp"
+        },
+        {
+          "id": "jobs_4_05",
+          "name": "غواص",
+          "voiceClip": "v/jobs_4_05.ogg",
+          "thumbAsset": "t/jobs_4_05.webp",
+          "imageAsset": "i/jobs_4_05.webp",
+          "wideAsset": "w/jobs_4_05.webp"
+        },
+        {
+          "id": "jobs_4_06",
+          "name": "باستان‌شناس",
+          "voiceClip": "v/jobs_4_06.ogg",
+          "thumbAsset": "t/jobs_4_06.webp",
+          "imageAsset": "i/jobs_4_06.webp",
+          "wideAsset": "w/jobs_4_06.webp"
+        },
+        {
+          "id": "jobs_4_07",
+          "name": "ستاره‌شناس",
+          "voiceClip": "v/jobs_4_07.ogg",
+          "thumbAsset": "t/jobs_4_07.webp",
+          "imageAsset": "i/jobs_4_07.webp",
+          "wideAsset": "w/jobs_4_07.webp"
+        },
+        {
+          "id": "jobs_4_08",
+          "name": "ماهیگیر",
+          "voiceClip": "v/jobs_4_08.ogg",
+          "thumbAsset": "t/jobs_4_08.webp",
+          "imageAsset": "i/jobs_4_08.webp",
+          "wideAsset": "w/jobs_4_08.webp"
+        },
+        {
+          "id": "jobs_4_09",
+          "name": "جنگلبان",
+          "voiceClip": "v/jobs_4_09.ogg",
+          "thumbAsset": "t/jobs_4_09.webp",
+          "imageAsset": "i/jobs_4_09.webp",
+          "wideAsset": "w/jobs_4_09.webp"
+        },
+        {
+          "id": "jobs_4_10",
+          "name": "سفالگر",
+          "voiceClip": "v/jobs_4_10.ogg",
+          "thumbAsset": "t/jobs_4_10.webp",
+          "imageAsset": "i/jobs_4_10.webp",
+          "wideAsset": "w/jobs_4_10.webp"
+        },
+        {
+          "id": "jobs_4_11",
+          "name": "بنّا",
+          "voiceClip": "v/jobs_4_11.ogg",
+          "thumbAsset": "t/jobs_4_11.webp",
+          "imageAsset": "i/jobs_4_11.webp",
+          "wideAsset": "w/jobs_4_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "fruits_1",
+      "title": "دسته اول",
+      "domain": "fruits",
+      "level": 1,
+      "cardAsset": "c/fruits_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/fruits_1_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "fruits_1_00",
+          "name": "سیب",
+          "voiceClip": "v/fruits_1_00.ogg",
+          "thumbAsset": "t/fruits_1_00.webp",
+          "imageAsset": "i/fruits_1_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_01",
+          "name": "موز",
+          "voiceClip": "v/fruits_1_01.ogg",
+          "thumbAsset": "t/fruits_1_01.webp",
+          "imageAsset": "i/fruits_1_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_02",
+          "name": "پرتقال",
+          "voiceClip": "v/fruits_1_02.ogg",
+          "thumbAsset": "t/fruits_1_02.webp",
+          "imageAsset": "i/fruits_1_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_03",
+          "name": "نارنگی",
+          "voiceClip": "v/fruits_1_03.ogg",
+          "thumbAsset": "t/fruits_1_03.webp",
+          "imageAsset": "i/fruits_1_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_04",
+          "name": "توت‌فرنگی",
+          "voiceClip": "v/fruits_1_04.ogg",
+          "thumbAsset": "t/fruits_1_04.webp",
+          "imageAsset": "i/fruits_1_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_05",
+          "name": "انگور",
+          "voiceClip": "v/fruits_1_05.ogg",
+          "thumbAsset": "t/fruits_1_05.webp",
+          "imageAsset": "i/fruits_1_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_06",
+          "name": "هندوانه",
+          "voiceClip": "v/fruits_1_06.ogg",
+          "thumbAsset": "t/fruits_1_06.webp",
+          "imageAsset": "i/fruits_1_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_07",
+          "name": "گلابی",
+          "voiceClip": "v/fruits_1_07.ogg",
+          "thumbAsset": "t/fruits_1_07.webp",
+          "imageAsset": "i/fruits_1_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_08",
+          "name": "هلو",
+          "voiceClip": "v/fruits_1_08.ogg",
+          "thumbAsset": "t/fruits_1_08.webp",
+          "imageAsset": "i/fruits_1_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_09",
+          "name": "گیلاس",
+          "voiceClip": "v/fruits_1_09.ogg",
+          "thumbAsset": "t/fruits_1_09.webp",
+          "imageAsset": "i/fruits_1_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_10",
+          "name": "انار",
+          "voiceClip": "v/fruits_1_10.ogg",
+          "thumbAsset": "t/fruits_1_10.webp",
+          "imageAsset": "i/fruits_1_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_1_11",
+          "name": "کیوی",
+          "voiceClip": "v/fruits_1_11.ogg",
+          "thumbAsset": "t/fruits_1_11.webp",
+          "imageAsset": "i/fruits_1_11.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "fruits_2",
+      "title": "دسته دوم",
+      "domain": "fruits",
+      "level": 2,
+      "cardAsset": "c/fruits_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/fruits_2_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "fruits_2_00",
+          "name": "زردآلو",
+          "voiceClip": "v/fruits_2_00.ogg",
+          "thumbAsset": "t/fruits_2_00.webp",
+          "imageAsset": "i/fruits_2_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_01",
+          "name": "آلبالو",
+          "voiceClip": "v/fruits_2_01.ogg",
+          "thumbAsset": "t/fruits_2_01.webp",
+          "imageAsset": "i/fruits_2_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_02",
+          "name": "شلیل",
+          "voiceClip": "v/fruits_2_02.ogg",
+          "thumbAsset": "t/fruits_2_02.webp",
+          "imageAsset": "i/fruits_2_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_03",
+          "name": "طالبی",
+          "voiceClip": "v/fruits_2_03.ogg",
+          "thumbAsset": "t/fruits_2_03.webp",
+          "imageAsset": "i/fruits_2_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_04",
+          "name": "خربزه",
+          "voiceClip": "v/fruits_2_04.ogg",
+          "thumbAsset": "t/fruits_2_04.webp",
+          "imageAsset": "i/fruits_2_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_05",
+          "name": "آلو سبز",
+          "voiceClip": "v/fruits_2_05.ogg",
+          "thumbAsset": "t/fruits_2_05.webp",
+          "imageAsset": "i/fruits_2_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_06",
+          "name": "آلو",
+          "voiceClip": "v/fruits_2_06.ogg",
+          "thumbAsset": "t/fruits_2_06.webp",
+          "imageAsset": "i/fruits_2_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_07",
+          "name": "انجیر",
+          "voiceClip": "v/fruits_2_07.ogg",
+          "thumbAsset": "t/fruits_2_07.webp",
+          "imageAsset": "i/fruits_2_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_08",
+          "name": "خرما",
+          "voiceClip": "v/fruits_2_08.ogg",
+          "thumbAsset": "t/fruits_2_08.webp",
+          "imageAsset": "i/fruits_2_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_09",
+          "name": "لیمو ترش",
+          "voiceClip": "v/fruits_2_09.ogg",
+          "thumbAsset": "t/fruits_2_09.webp",
+          "imageAsset": "i/fruits_2_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_10",
+          "name": "آناناس",
+          "voiceClip": "v/fruits_2_10.ogg",
+          "thumbAsset": "t/fruits_2_10.webp",
+          "imageAsset": "i/fruits_2_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_2_11",
+          "name": "انبه",
+          "voiceClip": "v/fruits_2_11.ogg",
+          "thumbAsset": "t/fruits_2_11.webp",
+          "imageAsset": "i/fruits_2_11.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "fruits_3",
+      "title": "دسته سوم",
+      "domain": "fruits",
+      "level": 3,
+      "cardAsset": "c/fruits_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/fruits_3_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "fruits_3_00",
+          "name": "نارگیل",
+          "voiceClip": "v/fruits_3_00.ogg",
+          "thumbAsset": "t/fruits_3_00.webp",
+          "imageAsset": "i/fruits_3_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_01",
+          "name": "خرمالو",
+          "voiceClip": "v/fruits_3_01.ogg",
+          "thumbAsset": "t/fruits_3_01.webp",
+          "imageAsset": "i/fruits_3_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_02",
+          "name": "به",
+          "voiceClip": "v/fruits_3_02.ogg",
+          "thumbAsset": "t/fruits_3_02.webp",
+          "imageAsset": "i/fruits_3_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_03",
+          "name": "لیمو شیرین",
+          "voiceClip": "v/fruits_3_03.ogg",
+          "thumbAsset": "t/fruits_3_03.webp",
+          "imageAsset": "i/fruits_3_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_04",
+          "name": "گریپ‌فروت",
+          "voiceClip": "v/fruits_3_04.ogg",
+          "thumbAsset": "t/fruits_3_04.webp",
+          "imageAsset": "i/fruits_3_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_05",
+          "name": "توت سفید",
+          "voiceClip": "v/fruits_3_05.ogg",
+          "thumbAsset": "t/fruits_3_05.webp",
+          "imageAsset": "i/fruits_3_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_06",
+          "name": "شاتوت",
+          "voiceClip": "v/fruits_3_06.ogg",
+          "thumbAsset": "t/fruits_3_06.webp",
+          "imageAsset": "i/fruits_3_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_07",
+          "name": "تمشک",
+          "voiceClip": "v/fruits_3_07.ogg",
+          "thumbAsset": "t/fruits_3_07.webp",
+          "imageAsset": "i/fruits_3_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_08",
+          "name": "بلوبری",
+          "voiceClip": "v/fruits_3_08.ogg",
+          "thumbAsset": "t/fruits_3_08.webp",
+          "imageAsset": "i/fruits_3_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_09",
+          "name": "آووکادو",
+          "voiceClip": "v/fruits_3_09.ogg",
+          "thumbAsset": "t/fruits_3_09.webp",
+          "imageAsset": "i/fruits_3_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_10",
+          "name": "ازگیل",
+          "voiceClip": "v/fruits_3_10.ogg",
+          "thumbAsset": "t/fruits_3_10.webp",
+          "imageAsset": "i/fruits_3_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_11",
+          "name": "زغال‌اخته",
+          "voiceClip": "v/fruits_3_11.ogg",
+          "thumbAsset": "t/fruits_3_11.webp",
+          "imageAsset": "i/fruits_3_11.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_12",
+          "name": "سنجد",
+          "voiceClip": "v/fruits_3_12.ogg",
+          "thumbAsset": "t/fruits_3_12.webp",
+          "imageAsset": "i/fruits_3_12.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_13",
+          "name": "عناب",
+          "voiceClip": "v/fruits_3_13.ogg",
+          "thumbAsset": "t/fruits_3_13.webp",
+          "imageAsset": "i/fruits_3_13.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_14",
+          "name": "پاپایا",
+          "voiceClip": "v/fruits_3_14.ogg",
+          "thumbAsset": "t/fruits_3_14.webp",
+          "imageAsset": "i/fruits_3_14.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "fruits_3_15",
+          "name": "میوه اژدها",
+          "voiceClip": "v/fruits_3_15.ogg",
+          "thumbAsset": "t/fruits_3_15.webp",
+          "imageAsset": "i/fruits_3_15.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "veg_1",
+      "title": "دسته اول",
+      "domain": "veg",
+      "level": 1,
+      "cardAsset": "c/veg_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/veg_1_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "veg_1_00",
+          "name": "خیار",
+          "voiceClip": "v/veg_1_00.ogg",
+          "thumbAsset": "t/veg_1_00.webp",
+          "imageAsset": "i/veg_1_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_01",
+          "name": "گوجه‌فرنگی",
+          "voiceClip": "v/veg_1_01.ogg",
+          "thumbAsset": "t/veg_1_01.webp",
+          "imageAsset": "i/veg_1_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_02",
+          "name": "هویج",
+          "voiceClip": "v/veg_1_02.ogg",
+          "thumbAsset": "t/veg_1_02.webp",
+          "imageAsset": "i/veg_1_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_03",
+          "name": "سیب‌زمینی",
+          "voiceClip": "v/veg_1_03.ogg",
+          "thumbAsset": "t/veg_1_03.webp",
+          "imageAsset": "i/veg_1_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_04",
+          "name": "پیاز",
+          "voiceClip": "v/veg_1_04.ogg",
+          "thumbAsset": "t/veg_1_04.webp",
+          "imageAsset": "i/veg_1_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_05",
+          "name": "کاهو",
+          "voiceClip": "v/veg_1_05.ogg",
+          "thumbAsset": "t/veg_1_05.webp",
+          "imageAsset": "i/veg_1_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_06",
+          "name": "ذرت",
+          "voiceClip": "v/veg_1_06.ogg",
+          "thumbAsset": "t/veg_1_06.webp",
+          "imageAsset": "i/veg_1_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_07",
+          "name": "قارچ",
+          "voiceClip": "v/veg_1_07.ogg",
+          "thumbAsset": "t/veg_1_07.webp",
+          "imageAsset": "i/veg_1_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_08",
+          "name": "بادمجان",
+          "voiceClip": "v/veg_1_08.ogg",
+          "thumbAsset": "t/veg_1_08.webp",
+          "imageAsset": "i/veg_1_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_09",
+          "name": "کدو سبز",
+          "voiceClip": "v/veg_1_09.ogg",
+          "thumbAsset": "t/veg_1_09.webp",
+          "imageAsset": "i/veg_1_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_10",
+          "name": "فلفل دلمه‌ای",
+          "voiceClip": "v/veg_1_10.ogg",
+          "thumbAsset": "t/veg_1_10.webp",
+          "imageAsset": "i/veg_1_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_1_11",
+          "name": "نخود فرنگی",
+          "voiceClip": "v/veg_1_11.ogg",
+          "thumbAsset": "t/veg_1_11.webp",
+          "imageAsset": "i/veg_1_11.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "veg_2",
+      "title": "دسته دوم",
+      "domain": "veg",
+      "level": 2,
+      "cardAsset": "c/veg_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/veg_2_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "veg_2_00",
+          "name": "سیر",
+          "voiceClip": "v/veg_2_00.ogg",
+          "thumbAsset": "t/veg_2_00.webp",
+          "imageAsset": "i/veg_2_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_01",
+          "name": "لوبیا سبز",
+          "voiceClip": "v/veg_2_01.ogg",
+          "thumbAsset": "t/veg_2_01.webp",
+          "imageAsset": "i/veg_2_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_02",
+          "name": "کلم سفید",
+          "voiceClip": "v/veg_2_02.ogg",
+          "thumbAsset": "t/veg_2_02.webp",
+          "imageAsset": "i/veg_2_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_03",
+          "name": "کلم بروکلی",
+          "voiceClip": "v/veg_2_03.ogg",
+          "thumbAsset": "t/veg_2_03.webp",
+          "imageAsset": "i/veg_2_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_04",
+          "name": "گل کلم",
+          "voiceClip": "v/veg_2_04.ogg",
+          "thumbAsset": "t/veg_2_04.webp",
+          "imageAsset": "i/veg_2_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_05",
+          "name": "کدو تنبل",
+          "voiceClip": "v/veg_2_05.ogg",
+          "thumbAsset": "t/veg_2_05.webp",
+          "imageAsset": "i/veg_2_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_06",
+          "name": "اسفناج",
+          "voiceClip": "v/veg_2_06.ogg",
+          "thumbAsset": "t/veg_2_06.webp",
+          "imageAsset": "i/veg_2_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_07",
+          "name": "تربچه",
+          "voiceClip": "v/veg_2_07.ogg",
+          "thumbAsset": "t/veg_2_07.webp",
+          "imageAsset": "i/veg_2_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_08",
+          "name": "فلفل تند",
+          "voiceClip": "v/veg_2_08.ogg",
+          "thumbAsset": "t/veg_2_08.webp",
+          "imageAsset": "i/veg_2_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_09",
+          "name": "لبو",
+          "voiceClip": "v/veg_2_09.ogg",
+          "thumbAsset": "t/veg_2_09.webp",
+          "imageAsset": "i/veg_2_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_10",
+          "name": "شلغم",
+          "voiceClip": "v/veg_2_10.ogg",
+          "thumbAsset": "t/veg_2_10.webp",
+          "imageAsset": "i/veg_2_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_2_11",
+          "name": "کرفس",
+          "voiceClip": "v/veg_2_11.ogg",
+          "thumbAsset": "t/veg_2_11.webp",
+          "imageAsset": "i/veg_2_11.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "veg_3",
+      "title": "دسته سوم",
+      "domain": "veg",
+      "level": 3,
+      "cardAsset": "c/veg_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/veg_3_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "veg_3_00",
+          "name": "پیازچه",
+          "voiceClip": "v/veg_3_00.ogg",
+          "thumbAsset": "t/veg_3_00.webp",
+          "imageAsset": "i/veg_3_00.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_01",
+          "name": "کلم بنفش",
+          "voiceClip": "v/veg_3_01.ogg",
+          "thumbAsset": "t/veg_3_01.webp",
+          "imageAsset": "i/veg_3_01.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_02",
+          "name": "بامیه",
+          "voiceClip": "v/veg_3_02.ogg",
+          "thumbAsset": "t/veg_3_02.webp",
+          "imageAsset": "i/veg_3_02.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_03",
+          "name": "باقلا",
+          "voiceClip": "v/veg_3_03.ogg",
+          "thumbAsset": "t/veg_3_03.webp",
+          "imageAsset": "i/veg_3_03.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_04",
+          "name": "نعناع",
+          "voiceClip": "v/veg_3_04.ogg",
+          "thumbAsset": "t/veg_3_04.webp",
+          "imageAsset": "i/veg_3_04.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_05",
+          "name": "ریحان",
+          "voiceClip": "v/veg_3_05.ogg",
+          "thumbAsset": "t/veg_3_05.webp",
+          "imageAsset": "i/veg_3_05.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_06",
+          "name": "جعفری",
+          "voiceClip": "v/veg_3_06.ogg",
+          "thumbAsset": "t/veg_3_06.webp",
+          "imageAsset": "i/veg_3_06.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_07",
+          "name": "شوید",
+          "voiceClip": "v/veg_3_07.ogg",
+          "thumbAsset": "t/veg_3_07.webp",
+          "imageAsset": "i/veg_3_07.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_08",
+          "name": "تره",
+          "voiceClip": "v/veg_3_08.ogg",
+          "thumbAsset": "t/veg_3_08.webp",
+          "imageAsset": "i/veg_3_08.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_09",
+          "name": "مارچوبه",
+          "voiceClip": "v/veg_3_09.ogg",
+          "thumbAsset": "t/veg_3_09.webp",
+          "imageAsset": "i/veg_3_09.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_10",
+          "name": "زنجبیل",
+          "voiceClip": "v/veg_3_10.ogg",
+          "thumbAsset": "t/veg_3_10.webp",
+          "imageAsset": "i/veg_3_10.webp",
+          "wideAsset": null
+        },
+        {
+          "id": "veg_3_11",
+          "name": "ریواس",
+          "voiceClip": "v/veg_3_11.ogg",
+          "thumbAsset": "t/veg_3_11.webp",
+          "imageAsset": "i/veg_3_11.webp",
+          "wideAsset": null
+        }
+      ]
+    },
+    {
+      "id": "colors_1",
+      "title": "دسته اول",
+      "domain": "colors",
+      "level": 1,
+      "cardAsset": "c/colors_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/colors_1_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "colors_1_00",
+          "name": "قرمز",
+          "voiceClip": "v/colors_1_00.ogg",
+          "colorHex": "#E53935",
+          "colorHex2": null,
+          "colorFamily": "red"
+        },
+        {
+          "id": "colors_1_01",
+          "name": "آبی",
+          "voiceClip": "v/colors_1_01.ogg",
+          "colorHex": "#1E88E5",
+          "colorHex2": null,
+          "colorFamily": "blue"
+        },
+        {
+          "id": "colors_1_02",
+          "name": "زرد",
+          "voiceClip": "v/colors_1_02.ogg",
+          "colorHex": "#FDD835",
+          "colorHex2": null,
+          "colorFamily": "yellow"
+        },
+        {
+          "id": "colors_1_03",
+          "name": "سبز",
+          "voiceClip": "v/colors_1_03.ogg",
+          "colorHex": "#43A047",
+          "colorHex2": null,
+          "colorFamily": "green"
+        },
+        {
+          "id": "colors_1_04",
+          "name": "نارنجی",
+          "voiceClip": "v/colors_1_04.ogg",
+          "colorHex": "#FB8C00",
+          "colorHex2": null,
+          "colorFamily": "orange"
+        },
+        {
+          "id": "colors_1_05",
+          "name": "بنفش",
+          "voiceClip": "v/colors_1_05.ogg",
+          "colorHex": "#8E24AA",
+          "colorHex2": null,
+          "colorFamily": "purple"
+        },
+        {
+          "id": "colors_1_06",
+          "name": "صورتی",
+          "voiceClip": "v/colors_1_06.ogg",
+          "colorHex": "#F48FB1",
+          "colorHex2": null,
+          "colorFamily": "pink"
+        },
+        {
+          "id": "colors_1_07",
+          "name": "قهوه‌ای",
+          "voiceClip": "v/colors_1_07.ogg",
+          "colorHex": "#795548",
+          "colorHex2": null,
+          "colorFamily": "brown"
+        },
+        {
+          "id": "colors_1_08",
+          "name": "سفید",
+          "voiceClip": "v/colors_1_08.ogg",
+          "colorHex": "#FFFFFF",
+          "colorHex2": null,
+          "colorFamily": "white"
+        },
+        {
+          "id": "colors_1_09",
+          "name": "مشکی",
+          "voiceClip": "v/colors_1_09.ogg",
+          "colorHex": "#212121",
+          "colorHex2": null,
+          "colorFamily": "black"
+        },
+        {
+          "id": "colors_1_10",
+          "name": "طوسی",
+          "voiceClip": "v/colors_1_10.ogg",
+          "colorHex": "#9E9E9E",
+          "colorHex2": null,
+          "colorFamily": "gray"
+        },
+        {
+          "id": "colors_1_11",
+          "name": "طلایی",
+          "voiceClip": "v/colors_1_11.ogg",
+          "colorHex": "#FFD54F",
+          "colorHex2": "#C69214",
+          "colorFamily": "gold"
+        }
+      ]
+    },
+    {
+      "id": "colors_2",
+      "title": "دسته دوم",
+      "domain": "colors",
+      "level": 2,
+      "cardAsset": "c/colors_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/colors_2_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "colors_2_00",
+          "name": "نقره‌ای",
+          "voiceClip": "v/colors_2_00.ogg",
+          "colorHex": "#E0E5EC",
+          "colorHex2": "#9EA7B3",
+          "colorFamily": "silver"
+        },
+        {
+          "id": "colors_2_01",
+          "name": "سرمه‌ای",
+          "voiceClip": "v/colors_2_01.ogg",
+          "colorHex": "#1A237E",
+          "colorHex2": null,
+          "colorFamily": "blue_dark"
+        },
+        {
+          "id": "colors_2_02",
+          "name": "آبی آسمانی",
+          "voiceClip": "v/colors_2_02.ogg",
+          "colorHex": "#4FC3F7",
+          "colorHex2": null,
+          "colorFamily": "blue_light"
+        },
+        {
+          "id": "colors_2_03",
+          "name": "فیروزه‌ای",
+          "voiceClip": "v/colors_2_03.ogg",
+          "colorHex": "#00BCD4",
+          "colorHex2": null,
+          "colorFamily": "cyan"
+        },
+        {
+          "id": "colors_2_04",
+          "name": "سبز روشن",
+          "voiceClip": "v/colors_2_04.ogg",
+          "colorHex": "#81C784",
+          "colorHex2": null,
+          "colorFamily": "green_light"
+        },
+        {
+          "id": "colors_2_05",
+          "name": "سبز تیره",
+          "voiceClip": "v/colors_2_05.ogg",
+          "colorHex": "#1B5E20",
+          "colorHex2": null,
+          "colorFamily": "green_dark"
+        },
+        {
+          "id": "colors_2_06",
+          "name": "زرشکی",
+          "voiceClip": "v/colors_2_06.ogg",
+          "colorHex": "#880E4F",
+          "colorHex2": null,
+          "colorFamily": "red_dark"
+        },
+        {
+          "id": "colors_2_07",
+          "name": "سرخابی",
+          "voiceClip": "v/colors_2_07.ogg",
+          "colorHex": "#D81B60",
+          "colorHex2": null,
+          "colorFamily": "magenta"
+        },
+        {
+          "id": "colors_2_08",
+          "name": "یاسی",
+          "voiceClip": "v/colors_2_08.ogg",
+          "colorHex": "#B39DDB",
+          "colorHex2": null,
+          "colorFamily": "lavender"
+        },
+        {
+          "id": "colors_2_09",
+          "name": "کرم",
+          "voiceClip": "v/colors_2_09.ogg",
+          "colorHex": "#FFF3D6",
+          "colorHex2": null,
+          "colorFamily": "cream"
+        },
+        {
+          "id": "colors_2_10",
+          "name": "لیمویی",
+          "voiceClip": "v/colors_2_10.ogg",
+          "colorHex": "#E6EE33",
+          "colorHex2": null,
+          "colorFamily": "lime"
+        },
+        {
+          "id": "colors_2_11",
+          "name": "هلویی",
+          "voiceClip": "v/colors_2_11.ogg",
+          "colorHex": "#FFAB91",
+          "colorHex2": null,
+          "colorFamily": "peach"
+        }
+      ]
+    },
+    {
+      "id": "colors_3",
+      "title": "دسته سوم",
+      "domain": "colors",
+      "level": 3,
+      "cardAsset": "c/colors_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/colors_3_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "colors_3_00",
+          "name": "برنزی",
+          "voiceClip": "v/colors_3_00.ogg",
+          "colorHex": "#CD853F",
+          "colorHex2": "#7E4B1E",
+          "colorFamily": "bronze"
+        },
+        {
+          "id": "colors_3_01",
+          "name": "نیلی",
+          "voiceClip": "v/colors_3_01.ogg",
+          "colorHex": "#3949AB",
+          "colorHex2": null,
+          "colorFamily": "indigo"
+        },
+        {
+          "id": "colors_3_02",
+          "name": "زیتونی",
+          "voiceClip": "v/colors_3_02.ogg",
+          "colorHex": "#827717",
+          "colorHex2": null,
+          "colorFamily": "olive"
+        },
+        {
+          "id": "colors_3_03",
+          "name": "یشمی",
+          "voiceClip": "v/colors_3_03.ogg",
+          "colorHex": "#2E7D6B",
+          "colorHex2": null,
+          "colorFamily": "jade"
+        },
+        {
+          "id": "colors_3_04",
+          "name": "خردلی",
+          "voiceClip": "v/colors_3_04.ogg",
+          "colorHex": "#D4A017",
+          "colorHex2": null,
+          "colorFamily": "mustard"
+        },
+        {
+          "id": "colors_3_05",
+          "name": "مرجانی",
+          "voiceClip": "v/colors_3_05.ogg",
+          "colorHex": "#FF6F61",
+          "colorHex2": null,
+          "colorFamily": "coral"
+        },
+        {
+          "id": "colors_3_06",
+          "name": "گلبهی",
+          "voiceClip": "v/colors_3_06.ogg",
+          "colorHex": "#F8BBD0",
+          "colorHex2": null,
+          "colorFamily": "blush"
+        },
+        {
+          "id": "colors_3_07",
+          "name": "عنابی",
+          "voiceClip": "v/colors_3_07.ogg",
+          "colorHex": "#6D1B2B",
+          "colorHex2": null,
+          "colorFamily": "red_dark"
+        },
+        {
+          "id": "colors_3_08",
+          "name": "ارغوانی",
+          "voiceClip": "v/colors_3_08.ogg",
+          "colorHex": "#6A1B9A",
+          "colorHex2": null,
+          "colorFamily": "purple_deep"
+        },
+        {
+          "id": "colors_3_09",
+          "name": "بادمجانی",
+          "voiceClip": "v/colors_3_09.ogg",
+          "colorHex": "#4A235A",
+          "colorHex2": null,
+          "colorFamily": "eggplant"
+        },
+        {
+          "id": "colors_3_10",
+          "name": "آجری",
+          "voiceClip": "v/colors_3_10.ogg",
+          "colorHex": "#C6412A",
+          "colorHex2": null,
+          "colorFamily": "red_brick"
+        },
+        {
+          "id": "colors_3_11",
+          "name": "نوک‌مدادی",
+          "voiceClip": "v/colors_3_11.ogg",
+          "colorHex": "#455A64",
+          "colorHex2": null,
+          "colorFamily": "charcoal"
+        }
+      ]
+    },
+    {
+      "id": "shapes_1",
+      "title": "دسته اول",
+      "domain": "shapes",
+      "level": 1,
+      "cardAsset": "c/shapes_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/shapes_1_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "shapes_1_00",
+          "name": "گردی",
+          "voiceClip": "v/shapes_1_00.ogg",
+          "shapeKind": "circle"
+        },
+        {
+          "id": "shapes_1_01",
+          "name": "سه‌گوش",
+          "voiceClip": "v/shapes_1_01.ogg",
+          "shapeKind": "triangle"
+        },
+        {
+          "id": "shapes_1_02",
+          "name": "چهارگوش",
+          "voiceClip": "v/shapes_1_02.ogg",
+          "shapeKind": "square"
+        },
+        {
+          "id": "shapes_1_03",
+          "name": "تخم‌مرغی",
+          "voiceClip": "v/shapes_1_03.ogg",
+          "shapeKind": "egg"
+        },
+        {
+          "id": "shapes_1_04",
+          "name": "ستاره",
+          "voiceClip": "v/shapes_1_04.ogg",
+          "shapeKind": "star"
+        },
+        {
+          "id": "shapes_1_05",
+          "name": "قلب",
+          "voiceClip": "v/shapes_1_05.ogg",
+          "shapeKind": "heart"
+        },
+        {
+          "id": "shapes_1_06",
+          "name": "ماه",
+          "voiceClip": "v/shapes_1_06.ogg",
+          "shapeKind": "moon"
+        },
+        {
+          "id": "shapes_1_07",
+          "name": "قطره",
+          "voiceClip": "v/shapes_1_07.ogg",
+          "shapeKind": "drop"
+        },
+        {
+          "id": "shapes_1_08",
+          "name": "ابر",
+          "voiceClip": "v/shapes_1_08.ogg",
+          "shapeKind": "cloud"
+        },
+        {
+          "id": "shapes_1_09",
+          "name": "حلقه",
+          "voiceClip": "v/shapes_1_09.ogg",
+          "shapeKind": "ring"
+        },
+        {
+          "id": "shapes_1_10",
+          "name": "الماس",
+          "voiceClip": "v/shapes_1_10.ogg",
+          "shapeKind": "diamond_cut"
+        },
+        {
+          "id": "shapes_1_11",
+          "name": "فلش",
+          "voiceClip": "v/shapes_1_11.ogg",
+          "shapeKind": "arrow"
+        }
+      ]
+    },
+    {
+      "id": "shapes_2",
+      "title": "دسته دوم",
+      "domain": "shapes",
+      "level": 2,
+      "cardAsset": "c/shapes_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/shapes_2_hdr.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "shapes_2_00",
+          "name": "دایره",
+          "voiceClip": "v/shapes_2_00.ogg",
+          "shapeKind": "circle"
+        },
+        {
+          "id": "shapes_2_01",
+          "name": "مربع",
+          "voiceClip": "v/shapes_2_01.ogg",
+          "shapeKind": "square"
+        },
+        {
+          "id": "shapes_2_02",
+          "name": "مستطیل",
+          "voiceClip": "v/shapes_2_02.ogg",
+          "shapeKind": "rectangle"
+        },
+        {
+          "id": "shapes_2_03",
+          "name": "مثلث",
+          "voiceClip": "v/shapes_2_03.ogg",
+          "shapeKind": "triangle"
+        },
+        {
+          "id": "shapes_2_04",
+          "name": "بیضی",
+          "voiceClip": "v/shapes_2_04.ogg",
+          "shapeKind": "oval"
+        },
+        {
+          "id": "shapes_2_05",
+          "name": "لوزی",
+          "voiceClip": "v/shapes_2_05.ogg",
+          "shapeKind": "rhombus"
+        },
+        {
+          "id": "shapes_2_06",
+          "name": "نیم‌دایره",
+          "voiceClip": "v/shapes_2_06.ogg",
+          "shapeKind": "semicircle"
+        },
+        {
+          "id": "shapes_2_07",
+          "name": "ذوزنقه",
+          "voiceClip": "v/shapes_2_07.ogg",
+          "shapeKind": "trapezoid"
+        },
+        {
+          "id": "shapes_2_08",
+          "name": "متوازی‌الاضلاع",
+          "voiceClip": "v/shapes_2_08.ogg",
+          "shapeKind": "parallelogram"
+        },
+        {
+          "id": "shapes_2_09",
+          "name": "پنج‌ضلعی",
+          "voiceClip": "v/shapes_2_09.ogg",
+          "shapeKind": "pentagon"
+        },
+        {
+          "id": "shapes_2_10",
+          "name": "شش‌ضلعی",
+          "voiceClip": "v/shapes_2_10.ogg",
+          "shapeKind": "hexagon"
+        },
+        {
+          "id": "shapes_2_11",
+          "name": "هشت‌ضلعی",
+          "voiceClip": "v/shapes_2_11.ogg",
+          "shapeKind": "octagon"
+        }
+      ]
+    },
+    {
+      "id": "numbers_0_9",
+      "title": "۰ تا ۹",
+      "domain": "numbers",
+      "level": 0,
+      "cardAsset": "c/numbers_0_9.webp",
+      "quizCardAsset": "c/numbers_0_9.webp",
+      "voiceClip": "v/numbers_0_9_hdr.ogg",
+      "quizVoiceClip": "v/numbers_0_9_hdr.ogg",
+      "items": [
+        {
+          "id": "numbers_0_9_00",
+          "name": "۰",
+          "displayText": "۰",
+          "voiceClip": "v/numbers_0_9_00.ogg",
+          "colorHex": "#FFD6D6"
+        },
+        {
+          "id": "numbers_0_9_01",
+          "name": "۱",
+          "displayText": "۱",
+          "voiceClip": "v/numbers_0_9_01.ogg",
+          "colorHex": "#CDEEFF"
+        },
+        {
+          "id": "numbers_0_9_02",
+          "name": "۲",
+          "displayText": "۲",
+          "voiceClip": "v/numbers_0_9_02.ogg",
+          "colorHex": "#FFF0B8"
+        },
+        {
+          "id": "numbers_0_9_03",
+          "name": "۳",
+          "displayText": "۳",
+          "voiceClip": "v/numbers_0_9_03.ogg",
+          "colorHex": "#CCF2DE"
+        },
+        {
+          "id": "numbers_0_9_04",
+          "name": "۴",
+          "displayText": "۴",
+          "voiceClip": "v/numbers_0_9_04.ogg",
+          "colorHex": "#E5D4FF"
+        },
+        {
+          "id": "numbers_0_9_05",
+          "name": "۵",
+          "displayText": "۵",
+          "voiceClip": "v/numbers_0_9_05.ogg",
+          "colorHex": "#FFE0C2"
+        },
+        {
+          "id": "numbers_0_9_06",
+          "name": "۶",
+          "displayText": "۶",
+          "voiceClip": "v/numbers_0_9_06.ogg",
+          "colorHex": "#C8F0F0"
+        },
+        {
+          "id": "numbers_0_9_07",
+          "name": "۷",
+          "displayText": "۷",
+          "voiceClip": "v/numbers_0_9_07.ogg",
+          "colorHex": "#FFD6EB"
+        },
+        {
+          "id": "numbers_0_9_08",
+          "name": "۸",
+          "displayText": "۸",
+          "voiceClip": "v/numbers_0_9_08.ogg",
+          "colorHex": "#E4F5C8"
+        },
+        {
+          "id": "numbers_0_9_09",
+          "name": "۹",
+          "displayText": "۹",
+          "voiceClip": "v/numbers_0_9_09.ogg",
+          "colorHex": "#D4DCFF"
+        }
+      ]
+    },
+    {
+      "id": "numbers_10_19",
+      "title": "۱۰ تا ۱۹",
+      "domain": "numbers",
+      "level": 0,
+      "cardAsset": "c/numbers_10_19.webp",
+      "quizCardAsset": "c/numbers_10_19.webp",
+      "voiceClip": "v/numbers_10_19_hdr.ogg",
+      "quizVoiceClip": "v/numbers_10_19_hdr.ogg",
+      "items": [
+        {
+          "id": "numbers_10_19_00",
+          "name": "۱۰",
+          "displayText": "۱۰",
+          "voiceClip": "v/numbers_10_19_00.ogg",
+          "colorHex": "#CCF2DE"
+        },
+        {
+          "id": "numbers_10_19_01",
+          "name": "۱۱",
+          "displayText": "۱۱",
+          "voiceClip": "v/numbers_10_19_01.ogg",
+          "colorHex": "#E5D4FF"
+        },
+        {
+          "id": "numbers_10_19_02",
+          "name": "۱۲",
+          "displayText": "۱۲",
+          "voiceClip": "v/numbers_10_19_02.ogg",
+          "colorHex": "#FFE0C2"
+        },
+        {
+          "id": "numbers_10_19_03",
+          "name": "۱۳",
+          "displayText": "۱۳",
+          "voiceClip": "v/numbers_10_19_03.ogg",
+          "colorHex": "#C8F0F0"
+        },
+        {
+          "id": "numbers_10_19_04",
+          "name": "۱۴",
+          "displayText": "۱۴",
+          "voiceClip": "v/numbers_10_19_04.ogg",
+          "colorHex": "#FFD6EB"
+        },
+        {
+          "id": "numbers_10_19_05",
+          "name": "۱۵",
+          "displayText": "۱۵",
+          "voiceClip": "v/numbers_10_19_05.ogg",
+          "colorHex": "#E4F5C8"
+        },
+        {
+          "id": "numbers_10_19_06",
+          "name": "۱۶",
+          "displayText": "۱۶",
+          "voiceClip": "v/numbers_10_19_06.ogg",
+          "colorHex": "#D4DCFF"
+        },
+        {
+          "id": "numbers_10_19_07",
+          "name": "۱۷",
+          "displayText": "۱۷",
+          "voiceClip": "v/numbers_10_19_07.ogg",
+          "colorHex": "#FFEAB8"
+        },
+        {
+          "id": "numbers_10_19_08",
+          "name": "۱۸",
+          "displayText": "۱۸",
+          "voiceClip": "v/numbers_10_19_08.ogg",
+          "colorHex": "#D2F5E8"
+        },
+        {
+          "id": "numbers_10_19_09",
+          "name": "۱۹",
+          "displayText": "۱۹",
+          "voiceClip": "v/numbers_10_19_09.ogg",
+          "colorHex": "#F3D6F7"
+        }
+      ]
+    },
+    {
+      "id": "numbers_20_29",
+      "title": "۲۰ تا ۲۹",
+      "domain": "numbers",
+      "level": 0,
+      "cardAsset": "c/numbers_20_29.webp",
+      "quizCardAsset": "c/numbers_20_29.webp",
+      "voiceClip": "v/numbers_20_29_hdr.ogg",
+      "quizVoiceClip": "v/numbers_20_29_hdr.ogg",
+      "items": [
+        {
+          "id": "numbers_20_29_00",
+          "name": "۲۰",
+          "displayText": "۲۰",
+          "voiceClip": "v/numbers_20_29_00.ogg",
+          "colorHex": "#FFD6EB"
+        },
+        {
+          "id": "numbers_20_29_01",
+          "name": "۲۱",
+          "displayText": "۲۱",
+          "voiceClip": "v/numbers_20_29_01.ogg",
+          "colorHex": "#E4F5C8"
+        },
+        {
+          "id": "numbers_20_29_02",
+          "name": "۲۲",
+          "displayText": "۲۲",
+          "voiceClip": "v/numbers_20_29_02.ogg",
+          "colorHex": "#D4DCFF"
+        },
+        {
+          "id": "numbers_20_29_03",
+          "name": "۲۳",
+          "displayText": "۲۳",
+          "voiceClip": "v/numbers_20_29_03.ogg",
+          "colorHex": "#FFEAB8"
+        },
+        {
+          "id": "numbers_20_29_04",
+          "name": "۲۴",
+          "displayText": "۲۴",
+          "voiceClip": "v/numbers_20_29_04.ogg",
+          "colorHex": "#D2F5E8"
+        },
+        {
+          "id": "numbers_20_29_05",
+          "name": "۲۵",
+          "displayText": "۲۵",
+          "voiceClip": "v/numbers_20_29_05.ogg",
+          "colorHex": "#F3D6F7"
+        },
+        {
+          "id": "numbers_20_29_06",
+          "name": "۲۶",
+          "displayText": "۲۶",
+          "voiceClip": "v/numbers_20_29_06.ogg",
+          "colorHex": "#FFD9C9"
+        },
+        {
+          "id": "numbers_20_29_07",
+          "name": "۲۷",
+          "displayText": "۲۷",
+          "voiceClip": "v/numbers_20_29_07.ogg",
+          "colorHex": "#C4E3FA"
+        },
+        {
+          "id": "numbers_20_29_08",
+          "name": "۲۸",
+          "displayText": "۲۸",
+          "voiceClip": "v/numbers_20_29_08.ogg",
+          "colorHex": "#FAF0C0"
+        },
+        {
+          "id": "numbers_20_29_09",
+          "name": "۲۹",
+          "displayText": "۲۹",
+          "voiceClip": "v/numbers_20_29_09.ogg",
+          "colorHex": "#D1EDD0"
+        }
+      ]
+    },
+    {
+      "id": "numbers_tens",
+      "title": "۱۰ تا ۱۰۰",
+      "domain": "numbers",
+      "level": 0,
+      "cardAsset": "c/numbers_tens.webp",
+      "quizCardAsset": "c/numbers_tens.webp",
+      "voiceClip": "v/numbers_tens_hdr.ogg",
+      "quizVoiceClip": "v/numbers_tens_hdr.ogg",
+      "items": [
+        {
+          "id": "numbers_tens_00",
+          "name": "۱۰",
+          "displayText": "۱۰",
+          "voiceClip": "v/numbers_10_19_00.ogg",
+          "colorHex": "#D2F5E8"
+        },
+        {
+          "id": "numbers_tens_01",
+          "name": "۲۰",
+          "displayText": "۲۰",
+          "voiceClip": "v/numbers_20_29_00.ogg",
+          "colorHex": "#F3D6F7"
+        },
+        {
+          "id": "numbers_tens_02",
+          "name": "۳۰",
+          "displayText": "۳۰",
+          "voiceClip": "v/numbers_tens_02.ogg",
+          "colorHex": "#FFD9C9"
+        },
+        {
+          "id": "numbers_tens_03",
+          "name": "۴۰",
+          "displayText": "۴۰",
+          "voiceClip": "v/numbers_tens_03.ogg",
+          "colorHex": "#C4E3FA"
+        },
+        {
+          "id": "numbers_tens_04",
+          "name": "۵۰",
+          "displayText": "۵۰",
+          "voiceClip": "v/numbers_tens_04.ogg",
+          "colorHex": "#FAF0C0"
+        },
+        {
+          "id": "numbers_tens_05",
+          "name": "۶۰",
+          "displayText": "۶۰",
+          "voiceClip": "v/numbers_tens_05.ogg",
+          "colorHex": "#D1EDD0"
+        },
+        {
+          "id": "numbers_tens_06",
+          "name": "۷۰",
+          "displayText": "۷۰",
+          "voiceClip": "v/numbers_tens_06.ogg",
+          "colorHex": "#E0D4F7"
+        },
+        {
+          "id": "numbers_tens_07",
+          "name": "۸۰",
+          "displayText": "۸۰",
+          "voiceClip": "v/numbers_tens_07.ogg",
+          "colorHex": "#FFDCE3"
+        },
+        {
+          "id": "numbers_tens_08",
+          "name": "۹۰",
+          "displayText": "۹۰",
+          "voiceClip": "v/numbers_tens_08.ogg",
+          "colorHex": "#CCF0E6"
+        },
+        {
+          "id": "numbers_tens_09",
+          "name": "۱۰۰",
+          "displayText": "۱۰۰",
+          "voiceClip": "v/numbers_tens_09.ogg",
+          "colorHex": "#FFE5CC"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_fa",
+      "title": "الفبای فارسی",
+      "domain": "alphabet",
+      "level": 0,
+      "cardAsset": "c/alphabet_fa.webp",
+      "quizCardAsset": "c/alphabet_fa.webp",
+      "voiceClip": "v/alphabet_fa_hdr.ogg",
+      "quizVoiceClip": "v/alphabet_fa_hdr.ogg",
+      "items": [
+        {
+          "id": "alphabet_fa_00",
+          "name": "الف",
+          "displayText": "آ ا",
+          "voiceClip": "v/alphabet_fa_00.ogg",
+          "colorHex": "#FFD6D6"
+        },
+        {
+          "id": "alphabet_fa_01",
+          "name": "ب",
+          "displayText": "ب",
+          "voiceClip": "v/alphabet_fa_01.ogg",
+          "colorHex": "#CDEEFF"
+        },
+        {
+          "id": "alphabet_fa_02",
+          "name": "پ",
+          "displayText": "پ",
+          "voiceClip": "v/alphabet_fa_02.ogg",
+          "colorHex": "#FFF0B8"
+        },
+        {
+          "id": "alphabet_fa_03",
+          "name": "ت",
+          "displayText": "ت",
+          "voiceClip": "v/alphabet_fa_03.ogg",
+          "colorHex": "#CCF2DE"
+        },
+        {
+          "id": "alphabet_fa_04",
+          "name": "ث",
+          "displayText": "ث",
+          "voiceClip": "v/alphabet_fa_04.ogg",
+          "colorHex": "#E5D4FF"
+        },
+        {
+          "id": "alphabet_fa_05",
+          "name": "ج",
+          "displayText": "ج",
+          "voiceClip": "v/alphabet_fa_05.ogg",
+          "colorHex": "#FFE0C2"
+        },
+        {
+          "id": "alphabet_fa_06",
+          "name": "چ",
+          "displayText": "چ",
+          "voiceClip": "v/alphabet_fa_06.ogg",
+          "colorHex": "#C8F0F0"
+        },
+        {
+          "id": "alphabet_fa_07",
+          "name": "ح",
+          "displayText": "ح",
+          "voiceClip": "v/alphabet_fa_07.ogg",
+          "colorHex": "#FFD6EB"
+        },
+        {
+          "id": "alphabet_fa_08",
+          "name": "خ",
+          "displayText": "خ",
+          "voiceClip": "v/alphabet_fa_08.ogg",
+          "colorHex": "#E4F5C8"
+        },
+        {
+          "id": "alphabet_fa_09",
+          "name": "د",
+          "displayText": "د",
+          "voiceClip": "v/alphabet_fa_09.ogg",
+          "colorHex": "#D4DCFF"
+        },
+        {
+          "id": "alphabet_fa_10",
+          "name": "ذ",
+          "displayText": "ذ",
+          "voiceClip": "v/alphabet_fa_10.ogg",
+          "colorHex": "#FFEAB8"
+        },
+        {
+          "id": "alphabet_fa_11",
+          "name": "ر",
+          "displayText": "ر",
+          "voiceClip": "v/alphabet_fa_11.ogg",
+          "colorHex": "#D2F5E8"
+        },
+        {
+          "id": "alphabet_fa_12",
+          "name": "ز",
+          "displayText": "ز",
+          "voiceClip": "v/alphabet_fa_12.ogg",
+          "colorHex": "#F3D6F7"
+        },
+        {
+          "id": "alphabet_fa_13",
+          "name": "ژ",
+          "displayText": "ژ",
+          "voiceClip": "v/alphabet_fa_13.ogg",
+          "colorHex": "#FFD9C9"
+        },
+        {
+          "id": "alphabet_fa_14",
+          "name": "س",
+          "displayText": "س",
+          "voiceClip": "v/alphabet_fa_14.ogg",
+          "colorHex": "#C4E3FA"
+        },
+        {
+          "id": "alphabet_fa_15",
+          "name": "ش",
+          "displayText": "ش",
+          "voiceClip": "v/alphabet_fa_15.ogg",
+          "colorHex": "#FAF0C0"
+        },
+        {
+          "id": "alphabet_fa_16",
+          "name": "ص",
+          "displayText": "ص",
+          "voiceClip": "v/alphabet_fa_16.ogg",
+          "colorHex": "#D1EDD0"
+        },
+        {
+          "id": "alphabet_fa_17",
+          "name": "ض",
+          "displayText": "ض",
+          "voiceClip": "v/alphabet_fa_17.ogg",
+          "colorHex": "#E0D4F7"
+        },
+        {
+          "id": "alphabet_fa_18",
+          "name": "ط",
+          "displayText": "ط",
+          "voiceClip": "v/alphabet_fa_18.ogg",
+          "colorHex": "#FFDCE3"
+        },
+        {
+          "id": "alphabet_fa_19",
+          "name": "ظ",
+          "displayText": "ظ",
+          "voiceClip": "v/alphabet_fa_19.ogg",
+          "colorHex": "#CCF0E6"
+        },
+        {
+          "id": "alphabet_fa_20",
+          "name": "ع",
+          "displayText": "ع",
+          "voiceClip": "v/alphabet_fa_20.ogg",
+          "colorHex": "#FFE5CC"
+        },
+        {
+          "id": "alphabet_fa_21",
+          "name": "غ",
+          "displayText": "غ",
+          "voiceClip": "v/alphabet_fa_21.ogg",
+          "colorHex": "#D6E8FF"
+        },
+        {
+          "id": "alphabet_fa_22",
+          "name": "ف",
+          "displayText": "ف",
+          "voiceClip": "v/alphabet_fa_22.ogg",
+          "colorHex": "#EDF7C6"
+        },
+        {
+          "id": "alphabet_fa_23",
+          "name": "ق",
+          "displayText": "ق",
+          "voiceClip": "v/alphabet_fa_23.ogg",
+          "colorHex": "#F5D9E8"
+        },
+        {
+          "id": "alphabet_fa_24",
+          "name": "ک",
+          "displayText": "ک",
+          "voiceClip": "v/alphabet_fa_24.ogg",
+          "colorHex": "#D0F2F7"
+        },
+        {
+          "id": "alphabet_fa_25",
+          "name": "گ",
+          "displayText": "گ",
+          "voiceClip": "v/alphabet_fa_25.ogg",
+          "colorHex": "#FFDFBF"
+        },
+        {
+          "id": "alphabet_fa_26",
+          "name": "ل",
+          "displayText": "ل",
+          "voiceClip": "v/alphabet_fa_26.ogg",
+          "colorHex": "#DCE0FF"
+        },
+        {
+          "id": "alphabet_fa_27",
+          "name": "م",
+          "displayText": "م",
+          "voiceClip": "v/alphabet_fa_27.ogg",
+          "colorHex": "#F7ECC6"
+        },
+        {
+          "id": "alphabet_fa_28",
+          "name": "ن",
+          "displayText": "ن",
+          "voiceClip": "v/alphabet_fa_28.ogg",
+          "colorHex": "#CCEED8"
+        },
+        {
+          "id": "alphabet_fa_29",
+          "name": "و",
+          "displayText": "و",
+          "voiceClip": "v/alphabet_fa_29.ogg",
+          "colorHex": "#EED6FF"
+        },
+        {
+          "id": "alphabet_fa_30",
+          "name": "ه",
+          "displayText": "ه",
+          "voiceClip": "v/alphabet_fa_30.ogg",
+          "colorHex": "#FFE0D6"
+        },
+        {
+          "id": "alphabet_fa_31",
+          "name": "ی",
+          "displayText": "ی",
+          "voiceClip": "v/alphabet_fa_31.ogg",
+          "colorHex": "#D9F2F0"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_en",
+      "title": "الفبای انگلیسی",
+      "domain": "alphabet",
+      "level": 0,
+      "cardAsset": "c/alphabet_en.webp",
+      "quizCardAsset": "c/alphabet_en.webp",
+      "voiceClip": "v/alphabet_en_hdr.ogg",
+      "quizVoiceClip": "v/alphabet_en_hdr.ogg",
+      "items": [
+        {
+          "id": "alphabet_en_00",
+          "name": "A",
+          "displayText": "A",
+          "voiceClip": "v/alphabet_en_00.ogg",
+          "colorHex": "#FFE0C2"
+        },
+        {
+          "id": "alphabet_en_01",
+          "name": "B",
+          "displayText": "B",
+          "voiceClip": "v/alphabet_en_01.ogg",
+          "colorHex": "#C8F0F0"
+        },
+        {
+          "id": "alphabet_en_02",
+          "name": "C",
+          "displayText": "C",
+          "voiceClip": "v/alphabet_en_02.ogg",
+          "colorHex": "#FFD6EB"
+        },
+        {
+          "id": "alphabet_en_03",
+          "name": "D",
+          "displayText": "D",
+          "voiceClip": "v/alphabet_en_03.ogg",
+          "colorHex": "#E4F5C8"
+        },
+        {
+          "id": "alphabet_en_04",
+          "name": "E",
+          "displayText": "E",
+          "voiceClip": "v/alphabet_en_04.ogg",
+          "colorHex": "#D4DCFF"
+        },
+        {
+          "id": "alphabet_en_05",
+          "name": "F",
+          "displayText": "F",
+          "voiceClip": "v/alphabet_en_05.ogg",
+          "colorHex": "#FFEAB8"
+        },
+        {
+          "id": "alphabet_en_06",
+          "name": "G",
+          "displayText": "G",
+          "voiceClip": "v/alphabet_en_06.ogg",
+          "colorHex": "#D2F5E8"
+        },
+        {
+          "id": "alphabet_en_07",
+          "name": "H",
+          "displayText": "H",
+          "voiceClip": "v/alphabet_en_07.ogg",
+          "colorHex": "#F3D6F7"
+        },
+        {
+          "id": "alphabet_en_08",
+          "name": "I",
+          "displayText": "I",
+          "voiceClip": "v/alphabet_en_08.ogg",
+          "colorHex": "#FFD9C9"
+        },
+        {
+          "id": "alphabet_en_09",
+          "name": "J",
+          "displayText": "J",
+          "voiceClip": "v/alphabet_en_09.ogg",
+          "colorHex": "#C4E3FA"
+        },
+        {
+          "id": "alphabet_en_10",
+          "name": "K",
+          "displayText": "K",
+          "voiceClip": "v/alphabet_en_10.ogg",
+          "colorHex": "#FAF0C0"
+        },
+        {
+          "id": "alphabet_en_11",
+          "name": "L",
+          "displayText": "L",
+          "voiceClip": "v/alphabet_en_11.ogg",
+          "colorHex": "#D1EDD0"
+        },
+        {
+          "id": "alphabet_en_12",
+          "name": "M",
+          "displayText": "M",
+          "voiceClip": "v/alphabet_en_12.ogg",
+          "colorHex": "#E0D4F7"
+        },
+        {
+          "id": "alphabet_en_13",
+          "name": "N",
+          "displayText": "N",
+          "voiceClip": "v/alphabet_en_13.ogg",
+          "colorHex": "#FFDCE3"
+        },
+        {
+          "id": "alphabet_en_14",
+          "name": "O",
+          "displayText": "O",
+          "voiceClip": "v/alphabet_en_14.ogg",
+          "colorHex": "#CCF0E6"
+        },
+        {
+          "id": "alphabet_en_15",
+          "name": "P",
+          "displayText": "P",
+          "voiceClip": "v/alphabet_en_15.ogg",
+          "colorHex": "#FFE5CC"
+        },
+        {
+          "id": "alphabet_en_16",
+          "name": "Q",
+          "displayText": "Q",
+          "voiceClip": "v/alphabet_en_16.ogg",
+          "colorHex": "#D6E8FF"
+        },
+        {
+          "id": "alphabet_en_17",
+          "name": "R",
+          "displayText": "R",
+          "voiceClip": "v/alphabet_en_17.ogg",
+          "colorHex": "#EDF7C6"
+        },
+        {
+          "id": "alphabet_en_18",
+          "name": "S",
+          "displayText": "S",
+          "voiceClip": "v/alphabet_en_18.ogg",
+          "colorHex": "#F5D9E8"
+        },
+        {
+          "id": "alphabet_en_19",
+          "name": "T",
+          "displayText": "T",
+          "voiceClip": "v/alphabet_en_19.ogg",
+          "colorHex": "#D0F2F7"
+        },
+        {
+          "id": "alphabet_en_20",
+          "name": "U",
+          "displayText": "U",
+          "voiceClip": "v/alphabet_en_20.ogg",
+          "colorHex": "#FFDFBF"
+        },
+        {
+          "id": "alphabet_en_21",
+          "name": "V",
+          "displayText": "V",
+          "voiceClip": "v/alphabet_en_21.ogg",
+          "colorHex": "#DCE0FF"
+        },
+        {
+          "id": "alphabet_en_22",
+          "name": "W",
+          "displayText": "W",
+          "voiceClip": "v/alphabet_en_22.ogg",
+          "colorHex": "#F7ECC6"
+        },
+        {
+          "id": "alphabet_en_23",
+          "name": "X",
+          "displayText": "X",
+          "voiceClip": "v/alphabet_en_23.ogg",
+          "colorHex": "#CCEED8"
+        },
+        {
+          "id": "alphabet_en_24",
+          "name": "Y",
+          "displayText": "Y",
+          "voiceClip": "v/alphabet_en_24.ogg",
+          "colorHex": "#EED6FF"
+        },
+        {
+          "id": "alphabet_en_25",
+          "name": "Z",
+          "displayText": "Z",
+          "voiceClip": "v/alphabet_en_25.ogg",
+          "colorHex": "#FFE0D6"
+        }
+      ]
+    },
+    {
+      "id": "foods_1",
+      "title": "دسته اول",
+      "domain": "foods",
+      "level": 1,
+      "cardAsset": "c/foods_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/menu_foods.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "foods_1_00",
+          "name": "پیتزا",
+          "voiceClip": "v/foods_1_00.ogg",
+          "thumbAsset": "t/foods_1_00.webp",
+          "imageAsset": "i/foods_1_00.webp"
+        },
+        {
+          "id": "foods_1_01",
+          "name": "همبرگر",
+          "voiceClip": "v/foods_1_01.ogg",
+          "thumbAsset": "t/foods_1_01.webp",
+          "imageAsset": "i/foods_1_01.webp"
+        },
+        {
+          "id": "foods_1_02",
+          "name": "ساندویچ",
+          "voiceClip": "v/foods_1_02.ogg",
+          "thumbAsset": "t/foods_1_02.webp",
+          "imageAsset": "i/foods_1_02.webp"
+        },
+        {
+          "id": "foods_1_03",
+          "name": "سیب‌زمینی سرخ‌کرده",
+          "voiceClip": "v/foods_1_03.ogg",
+          "thumbAsset": "t/foods_1_03.webp",
+          "imageAsset": "i/foods_1_03.webp"
+        },
+        {
+          "id": "foods_1_04",
+          "name": "ماکارونی",
+          "voiceClip": "v/foods_1_04.ogg",
+          "thumbAsset": "t/foods_1_04.webp",
+          "imageAsset": "i/foods_1_04.webp"
+        },
+        {
+          "id": "foods_1_05",
+          "name": "اسپاگتی",
+          "voiceClip": "v/foods_1_05.ogg",
+          "thumbAsset": "t/foods_1_05.webp",
+          "imageAsset": "i/foods_1_05.webp"
+        },
+        {
+          "id": "foods_1_06",
+          "name": "لازانیا",
+          "voiceClip": "v/foods_1_06.ogg",
+          "thumbAsset": "t/foods_1_06.webp",
+          "imageAsset": "i/foods_1_06.webp"
+        },
+        {
+          "id": "foods_1_07",
+          "name": "مرغ سوخاری",
+          "voiceClip": "v/foods_1_07.ogg",
+          "thumbAsset": "t/foods_1_07.webp",
+          "imageAsset": "i/foods_1_07.webp"
+        },
+        {
+          "id": "foods_1_08",
+          "name": "نیمرو",
+          "voiceClip": "v/foods_1_08.ogg",
+          "thumbAsset": "t/foods_1_08.webp",
+          "imageAsset": "i/foods_1_08.webp"
+        },
+        {
+          "id": "foods_1_09",
+          "name": "املت",
+          "voiceClip": "v/foods_1_09.ogg",
+          "thumbAsset": "t/foods_1_09.webp",
+          "imageAsset": "i/foods_1_09.webp"
+        },
+        {
+          "id": "foods_1_10",
+          "name": "سوپ",
+          "voiceClip": "v/foods_1_10.ogg",
+          "thumbAsset": "t/foods_1_10.webp",
+          "imageAsset": "i/foods_1_10.webp"
+        },
+        {
+          "id": "foods_1_11",
+          "name": "نان",
+          "voiceClip": "v/foods_1_11.ogg",
+          "thumbAsset": "t/foods_1_11.webp",
+          "imageAsset": "i/foods_1_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "foods_2",
+      "title": "دسته دوم",
+      "domain": "foods",
+      "level": 2,
+      "cardAsset": "c/foods_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/menu_foods.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "foods_2_00",
+          "name": "کباب کوبیده",
+          "voiceClip": "v/foods_2_00.ogg",
+          "thumbAsset": "t/foods_2_00.webp",
+          "imageAsset": "i/foods_2_00.webp"
+        },
+        {
+          "id": "foods_2_01",
+          "name": "جوجه کباب",
+          "voiceClip": "v/foods_2_01.ogg",
+          "thumbAsset": "t/foods_2_01.webp",
+          "imageAsset": "i/foods_2_01.webp"
+        },
+        {
+          "id": "foods_2_02",
+          "name": "زرشک‌پلو با مرغ",
+          "voiceClip": "v/foods_2_02.ogg",
+          "thumbAsset": "t/foods_2_02.webp",
+          "imageAsset": "i/foods_2_02.webp"
+        },
+        {
+          "id": "foods_2_03",
+          "name": "قرمه‌سبزی",
+          "voiceClip": "v/foods_2_03.ogg",
+          "thumbAsset": "t/foods_2_03.webp",
+          "imageAsset": "i/foods_2_03.webp"
+        },
+        {
+          "id": "foods_2_04",
+          "name": "قیمه",
+          "voiceClip": "v/foods_2_04.ogg",
+          "thumbAsset": "t/foods_2_04.webp",
+          "imageAsset": "i/foods_2_04.webp"
+        },
+        {
+          "id": "foods_2_05",
+          "name": "عدس‌پلو",
+          "voiceClip": "v/foods_2_05.ogg",
+          "thumbAsset": "t/foods_2_05.webp",
+          "imageAsset": "i/foods_2_05.webp"
+        },
+        {
+          "id": "foods_2_06",
+          "name": "باقالی‌پلو",
+          "voiceClip": "v/foods_2_06.ogg",
+          "thumbAsset": "t/foods_2_06.webp",
+          "imageAsset": "i/foods_2_06.webp"
+        },
+        {
+          "id": "foods_2_07",
+          "name": "برنج",
+          "voiceClip": "v/foods_2_07.ogg",
+          "thumbAsset": "t/foods_2_07.webp",
+          "imageAsset": "i/foods_2_07.webp"
+        },
+        {
+          "id": "foods_2_08",
+          "name": "کتلت",
+          "voiceClip": "v/foods_2_08.ogg",
+          "thumbAsset": "t/foods_2_08.webp",
+          "imageAsset": "i/foods_2_08.webp"
+        },
+        {
+          "id": "foods_2_09",
+          "name": "کوکو سبزی",
+          "voiceClip": "v/foods_2_09.ogg",
+          "thumbAsset": "t/foods_2_09.webp",
+          "imageAsset": "i/foods_2_09.webp"
+        },
+        {
+          "id": "foods_2_10",
+          "name": "سالاد الویه",
+          "voiceClip": "v/foods_2_10.ogg",
+          "thumbAsset": "t/foods_2_10.webp",
+          "imageAsset": "i/foods_2_10.webp"
+        },
+        {
+          "id": "foods_2_11",
+          "name": "ماهی کبابی",
+          "voiceClip": "v/foods_2_11.ogg",
+          "thumbAsset": "t/foods_2_11.webp",
+          "imageAsset": "i/foods_2_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "foods_3",
+      "title": "دسته سوم",
+      "domain": "foods",
+      "level": 3,
+      "cardAsset": "c/foods_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/menu_foods.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "foods_3_00",
+          "name": "آبگوشت",
+          "voiceClip": "v/foods_3_00.ogg",
+          "thumbAsset": "t/foods_3_00.webp",
+          "imageAsset": "i/foods_3_00.webp"
+        },
+        {
+          "id": "foods_3_01",
+          "name": "آش رشته",
+          "voiceClip": "v/foods_3_01.ogg",
+          "thumbAsset": "t/foods_3_01.webp",
+          "imageAsset": "i/foods_3_01.webp"
+        },
+        {
+          "id": "foods_3_02",
+          "name": "فسنجان",
+          "voiceClip": "v/foods_3_02.ogg",
+          "thumbAsset": "t/foods_3_02.webp",
+          "imageAsset": "i/foods_3_02.webp"
+        },
+        {
+          "id": "foods_3_03",
+          "name": "ته‌چین",
+          "voiceClip": "v/foods_3_03.ogg",
+          "thumbAsset": "t/foods_3_03.webp",
+          "imageAsset": "i/foods_3_03.webp"
+        },
+        {
+          "id": "foods_3_04",
+          "name": "کشک‌بادنجان",
+          "voiceClip": "v/foods_3_04.ogg",
+          "thumbAsset": "t/foods_3_04.webp",
+          "imageAsset": "i/foods_3_04.webp"
+        },
+        {
+          "id": "foods_3_05",
+          "name": "میرزاقاسمی",
+          "voiceClip": "v/foods_3_05.ogg",
+          "thumbAsset": "t/foods_3_05.webp",
+          "imageAsset": "i/foods_3_05.webp"
+        },
+        {
+          "id": "foods_3_06",
+          "name": "نرگسی",
+          "voiceClip": "v/foods_3_06.ogg",
+          "thumbAsset": "t/foods_3_06.webp",
+          "imageAsset": "i/foods_3_06.webp"
+        },
+        {
+          "id": "foods_3_07",
+          "name": "دلمه",
+          "voiceClip": "v/foods_3_07.ogg",
+          "thumbAsset": "t/foods_3_07.webp",
+          "imageAsset": "i/foods_3_07.webp"
+        },
+        {
+          "id": "foods_3_08",
+          "name": "فلافل",
+          "voiceClip": "v/foods_3_08.ogg",
+          "thumbAsset": "t/foods_3_08.webp",
+          "imageAsset": "i/foods_3_08.webp"
+        },
+        {
+          "id": "foods_3_09",
+          "name": "سمبوسه",
+          "voiceClip": "v/foods_3_09.ogg",
+          "thumbAsset": "t/foods_3_09.webp",
+          "imageAsset": "i/foods_3_09.webp"
+        },
+        {
+          "id": "foods_3_10",
+          "name": "میگو سوخاری",
+          "voiceClip": "v/foods_3_10.ogg",
+          "thumbAsset": "t/foods_3_10.webp",
+          "imageAsset": "i/foods_3_10.webp"
+        },
+        {
+          "id": "foods_3_11",
+          "name": "استیک",
+          "voiceClip": "v/foods_3_11.ogg",
+          "thumbAsset": "t/foods_3_11.webp",
+          "imageAsset": "i/foods_3_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "vehicles_1",
+      "title": "دسته اول",
+      "domain": "vehicles",
+      "level": 1,
+      "cardAsset": "c/vehicles_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/menu_vehicles.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "vehicles_1_00",
+          "name": "ماشین",
+          "voiceClip": "v/vehicles_1_00.ogg",
+          "thumbAsset": "t/vehicles_1_00.webp",
+          "imageAsset": "i/vehicles_1_00.webp"
+        },
+        {
+          "id": "vehicles_1_01",
+          "name": "تاکسی",
+          "voiceClip": "v/vehicles_1_01.ogg",
+          "thumbAsset": "t/vehicles_1_01.webp",
+          "imageAsset": "i/vehicles_1_01.webp"
+        },
+        {
+          "id": "vehicles_1_02",
+          "name": "ماشین پلیس",
+          "voiceClip": "v/vehicles_1_02.ogg",
+          "thumbAsset": "t/vehicles_1_02.webp",
+          "imageAsset": "i/vehicles_1_02.webp"
+        },
+        {
+          "id": "vehicles_1_03",
+          "name": "آمبولانس",
+          "voiceClip": "v/vehicles_1_03.ogg",
+          "thumbAsset": "t/vehicles_1_03.webp",
+          "imageAsset": "i/vehicles_1_03.webp"
+        },
+        {
+          "id": "vehicles_1_04",
+          "name": "ماشین آتش‌نشانی",
+          "voiceClip": "v/vehicles_1_04.ogg",
+          "thumbAsset": "t/vehicles_1_04.webp",
+          "imageAsset": "i/vehicles_1_04.webp"
+        },
+        {
+          "id": "vehicles_1_05",
+          "name": "اتوبوس",
+          "voiceClip": "v/vehicles_1_05.ogg",
+          "thumbAsset": "t/vehicles_1_05.webp",
+          "imageAsset": "i/vehicles_1_05.webp"
+        },
+        {
+          "id": "vehicles_1_06",
+          "name": "اتوبوس برقی",
+          "voiceClip": "v/vehicles_1_06.ogg",
+          "thumbAsset": "t/vehicles_1_06.webp",
+          "imageAsset": "i/vehicles_1_06.webp"
+        },
+        {
+          "id": "vehicles_1_07",
+          "name": "دوچرخه",
+          "voiceClip": "v/vehicles_1_07.ogg",
+          "thumbAsset": "t/vehicles_1_07.webp",
+          "imageAsset": "i/vehicles_1_07.webp"
+        },
+        {
+          "id": "vehicles_1_08",
+          "name": "موتورسیکلت",
+          "voiceClip": "v/vehicles_1_08.ogg",
+          "thumbAsset": "t/vehicles_1_08.webp",
+          "imageAsset": "i/vehicles_1_08.webp"
+        },
+        {
+          "id": "vehicles_1_09",
+          "name": "اسکوتر",
+          "voiceClip": "v/vehicles_1_09.ogg",
+          "thumbAsset": "t/vehicles_1_09.webp",
+          "imageAsset": "i/vehicles_1_09.webp"
+        },
+        {
+          "id": "vehicles_1_10",
+          "name": "قطار",
+          "voiceClip": "v/vehicles_1_10.ogg",
+          "thumbAsset": "t/vehicles_1_10.webp",
+          "imageAsset": "i/vehicles_1_10.webp"
+        },
+        {
+          "id": "vehicles_1_11",
+          "name": "هواپیما",
+          "voiceClip": "v/vehicles_1_11.ogg",
+          "thumbAsset": "t/vehicles_1_11.webp",
+          "imageAsset": "i/vehicles_1_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "vehicles_2",
+      "title": "دسته دوم",
+      "domain": "vehicles",
+      "level": 2,
+      "cardAsset": "c/vehicles_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/menu_vehicles.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "vehicles_2_00",
+          "name": "کشتی",
+          "voiceClip": "v/vehicles_2_00.ogg",
+          "thumbAsset": "t/vehicles_2_00.webp",
+          "imageAsset": "i/vehicles_2_00.webp"
+        },
+        {
+          "id": "vehicles_2_01",
+          "name": "قایق بادبانی",
+          "voiceClip": "v/vehicles_2_01.ogg",
+          "thumbAsset": "t/vehicles_2_01.webp",
+          "imageAsset": "i/vehicles_2_01.webp"
+        },
+        {
+          "id": "vehicles_2_02",
+          "name": "قایق پارویی",
+          "voiceClip": "v/vehicles_2_02.ogg",
+          "thumbAsset": "t/vehicles_2_02.webp",
+          "imageAsset": "i/vehicles_2_02.webp"
+        },
+        {
+          "id": "vehicles_2_03",
+          "name": "زیردریایی",
+          "voiceClip": "v/vehicles_2_03.ogg",
+          "thumbAsset": "t/vehicles_2_03.webp",
+          "imageAsset": "i/vehicles_2_03.webp"
+        },
+        {
+          "id": "vehicles_2_04",
+          "name": "جت اسکی",
+          "voiceClip": "v/vehicles_2_04.ogg",
+          "thumbAsset": "t/vehicles_2_04.webp",
+          "imageAsset": "i/vehicles_2_04.webp"
+        },
+        {
+          "id": "vehicles_2_05",
+          "name": "هلیکوپتر",
+          "voiceClip": "v/vehicles_2_05.ogg",
+          "thumbAsset": "t/vehicles_2_05.webp",
+          "imageAsset": "i/vehicles_2_05.webp"
+        },
+        {
+          "id": "vehicles_2_06",
+          "name": "بالون",
+          "voiceClip": "v/vehicles_2_06.ogg",
+          "thumbAsset": "t/vehicles_2_06.webp",
+          "imageAsset": "i/vehicles_2_06.webp"
+        },
+        {
+          "id": "vehicles_2_07",
+          "name": "گلایدر",
+          "voiceClip": "v/vehicles_2_07.ogg",
+          "thumbAsset": "t/vehicles_2_07.webp",
+          "imageAsset": "i/vehicles_2_07.webp"
+        },
+        {
+          "id": "vehicles_2_08",
+          "name": "موشک فضایی",
+          "voiceClip": "v/vehicles_2_08.ogg",
+          "thumbAsset": "t/vehicles_2_08.webp",
+          "imageAsset": "i/vehicles_2_08.webp"
+        },
+        {
+          "id": "vehicles_2_09",
+          "name": "شاتل فضایی",
+          "voiceClip": "v/vehicles_2_09.ogg",
+          "thumbAsset": "t/vehicles_2_09.webp",
+          "imageAsset": "i/vehicles_2_09.webp"
+        },
+        {
+          "id": "vehicles_2_10",
+          "name": "مترو",
+          "voiceClip": "v/vehicles_2_10.ogg",
+          "thumbAsset": "t/vehicles_2_10.webp",
+          "imageAsset": "i/vehicles_2_10.webp"
+        },
+        {
+          "id": "vehicles_2_11",
+          "name": "قطار سریع‌السیر",
+          "voiceClip": "v/vehicles_2_11.ogg",
+          "thumbAsset": "t/vehicles_2_11.webp",
+          "imageAsset": "i/vehicles_2_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "vehicles_3",
+      "title": "دسته سوم",
+      "domain": "vehicles",
+      "level": 3,
+      "cardAsset": "c/vehicles_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/menu_vehicles.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "vehicles_3_00",
+          "name": "کامیون",
+          "voiceClip": "v/vehicles_3_00.ogg",
+          "thumbAsset": "t/vehicles_3_00.webp",
+          "imageAsset": "i/vehicles_3_00.webp"
+        },
+        {
+          "id": "vehicles_3_01",
+          "name": "ماشین زباله",
+          "voiceClip": "v/vehicles_3_01.ogg",
+          "thumbAsset": "t/vehicles_3_01.webp",
+          "imageAsset": "i/vehicles_3_01.webp"
+        },
+        {
+          "id": "vehicles_3_02",
+          "name": "تراکتور",
+          "voiceClip": "v/vehicles_3_02.ogg",
+          "thumbAsset": "t/vehicles_3_02.webp",
+          "imageAsset": "i/vehicles_3_02.webp"
+        },
+        {
+          "id": "vehicles_3_03",
+          "name": "بولدوزر",
+          "voiceClip": "v/vehicles_3_03.ogg",
+          "thumbAsset": "t/vehicles_3_03.webp",
+          "imageAsset": "i/vehicles_3_03.webp"
+        },
+        {
+          "id": "vehicles_3_04",
+          "name": "جرثقیل",
+          "voiceClip": "v/vehicles_3_04.ogg",
+          "thumbAsset": "t/vehicles_3_04.webp",
+          "imageAsset": "i/vehicles_3_04.webp"
+        },
+        {
+          "id": "vehicles_3_05",
+          "name": "لیفتراک",
+          "voiceClip": "v/vehicles_3_05.ogg",
+          "thumbAsset": "t/vehicles_3_05.webp",
+          "imageAsset": "i/vehicles_3_05.webp"
+        },
+        {
+          "id": "vehicles_3_06",
+          "name": "موتور چهارچرخ",
+          "voiceClip": "v/vehicles_3_06.ogg",
+          "thumbAsset": "t/vehicles_3_06.webp",
+          "imageAsset": "i/vehicles_3_06.webp"
+        },
+        {
+          "id": "vehicles_3_07",
+          "name": "هاوربرد",
+          "voiceClip": "v/vehicles_3_07.ogg",
+          "thumbAsset": "t/vehicles_3_07.webp",
+          "imageAsset": "i/vehicles_3_07.webp"
+        },
+        {
+          "id": "vehicles_3_08",
+          "name": "اسکیت‌برد",
+          "voiceClip": "v/vehicles_3_08.ogg",
+          "thumbAsset": "t/vehicles_3_08.webp",
+          "imageAsset": "i/vehicles_3_08.webp"
+        },
+        {
+          "id": "vehicles_3_09",
+          "name": "تله‌کابین",
+          "voiceClip": "v/vehicles_3_09.ogg",
+          "thumbAsset": "t/vehicles_3_09.webp",
+          "imageAsset": "i/vehicles_3_09.webp"
+        },
+        {
+          "id": "vehicles_3_10",
+          "name": "کالسکه",
+          "voiceClip": "v/vehicles_3_10.ogg",
+          "thumbAsset": "t/vehicles_3_10.webp",
+          "imageAsset": "i/vehicles_3_10.webp"
+        }
+      ]
+    },
+    {
+      "id": "clothes_1",
+      "title": "دسته اول",
+      "domain": "clothes",
+      "level": 1,
+      "cardAsset": "c/clothes_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/menu_clothes.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "clothes_1_00",
+          "name": "تی‌شرت",
+          "voiceClip": "v/clothes_1_00.ogg",
+          "thumbAsset": "t/clothes_1_00.webp",
+          "imageAsset": "i/clothes_1_00.webp"
+        },
+        {
+          "id": "clothes_1_01",
+          "name": "پیراهن",
+          "voiceClip": "v/clothes_1_01.ogg",
+          "thumbAsset": "t/clothes_1_01.webp",
+          "imageAsset": "i/clothes_1_01.webp"
+        },
+        {
+          "id": "clothes_1_02",
+          "name": "پلیور",
+          "voiceClip": "v/clothes_1_02.ogg",
+          "thumbAsset": "t/clothes_1_02.webp",
+          "imageAsset": "i/clothes_1_02.webp"
+        },
+        {
+          "id": "clothes_1_03",
+          "name": "کاپشن",
+          "voiceClip": "v/clothes_1_03.ogg",
+          "thumbAsset": "t/clothes_1_03.webp",
+          "imageAsset": "i/clothes_1_03.webp"
+        },
+        {
+          "id": "clothes_1_04",
+          "name": "بارانی",
+          "voiceClip": "v/clothes_1_04.ogg",
+          "thumbAsset": "t/clothes_1_04.webp",
+          "imageAsset": "i/clothes_1_04.webp"
+        },
+        {
+          "id": "clothes_1_05",
+          "name": "جلیقه",
+          "voiceClip": "v/clothes_1_05.ogg",
+          "thumbAsset": "t/clothes_1_05.webp",
+          "imageAsset": "i/clothes_1_05.webp"
+        },
+        {
+          "id": "clothes_1_06",
+          "name": "پالتو",
+          "voiceClip": "v/clothes_1_06.ogg",
+          "thumbAsset": "t/clothes_1_06.webp",
+          "imageAsset": "i/clothes_1_06.webp"
+        },
+        {
+          "id": "clothes_1_07",
+          "name": "شلوار",
+          "voiceClip": "v/clothes_1_07.ogg",
+          "thumbAsset": "t/clothes_1_07.webp",
+          "imageAsset": "i/clothes_1_07.webp"
+        },
+        {
+          "id": "clothes_1_08",
+          "name": "شلوار جین",
+          "voiceClip": "v/clothes_1_08.ogg",
+          "thumbAsset": "t/clothes_1_08.webp",
+          "imageAsset": "i/clothes_1_08.webp"
+        },
+        {
+          "id": "clothes_1_09",
+          "name": "دامن",
+          "voiceClip": "v/clothes_1_09.ogg",
+          "thumbAsset": "t/clothes_1_09.webp",
+          "imageAsset": "i/clothes_1_09.webp"
+        },
+        {
+          "id": "clothes_1_10",
+          "name": "جوراب",
+          "voiceClip": "v/clothes_1_10.ogg",
+          "thumbAsset": "t/clothes_1_10.webp",
+          "imageAsset": "i/clothes_1_10.webp"
+        },
+        {
+          "id": "clothes_1_11",
+          "name": "کفش ورزشی",
+          "voiceClip": "v/clothes_1_11.ogg",
+          "thumbAsset": "t/clothes_1_11.webp",
+          "imageAsset": "i/clothes_1_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "clothes_2",
+      "title": "دسته دوم",
+      "domain": "clothes",
+      "level": 2,
+      "cardAsset": "c/clothes_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/menu_clothes.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "clothes_2_00",
+          "name": "چکمه",
+          "voiceClip": "v/clothes_2_00.ogg",
+          "thumbAsset": "t/clothes_2_00.webp",
+          "imageAsset": "i/clothes_2_00.webp"
+        },
+        {
+          "id": "clothes_2_01",
+          "name": "دمپایی",
+          "voiceClip": "v/clothes_2_01.ogg",
+          "thumbAsset": "t/clothes_2_01.webp",
+          "imageAsset": "i/clothes_2_01.webp"
+        },
+        {
+          "id": "clothes_2_02",
+          "name": "کلاه بافتنی",
+          "voiceClip": "v/clothes_2_02.ogg",
+          "thumbAsset": "t/clothes_2_02.webp",
+          "imageAsset": "i/clothes_2_02.webp"
+        },
+        {
+          "id": "clothes_2_03",
+          "name": "کلاه نقاب‌دار",
+          "voiceClip": "v/clothes_2_03.ogg",
+          "thumbAsset": "t/clothes_2_03.webp",
+          "imageAsset": "i/clothes_2_03.webp"
+        },
+        {
+          "id": "clothes_2_04",
+          "name": "شال‌گردن",
+          "voiceClip": "v/clothes_2_04.ogg",
+          "thumbAsset": "t/clothes_2_04.webp",
+          "imageAsset": "i/clothes_2_04.webp"
+        },
+        {
+          "id": "clothes_2_05",
+          "name": "روسری",
+          "voiceClip": "v/clothes_2_05.ogg",
+          "thumbAsset": "t/clothes_2_05.webp",
+          "imageAsset": "i/clothes_2_05.webp"
+        },
+        {
+          "id": "clothes_2_06",
+          "name": "دستکش بافتنی",
+          "voiceClip": "v/clothes_2_06.ogg",
+          "thumbAsset": "t/clothes_2_06.webp",
+          "imageAsset": "i/clothes_2_06.webp"
+        },
+        {
+          "id": "clothes_2_07",
+          "name": "دستکش چرمی",
+          "voiceClip": "v/clothes_2_07.ogg",
+          "thumbAsset": "t/clothes_2_07.webp",
+          "imageAsset": "i/clothes_2_07.webp"
+        },
+        {
+          "id": "clothes_2_08",
+          "name": "کمربند",
+          "voiceClip": "v/clothes_2_08.ogg",
+          "thumbAsset": "t/clothes_2_08.webp",
+          "imageAsset": "i/clothes_2_08.webp"
+        },
+        {
+          "id": "clothes_2_09",
+          "name": "کراوات",
+          "voiceClip": "v/clothes_2_09.ogg",
+          "thumbAsset": "t/clothes_2_09.webp",
+          "imageAsset": "i/clothes_2_09.webp"
+        },
+        {
+          "id": "clothes_2_10",
+          "name": "پاپیون",
+          "voiceClip": "v/clothes_2_10.ogg",
+          "thumbAsset": "t/clothes_2_10.webp",
+          "imageAsset": "i/clothes_2_10.webp"
+        },
+        {
+          "id": "clothes_2_11",
+          "name": "عینک",
+          "voiceClip": "v/clothes_2_11.ogg",
+          "thumbAsset": "t/clothes_2_11.webp",
+          "imageAsset": "i/clothes_2_11.webp"
+        }
+      ]
+    },
+    {
+      "id": "sports_1",
+      "title": "دسته اول",
+      "domain": "sports",
+      "level": 1,
+      "cardAsset": "c/sports_1.webp",
+      "quizCardAsset": "c/level_1.webp",
+      "voiceClip": "v/menu_sports.ogg",
+      "quizVoiceClip": "v/qm_level_1.ogg",
+      "items": [
+        {
+          "id": "sports_1_00",
+          "name": "فوتبال",
+          "voiceClip": "v/sports_1_00.ogg",
+          "thumbAsset": "t/sports_1_00.webp",
+          "imageAsset": "i/sports_1_00.webp",
+          "wideAsset": "w/sports_1_00.webp"
+        },
+        {
+          "id": "sports_1_01",
+          "name": "بسکتبال",
+          "voiceClip": "v/sports_1_01.ogg",
+          "thumbAsset": "t/sports_1_01.webp",
+          "imageAsset": "i/sports_1_01.webp",
+          "wideAsset": "w/sports_1_01.webp"
+        },
+        {
+          "id": "sports_1_02",
+          "name": "والیبال",
+          "voiceClip": "v/sports_1_02.ogg",
+          "thumbAsset": "t/sports_1_02.webp",
+          "imageAsset": "i/sports_1_02.webp",
+          "wideAsset": "w/sports_1_02.webp"
+        },
+        {
+          "id": "sports_1_03",
+          "name": "تنیس",
+          "voiceClip": "v/sports_1_03.ogg",
+          "thumbAsset": "t/sports_1_03.webp",
+          "imageAsset": "i/sports_1_03.webp",
+          "wideAsset": "w/sports_1_03.webp"
+        },
+        {
+          "id": "sports_1_04",
+          "name": "پینگ‌پنگ",
+          "voiceClip": "v/sports_1_04.ogg",
+          "thumbAsset": "t/sports_1_04.webp",
+          "imageAsset": "i/sports_1_04.webp",
+          "wideAsset": "w/sports_1_04.webp"
+        },
+        {
+          "id": "sports_1_05",
+          "name": "بدمینتون",
+          "voiceClip": "v/sports_1_05.ogg",
+          "thumbAsset": "t/sports_1_05.webp",
+          "imageAsset": "i/sports_1_05.webp",
+          "wideAsset": "w/sports_1_05.webp"
+        },
+        {
+          "id": "sports_1_06",
+          "name": "بولینگ",
+          "voiceClip": "v/sports_1_06.ogg",
+          "thumbAsset": "t/sports_1_06.webp",
+          "imageAsset": "i/sports_1_06.webp",
+          "wideAsset": "w/sports_1_06.webp"
+        },
+        {
+          "id": "sports_1_07",
+          "name": "گلف",
+          "voiceClip": "v/sports_1_07.ogg",
+          "thumbAsset": "t/sports_1_07.webp",
+          "imageAsset": "i/sports_1_07.webp",
+          "wideAsset": "w/sports_1_07.webp"
+        },
+        {
+          "id": "sports_1_08",
+          "name": "هندبال",
+          "voiceClip": "v/sports_1_08.ogg",
+          "thumbAsset": "t/sports_1_08.webp",
+          "imageAsset": "i/sports_1_08.webp",
+          "wideAsset": "w/sports_1_08.webp"
+        },
+        {
+          "id": "sports_1_09",
+          "name": "بیسبال",
+          "voiceClip": "v/sports_1_09.ogg",
+          "thumbAsset": "t/sports_1_09.webp",
+          "imageAsset": "i/sports_1_09.webp",
+          "wideAsset": "w/sports_1_09.webp"
+        },
+        {
+          "id": "sports_1_10",
+          "name": "هاکی",
+          "voiceClip": "v/sports_1_10.ogg",
+          "thumbAsset": "t/sports_1_10.webp",
+          "imageAsset": "i/sports_1_10.webp",
+          "wideAsset": "w/sports_1_10.webp"
+        }
+      ]
+    },
+    {
+      "id": "sports_2",
+      "title": "دسته دوم",
+      "domain": "sports",
+      "level": 2,
+      "cardAsset": "c/sports_2.webp",
+      "quizCardAsset": "c/level_2.webp",
+      "voiceClip": "v/menu_sports.ogg",
+      "quizVoiceClip": "v/qm_level_2.ogg",
+      "items": [
+        {
+          "id": "sports_2_00",
+          "name": "شنا",
+          "voiceClip": "v/sports_2_00.ogg",
+          "thumbAsset": "t/sports_2_00.webp",
+          "imageAsset": "i/sports_2_00.webp",
+          "wideAsset": "w/sports_2_00.webp"
+        },
+        {
+          "id": "sports_2_01",
+          "name": "قایقرانی",
+          "voiceClip": "v/sports_2_01.ogg",
+          "thumbAsset": "t/sports_2_01.webp",
+          "imageAsset": "i/sports_2_01.webp",
+          "wideAsset": "w/sports_2_01.webp"
+        },
+        {
+          "id": "sports_2_02",
+          "name": "موج‌سواری",
+          "voiceClip": "v/sports_2_02.ogg",
+          "thumbAsset": "t/sports_2_02.webp",
+          "imageAsset": "i/sports_2_02.webp",
+          "wideAsset": "w/sports_2_02.webp"
+        },
+        {
+          "id": "sports_2_03",
+          "name": "واترپلو",
+          "voiceClip": "v/sports_2_03.ogg",
+          "thumbAsset": "t/sports_2_03.webp",
+          "imageAsset": "i/sports_2_03.webp",
+          "wideAsset": "w/sports_2_03.webp"
+        },
+        {
+          "id": "sports_2_04",
+          "name": "ژیمناستیک",
+          "voiceClip": "v/sports_2_04.ogg",
+          "thumbAsset": "t/sports_2_04.webp",
+          "imageAsset": "i/sports_2_04.webp",
+          "wideAsset": "w/sports_2_04.webp"
+        },
+        {
+          "id": "sports_2_05",
+          "name": "کاراته",
+          "voiceClip": "v/sports_2_05.ogg",
+          "thumbAsset": "t/sports_2_05.webp",
+          "imageAsset": "i/sports_2_05.webp",
+          "wideAsset": "w/sports_2_05.webp"
+        },
+        {
+          "id": "sports_2_06",
+          "name": "تکواندو",
+          "voiceClip": "v/sports_2_06.ogg",
+          "thumbAsset": "t/sports_2_06.webp",
+          "imageAsset": "i/sports_2_06.webp",
+          "wideAsset": "w/sports_2_06.webp"
+        },
+        {
+          "id": "sports_2_07",
+          "name": "جودو",
+          "voiceClip": "v/sports_2_07.ogg",
+          "thumbAsset": "t/sports_2_07.webp",
+          "imageAsset": "i/sports_2_07.webp",
+          "wideAsset": "w/sports_2_07.webp"
+        },
+        {
+          "id": "sports_2_08",
+          "name": "کشتی",
+          "voiceClip": "v/sports_2_08.ogg",
+          "thumbAsset": "t/sports_2_08.webp",
+          "imageAsset": "i/sports_2_08.webp",
+          "wideAsset": "w/sports_2_08.webp"
+        },
+        {
+          "id": "sports_2_09",
+          "name": "بوکس",
+          "voiceClip": "v/sports_2_09.ogg",
+          "thumbAsset": "t/sports_2_09.webp",
+          "imageAsset": "i/sports_2_09.webp",
+          "wideAsset": "w/sports_2_09.webp"
+        },
+        {
+          "id": "sports_2_10",
+          "name": "شمشیربازی",
+          "voiceClip": "v/sports_2_10.ogg",
+          "thumbAsset": "t/sports_2_10.webp",
+          "imageAsset": "i/sports_2_10.webp",
+          "wideAsset": "w/sports_2_10.webp"
+        }
+      ]
+    },
+    {
+      "id": "sports_3",
+      "title": "دسته سوم",
+      "domain": "sports",
+      "level": 3,
+      "cardAsset": "c/sports_3.webp",
+      "quizCardAsset": "c/level_3.webp",
+      "voiceClip": "v/menu_sports.ogg",
+      "quizVoiceClip": "v/qm_level_3.ogg",
+      "items": [
+        {
+          "id": "sports_3_00",
+          "name": "دویدن",
+          "voiceClip": "v/sports_3_00.ogg",
+          "thumbAsset": "t/sports_3_00.webp",
+          "imageAsset": "i/sports_3_00.webp",
+          "wideAsset": "w/sports_3_00.webp"
+        },
+        {
+          "id": "sports_3_01",
+          "name": "دوچرخه‌سواری",
+          "voiceClip": "v/sports_3_01.ogg",
+          "thumbAsset": "t/sports_3_01.webp",
+          "imageAsset": "i/sports_3_01.webp",
+          "wideAsset": "w/sports_3_01.webp"
+        },
+        {
+          "id": "sports_3_02",
+          "name": "اسکیت",
+          "voiceClip": "v/sports_3_02.ogg",
+          "thumbAsset": "t/sports_3_02.webp",
+          "imageAsset": "i/sports_3_02.webp",
+          "wideAsset": "w/sports_3_02.webp"
+        },
+        {
+          "id": "sports_3_03",
+          "name": "اسکی",
+          "voiceClip": "v/sports_3_03.ogg",
+          "thumbAsset": "t/sports_3_03.webp",
+          "imageAsset": "i/sports_3_03.webp",
+          "wideAsset": "w/sports_3_03.webp"
+        },
+        {
+          "id": "sports_3_04",
+          "name": "اسنوبورد",
+          "voiceClip": "v/sports_3_04.ogg",
+          "thumbAsset": "t/sports_3_04.webp",
+          "imageAsset": "i/sports_3_04.webp",
+          "wideAsset": "w/sports_3_04.webp"
+        },
+        {
+          "id": "sports_3_05",
+          "name": "تیراندازی با کمان",
+          "voiceClip": "v/sports_3_05.ogg",
+          "thumbAsset": "t/sports_3_05.webp",
+          "imageAsset": "i/sports_3_05.webp",
+          "wideAsset": "w/sports_3_05.webp"
+        },
+        {
+          "id": "sports_3_06",
+          "name": "وزنه‌برداری",
+          "voiceClip": "v/sports_3_06.ogg",
+          "thumbAsset": "t/sports_3_06.webp",
+          "imageAsset": "i/sports_3_06.webp",
+          "wideAsset": "w/sports_3_06.webp"
+        },
+        {
+          "id": "sports_3_07",
+          "name": "کوهنوردی",
+          "voiceClip": "v/sports_3_07.ogg",
+          "thumbAsset": "t/sports_3_07.webp",
+          "imageAsset": "i/sports_3_07.webp",
+          "wideAsset": "w/sports_3_07.webp"
+        },
+        {
+          "id": "sports_3_08",
+          "name": "اسب‌سواری",
+          "voiceClip": "v/sports_3_08.ogg",
+          "thumbAsset": "t/sports_3_08.webp",
+          "imageAsset": "i/sports_3_08.webp",
+          "wideAsset": "w/sports_3_08.webp"
+        },
+        {
+          "id": "sports_3_09",
+          "name": "شطرنج",
+          "voiceClip": "v/sports_3_09.ogg",
+          "thumbAsset": "t/sports_3_09.webp",
+          "imageAsset": "i/sports_3_09.webp",
+          "wideAsset": "w/sports_3_09.webp"
+        },
+        {
+          "id": "sports_3_10",
+          "name": "دارت",
+          "voiceClip": "v/sports_3_10.ogg",
+          "thumbAsset": "t/sports_3_10.webp",
+          "imageAsset": "i/sports_3_10.webp",
+          "wideAsset": "w/sports_3_10.webp"
+        }
+      ]
+    }
+  ]
+}
