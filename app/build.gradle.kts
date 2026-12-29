@@ -8,11 +8,11 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "ir.aryanmedia.yado"
+        applicationId = "ir.aryanmedia.yado2"
         minSdk = 21
         targetSdk = 34
-        versionCode = 14
-        versionName = "2.8.2"
+        versionCode = 15
+        versionName = "3.0.0"
     }
 
     val ksPath = System.getenv("YADO_KEYSTORE_PATH")
@@ -74,4 +74,5 @@ android {
 
 dependencies {
     // Pure Android SDK (minSdk 21) — zero heavy UI/image libraries for fast startup and 1.5 GB RAM TVs
+    testImplementation("junit:junit:4.13.2")
 }

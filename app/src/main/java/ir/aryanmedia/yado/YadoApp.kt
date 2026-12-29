@@ -3,6 +3,7 @@ package ir.aryanmedia.yado
 import android.app.Application
 import ir.aryanmedia.yado.audio.AudioEngine
 import ir.aryanmedia.yado.model.AssetCache
+import ir.aryanmedia.yado.model.BazaarBillingManager
 import ir.aryanmedia.yado.model.Catalog
 import ir.aryanmedia.yado.model.CatalogLoader
 import ir.aryanmedia.yado.model.Prefs
@@ -13,6 +14,8 @@ class YadoApp : Application() {
         private set
     lateinit var prefs: Prefs
         private set
+    lateinit var billing: BazaarBillingManager
+        private set
     lateinit var assetsCache: AssetCache
         private set
     lateinit var audio: AudioEngine
@@ -22,6 +25,7 @@ class YadoApp : Application() {
         super.onCreate()
         Fonts.init(this)
         prefs = Prefs(this)
+        billing = BazaarBillingManager(this, prefs)
         catalog = CatalogLoader.load(this)
         assetsCache = AssetCache(this)
         audio = AudioEngine(this, prefs)

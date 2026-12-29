@@ -269,6 +269,15 @@ class ImageCardView(
         }
     var imageFillOnly: Boolean = false
     var fullImageAspect: Boolean = false
+    var locked: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+    private val lockBadgeBgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val lockBadgeRect = RectF()
 
     private val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -304,6 +313,7 @@ class ImageCardView(
         if (bmp != null && !bmp.isRecycled) {
             if (imageFillOnly) {
                 drawCenterInside(canvas, bmp, bounds)
+                if (locked) drawLockBadge(canvas, bounds)
                 return
             }
             val showLbl = showBottomLabel && !titleText.isNullOrEmpty()
@@ -388,6 +398,26 @@ class ImageCardView(
                 pal.textPrimary
             )
         }
+        if (locked) drawLockBadge(canvas, bounds)
+    }
+
+    private fun drawLockBadge(canvas: Canvas, bounds: RectF) {
+        val badgeSize = (min(bounds.width(), bounds.height()) * 0.21f).coerceIn(ui.pxF(40f), ui.pxF(66f))
+        val margin = ui.pxF(14f)
+        lockBadgeRect.set(
+            bounds.left + margin,
+            bounds.top + margin,
+            bounds.left + margin + badgeSize,
+            bounds.top + margin + badgeSize
+        )
+        lockBadgeBgPaint.color = Color.argb(215, 28, 34, 54)
+        canvas.drawRoundRect(lockBadgeRect, badgeSize * 0.34f, badgeSize * 0.34f, lockBadgeBgPaint)
+
+        iconPaint.color = YadoTheme.PASTEL_YELLOW
+        iconPaint.textSize = badgeSize * 0.48f
+        val fm = iconPaint.fontMetrics
+        val ty = lockBadgeRect.centerY() - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(FaIcons.LOCK, lockBadgeRect.centerX(), ty, iconPaint)
     }
 
     private fun drawCenterCrop(canvas: Canvas, bmp: Bitmap, dst: RectF) {

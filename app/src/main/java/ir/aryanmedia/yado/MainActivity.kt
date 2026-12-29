@@ -74,6 +74,10 @@ class MainActivity : Activity() {
         object CategoryFilterList : Route()
         data class CategoryCardPicker(val group: CategoryGroup) : Route()
         object Help : Route()
+        object Onboarding : Route()
+        data class Paywall(val blockedGroupTitle: String? = null, val bypassParentGate: Boolean = false) : Route()
+        object ScreenTimeBreak : Route()
+        object AboutPrivacy : Route()
     }
 
     private lateinit var app: YadoApp
@@ -99,11 +103,34 @@ class MainActivity : Activity() {
     private var exiting = false
     private var hasStoppedOnce = false
     private var splashRunnable: Runnable? = null
+    private lateinit var screenTimeTracker: ScreenTimeTracker
+    private val screenTimeCheckRunnable = object : Runnable {
+        override fun run() {
+            if (!exiting && !isFinishing && ::screenTimeTracker.isInitialized) {
+                val now = System.currentTimeMillis()
+                val exempt = currentRoute is Route.ScreenTimeBreak ||
+                    currentRoute is Route.Onboarding ||
+                    currentRoute is Route.Settings ||
+                    currentRoute is Route.Paywall ||
+                    currentRoute is Route.AboutPrivacy
+                if (!exempt && screenTimeTracker.isExpired(now)) {
+                    app.audio.stopVoice()
+                    app.audio.playVoice(app.catalog.pickGoodbye())
+                    navigateTo(Route.ScreenTimeBreak, pushToStack = false, playTransitionSfx = false)
+                }
+            }
+            if (!exiting && !isFinishing) {
+                handler.postDelayed(this, 15_000L)
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         volumeControlStream = AudioManager.STREAM_MUSIC
         app = application as YadoApp
+        screenTimeTracker = ScreenTimeTracker(app.prefs.screenTimeLimitMin, System.currentTimeMillis())
+        handler.postDelayed(screenTimeCheckRunnable, 15_000L)
         app.audio.preloadSfx(app.catalog)
         app.audio.resume()
 
@@ -222,6 +249,7 @@ class MainActivity : Activity() {
                 is CategoryCardPickerView -> v.seekFraction(frac)
                 is GroupSlideshowPickerView -> v.seekFraction(frac)
                 is HelpView -> v.seekFraction(frac)
+                is AboutPrivacyView -> v.seekFraction(frac)
             }
         }.apply {
             visibility = View.GONE
@@ -277,6 +305,8 @@ class MainActivity : Activity() {
         if (returnToSettings) {
             backStack.add(Route.MainMenu)
             navigateTo(Route.Settings, pushToStack = false, playTransitionSfx = false)
+        } else if (!app.prefs.onboardingCompleted) {
+            navigateTo(Route.Onboarding, pushToStack = false, playTransitionSfx = false)
         } else {
             navigateTo(Route.MainMenu, pushToStack = false, playTransitionSfx = false)
         }
@@ -349,6 +379,10 @@ class MainActivity : Activity() {
             is CategoryCardPickerView -> v.applyPalette(palette)
             is GroupSlideshowPickerView -> v.applyPalette(palette)
             is HelpView -> v.applyPalette(palette)
+            is OnboardingView -> v.applyPalette(palette)
+            is PaywallView -> v.applyPalette(palette)
+            is ScreenTimeBreakView -> v.applyPalette(palette)
+            is AboutPrivacyView -> v.applyPalette(palette)
         }
     }
 
@@ -359,8 +393,10 @@ class MainActivity : Activity() {
         currentRoute = route
         scrollRail.visibility = View.GONE
         sidebar.parentalLockEnabled = app.prefs.parentalLockEnabled
+        val hideChrome = route is Route.Onboarding || route is Route.ScreenTimeBreak
+        sidebar.visibility = if (hideChrome) View.GONE else View.VISIBLE
         sidebar.showBackButton = false
-        val showMobileBack = !ui.isTv && route !is Route.MainMenu
+        val showMobileBack = !ui.isTv && route !is Route.MainMenu && !hideChrome
         mobileBackBtn?.visibility = if (showMobileBack) View.VISIBLE else View.GONE
         (contentHost.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
             val wantRight = if (showMobileBack) ui.mobileRightReserve else 0
@@ -409,11 +445,26 @@ class MainActivity : Activity() {
             is CategoryCardPickerView -> v.requestInitialFocus()
             is GroupSlideshowPickerView -> v.requestInitialFocus()
             is HelpView -> v.requestInitialFocus()
+            is OnboardingView -> v.requestInitialFocus()
+            is PaywallView -> v.requestInitialFocus()
+            is ScreenTimeBreakView -> v.requestInitialFocus()
+            is AboutPrivacyView -> v.requestInitialFocus()
             else -> v?.post { v.requestFocus() }
         }
     }
 
     private fun popBack() {
+        if (currentRoute is Route.ScreenTimeBreak) {
+            triggerGoodbyeExit()
+            return
+        }
+        if (currentRoute is Route.Onboarding) {
+            if (backStack.isEmpty()) {
+                app.prefs.onboardingCompleted = true
+                navigateTo(Route.MainMenu, pushToStack = false)
+                return
+            }
+        }
         if (currentRoute is Route.MainMenu) {
             val now = System.currentTimeMillis()
             if (now - lastBackPressMs <= 1600L) {
@@ -524,9 +575,14 @@ class MainActivity : Activity() {
             is Route.AnimalsMenu -> SymmetricMenuGridView(
                 this, ui, palette, app.assetsCache, "حیوانات",
                 c.groupsForDomain(Domain.ANIMALS).mapIndexed { i, g ->
-                    MenuCardSpec(g.id, g.title, g.cardAsset, FaIcons.PAW, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.voiceClip) {
-                        seenSeeAndHearInCurrentGrid = false
-                        openCard(g.voiceClip, Route.ItemGrid(g))
+                    val locked = isGroupLocked(g)
+                    MenuCardSpec(g.id, g.title, g.cardAsset, FaIcons.PAW, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.voiceClip, locked = locked) {
+                        if (locked) {
+                            openPaywallForGroup(g)
+                        } else {
+                            seenSeeAndHearInCurrentGrid = false
+                            openCard(g.voiceClip, Route.ItemGrid(g))
+                        }
                     }
                 }
             )
@@ -657,8 +713,9 @@ class MainActivity : Activity() {
             is Route.QuizAnimalsMenu -> SymmetricMenuGridView(
                 this, ui, palette, app.assetsCache, "بازی حیوانات",
                 c.groupsForDomain(Domain.ANIMALS).mapIndexed { i, g ->
-                    MenuCardSpec("q_${g.id}", g.title, g.quizCardAsset, FaIcons.PAW, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.quizVoiceClip) {
-                        startQuizForGroup(g, g.quizVoiceClip)
+                    val locked = isGroupLocked(g)
+                    MenuCardSpec("q_${g.id}", g.title, g.quizCardAsset, FaIcons.PAW, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.quizVoiceClip, locked = locked) {
+                        if (locked) openPaywallForGroup(g) else startQuizForGroup(g, g.quizVoiceClip)
                     }
                 }
             )
@@ -733,12 +790,24 @@ class MainActivity : Activity() {
             )
 
             is Route.Settings -> SettingsView(
-                this, ui, palette, app.prefs, scrollRail,
+                this, ui, palette, app.prefs, app.billing, scrollRail,
                 onThemeChanged = { refreshTheme() },
                 onDeviceModeChanged = {
                     intent.putExtra("skip_splash", true)
                     intent.putExtra("return_to_settings", true)
                     recreate()
+                },
+                onScreenTimeChanged = {
+                    screenTimeTracker.updateLimitMinutes(app.prefs.screenTimeLimitMin, System.currentTimeMillis())
+                },
+                onOpenPaywall = {
+                    navigateTo(Route.Paywall(blockedGroupTitle = null, bypassParentGate = true), pushToStack = true)
+                },
+                onReplayOnboarding = {
+                    navigateTo(Route.Onboarding, pushToStack = true)
+                },
+                onOpenAboutPrivacy = {
+                    navigateTo(Route.AboutPrivacy, pushToStack = true)
                 },
                 onOpenCardFilters = { navigateTo(Route.CategoryFilterList, pushToStack = true) },
                 onBack = { popBack() }
@@ -757,9 +826,55 @@ class MainActivity : Activity() {
 
             is Route.Help -> HelpView(
                 this, ui, palette, scrollRail,
+                onReplayOnboarding = { navigateTo(Route.Onboarding, pushToStack = true) },
+                onOpenAboutPrivacy = { navigateTo(Route.AboutPrivacy, pushToStack = true) },
+                onBack = { popBack() }
+            )
+
+            is Route.Onboarding -> OnboardingView(
+                this, ui, palette, app.prefs,
+                onFinish = {
+                    app.audio.playRandomClick(c)
+                    backStack.clear()
+                    navigateTo(Route.MainMenu, pushToStack = false)
+                }
+            )
+
+            is Route.Paywall -> PaywallView(
+                this, ui, palette, app.billing,
+                blockedGroupTitle = route.blockedGroupTitle,
+                bypassParentGate = route.bypassParentGate,
+                onUnlocked = {
+                    val prev = if (backStack.isNotEmpty()) backStack.removeAt(backStack.lastIndex) else Route.MainMenu
+                    navigateTo(prev, pushToStack = false, playTransitionSfx = false)
+                },
+                onBack = { popBack() }
+            )
+
+            is Route.ScreenTimeBreak -> ScreenTimeBreakView(
+                this, ui, palette,
+                onGoodbyeExit = { triggerGoodbyeExit() },
+                onExtendTenMinutes = {
+                    screenTimeTracker.extendMinutes(10, System.currentTimeMillis())
+                    Toast.makeText(this, "زمان بازی ۱۰ دقیقه دیگر تمدید شد.", Toast.LENGTH_SHORT).show()
+                    navigateTo(Route.MainMenu, pushToStack = false)
+                }
+            )
+
+            is Route.AboutPrivacy -> AboutPrivacyView(
+                this, ui, palette, scrollRail,
                 onBack = { popBack() }
             )
         }
+    }
+
+    private fun isGroupLocked(group: CategoryGroup): Boolean =
+        !CommercialPolicy.isGroupAccessible(group.id, app.billing.isFullUnlocked)
+
+    private fun openPaywallForGroup(group: CategoryGroup) {
+        app.audio.playRandomClick(app.catalog)
+        app.audio.stopVoice()
+        navigateTo(Route.Paywall(blockedGroupTitle = group.title, bypassParentGate = false), pushToStack = true)
     }
 
     private fun levelMenu(title: String, domain: Domain): View {
@@ -767,16 +882,21 @@ class MainActivity : Activity() {
         return SymmetricMenuGridView(
             this, ui, palette, app.assetsCache, title,
             groups.mapIndexed { i, g ->
-                MenuCardSpec(g.id, g.title, g.cardAsset, FaIcons.STAR, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.voiceClip) {
-                    seenSeeAndHearInCurrentGrid = false
-                    app.audio.playRandomClick(app.catalog)
-                    if (g.level > 0 && g.quizVoiceClip.isNotEmpty()) {
-                        // Speak category name followed by short pause and level name (e.g. "شغل‌ها، دسته اول")
-                        app.audio.playSequence(listOf(g.voiceClip, g.quizVoiceClip), gapMs = 220L)
+                val locked = isGroupLocked(g)
+                MenuCardSpec(g.id, g.title, g.cardAsset, FaIcons.STAR, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.voiceClip, locked = locked) {
+                    if (locked) {
+                        openPaywallForGroup(g)
                     } else {
-                        app.audio.playVoice(g.voiceClip)
+                        seenSeeAndHearInCurrentGrid = false
+                        app.audio.playRandomClick(app.catalog)
+                        if (g.level > 0 && g.quizVoiceClip.isNotEmpty()) {
+                            // Speak category name followed by short pause and level name (e.g. "شغل‌ها، دسته اول")
+                            app.audio.playSequence(listOf(g.voiceClip, g.quizVoiceClip), gapMs = 220L)
+                        } else {
+                            app.audio.playVoice(g.voiceClip)
+                        }
+                        navigateTo(Route.ItemGrid(g), pushToStack = true)
                     }
-                    navigateTo(Route.ItemGrid(g), pushToStack = true)
                 }
             }
         )
@@ -787,8 +907,9 @@ class MainActivity : Activity() {
         return SymmetricMenuGridView(
             this, ui, palette, app.assetsCache, title,
             groups.mapIndexed { i, g ->
-                MenuCardSpec("q_${g.id}", g.title, g.quizCardAsset, FaIcons.STAR, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.quizVoiceClip) {
-                    startQuizForGroup(g, g.quizVoiceClip)
+                val locked = isGroupLocked(g)
+                MenuCardSpec("q_${g.id}", g.title, g.quizCardAsset, FaIcons.STAR, YadoTheme.SHAPE_PASTELS[i % YadoTheme.SHAPE_PASTELS.size], g.quizVoiceClip, locked = locked) {
+                    if (locked) openPaywallForGroup(g) else startQuizForGroup(g, g.quizVoiceClip)
                 }
             }
         )

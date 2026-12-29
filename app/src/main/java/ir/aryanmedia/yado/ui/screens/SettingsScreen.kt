@@ -15,21 +15,32 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
+import ir.aryanmedia.yado.model.AgeProfile
+import ir.aryanmedia.yado.model.BazaarBillingManager
+import ir.aryanmedia.yado.model.CommercialPolicy
 import ir.aryanmedia.yado.model.Prefs
 import ir.aryanmedia.yado.ui.*
 
 /**
- * Parental Settings screen (unlocked by holding Settings 2s or pressing OK / tapping twice).
- * Organizes all configurable options cleanly with large TV-focusable and touch-friendly controls.
+ * Simplified Parental Settings screen for YADO 2:
+ * - Top-level Quick Parent Controls (Age Profile, Gentle Screen-Time Timer, Calm Sensory Mode,
+ *   Cafe Bazaar Full Unlock status, Audio/Theme/Device, Onboarding & Privacy).
+ * - Collapsible "تنظیمات پیشرفته والدین" section holding granular typography, color, slideshow & card filter controls.
  */
 class SettingsView(
     context: Context,
     private val ui: UiScale,
     private var palette: YadoTheme.Palette,
     private val prefs: Prefs,
+    private val billing: BazaarBillingManager,
     private val scrollRail: ScrollRailView,
     private val onThemeChanged: () -> Unit,
     private val onDeviceModeChanged: () -> Unit,
+    private val onScreenTimeChanged: () -> Unit,
+    private val onOpenPaywall: () -> Unit,
+    private val onReplayOnboarding: () -> Unit,
+    private val onOpenAboutPrivacy: () -> Unit,
     private val onOpenCardFilters: () -> Unit,
     private val onBack: () -> Unit
 ) : FrameLayout(context) {
@@ -38,6 +49,7 @@ class SettingsView(
     private val rows = ArrayList<View>()
     private var maxScrollY = 0
     private val titleView: TextView
+    private var advancedExpanded = false
 
     init {
         layoutDirection = LAYOUT_DIRECTION_RTL
@@ -47,9 +59,9 @@ class SettingsView(
         }
 
         titleView = TextView(context).apply {
-            text = "تنظیمات والدین"
+            text = "تنظیمات والدین (یادو ۲)"
             typeface = Fonts.koodak
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(48f))
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(46f))
             setTextColor(palette.textPrimary)
             gravity = Gravity.CENTER
         }
@@ -66,43 +78,126 @@ class SettingsView(
             setPadding(ui.px(12f), ui.px(4f), ui.px(12f), ui.px(32f))
         }
 
-        fun addSection(title: String) {
+        fun addSection(target: LinearLayout, title: String) {
             val tv = TextView(context).apply {
                 text = title
                 typeface = Fonts.koodak
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(34f))
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(33f))
                 setTextColor(YadoTheme.PASTEL_BLUE)
                 setPadding(ui.px(10f), ui.px(16f), ui.px(10f), ui.px(8f))
             }
-            list.addView(tv)
+            target.addView(tv)
         }
 
-        fun addToggle(label: String, get: () -> Boolean, set: (Boolean) -> Unit) {
+        fun addToggle(target: LinearLayout, label: String, get: () -> Boolean, set: (Boolean) -> Unit) {
             val row = SettingRowView(context, ui, palette, label, { if (get()) "روشن" else "خاموش" }) {
                 set(!get())
             }
             rows.add(row)
-            list.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
                 bottomMargin = ui.px(10f)
             })
         }
 
-        fun addCycle(label: String, getText: () -> String, step: (Int) -> Unit) {
+        fun addCycle(target: LinearLayout, label: String, getText: () -> String, step: (Int) -> Unit) {
             val row = SettingRowView(context, ui, palette, label, getText) {
                 step(+1)
             }
             rows.add(row)
-            list.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
                 bottomMargin = ui.px(10f)
             })
         }
 
-        fun addColorPicker(label: String, presets: List<NamedColor>, getIdx: () -> Int, setIdx: (Int) -> Unit) {
-            val picker = ColorSwatchRowView(context, ui, palette, label, presets, getIdx, setIdx)
-            rows.add(picker)
-            list.addView(picker, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+        fun addAction(target: LinearLayout, label: String, badgeProvider: () -> String, onClick: () -> Unit) {
+            val row = SettingRowView(context, ui, palette, label, badgeProvider) {
+                onClick()
+            }
+            rows.add(row)
+            target.addView(row, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
                 bottomMargin = ui.px(10f)
             })
+        }
+
+        fun addColorPicker(target: LinearLayout, label: String, presets: List<NamedColor>, getIdx: () -> Int, setIdx: (Int) -> Unit) {
+            val picker = ColorSwatchRowView(context, ui, palette, label, presets, getIdx, setIdx)
+            rows.add(picker)
+            target.addView(picker, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
+                bottomMargin = ui.px(10f)
+            })
+        }
+
+        // === TOP-LEVEL QUICK PARENT SETTINGS ===
+        addSection(list, "تنظیمات سریع و هوشمند والدین")
+
+        addCycle(list, "پروفایل سنی کودک (اعمال خودکار تنظیمات پیشنهادی)", {
+            AgeProfile.fromKey(prefs.ageProfileKey).title
+        }) {
+            val all = AgeProfile.values()
+            val curIdx = all.indexOf(AgeProfile.fromKey(prefs.ageProfileKey)).coerceAtLeast(0)
+            val next = all[(curIdx + 1) % all.size]
+            prefs.applyAgeProfile(next)
+            Toast.makeText(context, "پروفایل «${next.title}» اعمال شد: ${next.shortSubtitle}", Toast.LENGTH_SHORT).show()
+            rows.forEach { it.invalidate() }
+        }
+
+        addCycle(list, "تایمر ملایم پایان بازی (خداحافظی خودکار)", {
+            val m = prefs.screenTimeLimitMin
+            if (m <= 0) "خاموش" else "${QuizPlayView.toPersianDigits(m)} دقیقه"
+        }) {
+            val opts = CommercialPolicy.SCREEN_TIME_OPTIONS_MIN
+            val curIdx = opts.indexOf(prefs.screenTimeLimitMin).let { if (it < 0) 0 else it }
+            val next = opts[(curIdx + 1) % opts.size]
+            prefs.screenTimeLimitMin = next
+            onScreenTimeChanged()
+            val msg = if (next <= 0) "تایمر پایان بازی خاموش شد." else "تایمر ملایم روی ${QuizPlayView.toPersianDigits(next)} دقیقه تنظیم شد."
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+        }
+
+        addToggle(list, "حالت آرام (تک‌رنگ کردن شکل‌ها برای کودکان حساس به رنگ)", { prefs.shapesSingleColor }, {
+            prefs.shapesSingleColor = it
+        })
+
+        addAction(list, "نسخه کامل و خرید کافه‌بازار", {
+            if (billing.isFullUnlocked) "فعال (۴۰ دسته)" else "نسخه رایگان"
+        }) {
+            onOpenPaywall()
+        }
+
+        addToggle(list, "صدای گوینده", { prefs.narratorEnabled }, { prefs.narratorEnabled = it })
+        addToggle(list, "تم تیره (دارک مود)", { prefs.darkMode }, {
+            prefs.darkMode = it
+            onThemeChanged()
+        })
+        addCycle(list, "حالت دستگاه (بهینه‌سازی اندازه و فونت‌ها)", {
+            if (prefs.isTvMode) "حالت تلویزیون (TV)" else "حالت موبایل و تبلت"
+        }) {
+            prefs.isTvMode = !prefs.isTvMode
+            onDeviceModeChanged()
+        }
+        addToggle(list, "قفل والدین (نگه‌داشتن ۲ ثانیه برای ورود به تنظیمات)", { prefs.parentalLockEnabled }, {
+            prefs.parentalLockEnabled = it
+        })
+
+        addAction(list, "درباره یادو ۲، حریم خصوصی کودک و پشتیبانی", { "مشاهده" }) {
+            onOpenAboutPrivacy()
+        }
+        addAction(list, "مشاهده مجدد راهنمای شروع سریع (۳ اسلاید)", { "پخش مجدد" }) {
+            onReplayOnboarding()
+        }
+
+        // === COLLAPSIBLE ADVANCED PARENT SETTINGS ===
+        val advancedContainer = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+
+        addAction(list, "تنظیمات پیشرفته والدین (فونت، رنگ، فیلتر کارت، اسلایدشو و کوییز)", {
+            if (advancedExpanded) "بستن ▲" else "نمایش ▼"
+        }) {
+            advancedExpanded = !advancedExpanded
+            advancedContainer.visibility = if (advancedExpanded) View.VISIBLE else View.GONE
+            scrollView.post { updateRail() }
         }
 
         val scaleChoices = listOf(70, 80, 90, 100, 115, 130)
@@ -112,121 +207,89 @@ class SettingsView(
             return scaleChoices[(idx + 1) % scaleChoices.size]
         }
 
-        // Section 1: Texts & Card sizes
-        addSection("نمایش نوشته‌ها و اندازه کارت‌ها")
-        addToggle("نمایش نام زیر کارت‌ها در لیست", { prefs.showGridLabels }, { prefs.showGridLabels = it })
-        addToggle("نمایش نام کارت در حالت تمام‌صفحه", { prefs.showFullscreenTitle }, { prefs.showFullscreenTitle = it })
-        addCycle("اندازه کارت‌ها در لیست (گرید)", { scaleLabel(prefs.gridCardScalePct) }) {
+        addSection(advancedContainer, "نمایش نوشته‌ها و اندازه کارت‌ها")
+        addToggle(advancedContainer, "نمایش نام زیر کارت‌ها در لیست", { prefs.showGridLabels }, { prefs.showGridLabels = it })
+        addToggle(advancedContainer, "نمایش نام کارت در حالت تمام‌صفحه", { prefs.showFullscreenTitle }, { prefs.showFullscreenTitle = it })
+        addCycle(advancedContainer, "اندازه کارت‌ها در لیست (گرید)", { scaleLabel(prefs.gridCardScalePct) }) {
             prefs.gridCardScalePct = nextScale(prefs.gridCardScalePct)
         }
-        addCycle("اندازه کارت‌ها در پیش‌نمایش تمام‌صفحه", { scaleLabel(prefs.previewCardScalePct) }) {
+        addCycle(advancedContainer, "اندازه کارت‌ها در پیش‌نمایش تمام‌صفحه", { scaleLabel(prefs.previewCardScalePct) }) {
             prefs.previewCardScalePct = nextScale(prefs.previewCardScalePct)
         }
-        addCycle("اندازه نوشته تمام‌صفحه", {
-            listOf(
-                "کوچک",
-                "متوسط",
-                "درشت (پیش‌فرض)",
-                "خیلی درشت",
-                "بسیار درشت",
-                "بسیار بسیار درشت"
-            )[prefs.fullscreenTextSizeLevel.coerceIn(0, 5)]
+        addCycle(advancedContainer, "اندازه نوشته تمام‌صفحه", {
+            listOf("کوچک", "متوسط", "درشت (پیش‌فرض)", "خیلی درشت", "بسیار درشت", "بسیار بسیار درشت")[prefs.fullscreenTextSizeLevel.coerceIn(0, 5)]
         }) { prefs.fullscreenTextSizeLevel = (prefs.fullscreenTextSizeLevel + 1) % 6 }
-        addColorPicker("رنگ نوشته تمام‌صفحه", YadoTheme.TEXT_COLOR_PRESETS, { prefs.fullscreenTextColorIdx }) {
+        addColorPicker(advancedContainer, "رنگ نوشته تمام‌صفحه", YadoTheme.TEXT_COLOR_PRESETS, { prefs.fullscreenTextColorIdx }) {
             prefs.fullscreenTextColorIdx = it
         }
-        addColorPicker("رنگ پس‌زمینه کادر نوشته تمام‌صفحه", YadoTheme.BG_COLOR_PRESETS, { prefs.fullscreenBgColorIdx }) {
+        addColorPicker(advancedContainer, "رنگ پس‌زمینه کادر نوشته تمام‌صفحه", YadoTheme.BG_COLOR_PRESETS, { prefs.fullscreenBgColorIdx }) {
             prefs.fullscreenBgColorIdx = it
         }
+        addColorPicker(advancedContainer, "رنگ ثابت شکل‌ها (در حالت آرام)", YadoTheme.SINGLE_SHAPE_COLORS, { prefs.shapesSingleColorIdx }) {
+            prefs.shapesSingleColorIdx = it
+        }
 
-        // Section 2: Active cards filter per category
-        addSection("انتخاب کارت‌های فعال (اسلایدشو و کوییز)")
-        val filterBtn = SettingRowView(context, ui, palette, "انتخاب کارت‌های هر دسته (مثلاً محدود کردن به ۳ کارت)", { "مدیریت" }) {
+        addSection(advancedContainer, "انتخاب کارت‌های فعال (اسلایدشو و کوییز)")
+        addAction(advancedContainer, "انتخاب کارت‌های هر دسته (مثلاً محدود کردن به ۳ کارت)", { "مدیریت" }) {
             onOpenCardFilters()
         }
-        rows.add(filterBtn)
-        list.addView(filterBtn, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, ui.px(76f)).apply {
-            bottomMargin = ui.px(10f)
-        })
 
-        // Section 3: Slideshow
-        addSection("تنظیمات اسلایدشو")
-        addCycle("ترتیب پخش اسلایدشو", {
+        addSection(advancedContainer, "تنظیمات اسلایدشو")
+        addCycle(advancedContainer, "ترتیب پخش اسلایدشو", {
             if (prefs.slideshowRandom) "تصادفی" else "به ترتیب"
         }) { prefs.slideshowRandom = !prefs.slideshowRandom }
-        addCycle("فاصله بین کارت‌ها (وقتی تکرار ۱ بار است)", {
+        addCycle(advancedContainer, "فاصله بین کارت‌ها (وقتی تکرار ۱ بار است)", {
             "${QuizPlayView.toPersianDigits(prefs.slideshowIntervalSec)} ثانیه"
         }) {
             val next = prefs.slideshowIntervalSec + 1
             prefs.slideshowIntervalSec = if (next > 15) 3 else next
         }
-        addCycle("تعداد دفعات خواندن نام هر کارت", {
+        addCycle(advancedContainer, "تعداد دفعات خواندن نام هر کارت", {
             "${QuizPlayView.toPersianDigits(prefs.slideshowRepeats)} بار"
         }) {
             val next = prefs.slideshowRepeats + 1
             prefs.slideshowRepeats = if (next > 10) 1 else next
         }
-        addCycle("فاصله سکوت بین هر بار تکرار صدا", {
+        addCycle(advancedContainer, "فاصله سکوت بین هر بار تکرار صدا", {
             "${QuizPlayView.toPersianDigits(prefs.slideshowRepeatPauseSec)} ثانیه"
         }) {
             val next = prefs.slideshowRepeatPauseSec + 1
             prefs.slideshowRepeatPauseSec = if (next > 5) 1 else next
         }
 
-        // Section 4: Quiz
-        addSection("تنظیمات سوال بازی (کوییز)")
-        addCycle("تعداد گزینه‌های هر سوال", {
+        addSection(advancedContainer, "تنظیمات سوال بازی (کوییز)")
+        addCycle(advancedContainer, "تعداد گزینه‌های هر سوال", {
             "${QuizPlayView.toPersianDigits(prefs.quizChoiceCount)} گزینه"
         }) {
             val next = prefs.quizChoiceCount + 1
             prefs.quizChoiceCount = if (next > 6) 2 else next
         }
-        addToggle("مدل کوییز: صدا به تصویر", { prefs.quizSoundEnabled }, {
+        addToggle(advancedContainer, "مدل کوییز: صدا به تصویر", { prefs.quizSoundEnabled }, {
             if (!it && !prefs.quizTextEnabled && !prefs.quizJobToolsEnabled && !prefs.quizSportsToolsEnabled && !prefs.quizAnimalSoundEnabled) return@addToggle
             prefs.quizSoundEnabled = it
         })
-        addToggle("مدل کوییز: متن به تصویر", { prefs.quizTextEnabled }, {
+        addToggle(advancedContainer, "مدل کوییز: متن به تصویر", { prefs.quizTextEnabled }, {
             if (!it && !prefs.quizSoundEnabled && !prefs.quizJobToolsEnabled && !prefs.quizSportsToolsEnabled && !prefs.quizAnimalSoundEnabled) return@addToggle
             prefs.quizTextEnabled = it
         })
-        addToggle("مدل کوییز: وسایل کدوم شغله؟", { prefs.quizJobToolsEnabled }, {
+        addToggle(advancedContainer, "مدل کوییز: وسایل کدوم شغله؟", { prefs.quizJobToolsEnabled }, {
             if (!it && !prefs.quizSoundEnabled && !prefs.quizTextEnabled && !prefs.quizSportsToolsEnabled && !prefs.quizAnimalSoundEnabled) return@addToggle
             prefs.quizJobToolsEnabled = it
         })
-        addToggle("مدل کوییز: وسایل کدوم ورزشه؟", { prefs.quizSportsToolsEnabled }, {
+        addToggle(advancedContainer, "مدل کوییز: وسایل کدوم ورزشه؟", { prefs.quizSportsToolsEnabled }, {
             if (!it && !prefs.quizSoundEnabled && !prefs.quizTextEnabled && !prefs.quizJobToolsEnabled && !prefs.quizAnimalSoundEnabled) return@addToggle
             prefs.quizSportsToolsEnabled = it
         })
-        addToggle("مدل کوییز: صدای کدوم حیوانه؟", { prefs.quizAnimalSoundEnabled }, {
+        addToggle(advancedContainer, "مدل کوییز: صدای کدوم حیوانه؟", { prefs.quizAnimalSoundEnabled }, {
             if (!it && !prefs.quizSoundEnabled && !prefs.quizTextEnabled && !prefs.quizJobToolsEnabled && !prefs.quizSportsToolsEnabled) return@addToggle
             prefs.quizAnimalSoundEnabled = it
         })
 
-        // Section 5: Shapes color
-        addSection("رنگ شکل‌ها (مناسب کودکان حساس به رنگ)")
-        addToggle("نمایش همه شکل‌ها فقط با یک رنگ ثابت", { prefs.shapesSingleColor }, { prefs.shapesSingleColor = it })
-        addColorPicker("انتخاب رنگ ثابت شکل‌ها", YadoTheme.SINGLE_SHAPE_COLORS, { prefs.shapesSingleColorIdx }) {
-            prefs.shapesSingleColorIdx = it
-        }
+        addSection(advancedContainer, "صداهای تکمیلی")
+        addToggle(advancedContainer, "پخش صدای واقعی حیوانات", { prefs.animalSoundsEnabled }, { prefs.animalSoundsEnabled = it })
+        addToggle(advancedContainer, "جلوه‌های صوتی و کلیک حبابی", { prefs.sfxEnabled }, { prefs.sfxEnabled = it })
 
-        // Section 6: Device Mode, Audio & Lock
-        addSection("حالت دستگاه، صدا، ظاهر و قفل")
-        addCycle("حالت دستگاه (بهینه‌سازی اندازه و فونت‌ها)", {
-            if (prefs.isTvMode) "حالت تلویزیون (TV)" else "حالت موبایل و تبلت"
-        }) {
-            prefs.isTvMode = !prefs.isTvMode
-            onDeviceModeChanged()
-        }
-        addToggle("صدای گوینده", { prefs.narratorEnabled }, { prefs.narratorEnabled = it })
-        addToggle("پخش صدای واقعی حیوانات", { prefs.animalSoundsEnabled }, { prefs.animalSoundsEnabled = it })
-        addToggle("جلوه‌های صوتی و کلیک حبابی", { prefs.sfxEnabled }, { prefs.sfxEnabled = it })
-        addToggle("تم تیره (دارک مود)", { prefs.darkMode }, {
-            prefs.darkMode = it
-            onThemeChanged()
-        })
-        addToggle("قفل والدین (نگه‌داشتن ۲ ثانیه برای ورود به تنظیمات)", { prefs.parentalLockEnabled }, {
-            prefs.parentalLockEnabled = it
-        })
+        list.addView(advancedContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
 
         val closeBtn = SettingRowView(context, ui, palette, "بازگشت از تنظیمات", { "بستن" }) {
             onBack()

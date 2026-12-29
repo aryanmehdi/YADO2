@@ -83,7 +83,7 @@ class SplashView(
         box.addView(logo, LinearLayout.LayoutParams(size, size))
 
         val title = TextView(context).apply {
-            text = "یادو"
+            text = "یادو ۲"
             typeface = Fonts.koodak
             setTextColor(Color.parseColor("#2B3A55"))
             setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(80f))
@@ -249,6 +249,7 @@ data class MenuCardSpec(
     val fallbackIcon: String?,
     val accentColor: Int,
     val voiceClip: String?,
+    val locked: Boolean = false,
     val onSelect: () -> Unit
 )
 
@@ -349,6 +350,7 @@ class SymmetricMenuGridView(
                     fallbackIcon = spec.fallbackIcon
                     titleText = spec.title
                     accentTint = spec.accentColor
+                    locked = spec.locked
                     imageFillOnly = spec.cardAsset != null
                     if (spec.cardAsset != null) {
                         cardRadius = cardSize * 0.21f

@@ -390,6 +390,41 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("parental_lock", true)
         set(v) = sp.edit().putBoolean("parental_lock", v).apply()
 
+    var onboardingCompleted: Boolean
+        get() = sp.getBoolean("onboarding_completed", false)
+        set(v) = sp.edit().putBoolean("onboarding_completed", v).apply()
+
+    var ageProfileKey: String
+        get() = sp.getString("age_profile", AgeProfile.AGE_3_5.key) ?: AgeProfile.AGE_3_5.key
+        set(v) = sp.edit().putString("age_profile", v).apply()
+
+    var screenTimeLimitMin: Int
+        get() = sp.getInt("screen_time_limit_min", 0)
+        set(v) = sp.edit().putInt("screen_time_limit_min", v.coerceAtLeast(0)).apply()
+
+    var fullVersionUnlocked: Boolean
+        get() = sp.getBoolean("full_version_unlocked", false)
+        set(v) = sp.edit().putBoolean("full_version_unlocked", v).apply()
+
+    var purchaseSource: String
+        get() = sp.getString("purchase_source", "") ?: ""
+        set(v) = sp.edit().putString("purchase_source", v).apply()
+
+    fun applyAgeProfile(profile: AgeProfile) {
+        val p = profile.preset()
+        ageProfileKey = profile.key
+        gridCardScalePct = p.gridCardScalePct
+        previewCardScalePct = p.previewCardScalePct
+        showGridLabels = p.showGridLabels
+        showFullscreenTitle = p.showFullscreenTitle
+        fullscreenTextSizeLevel = p.fullscreenTextSizeLevel
+        quizChoiceCount = p.quizChoiceCount
+        quizSoundEnabled = p.quizSoundEnabled
+        quizTextEnabled = p.quizTextEnabled
+        slideshowIntervalSec = p.slideshowIntervalSec
+        slideshowRepeats = p.slideshowRepeats
+    }
+
     fun disabledItemIdsFor(groupId: String): Set<String> {
         return sp.getStringSet("disabled_items_$groupId", emptySet())?.toSet() ?: emptySet()
     }
