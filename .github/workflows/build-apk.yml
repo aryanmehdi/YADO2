@@ -63,26 +63,26 @@ jobs:
         run: |
           gradle testDebugUnitTest assembleDebug assembleRelease --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/YADO2-v3.2.0-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/YADO2-v3.3.0-debug.apk
           if [ "$HAS_RELEASE_KEYSTORE" = "true" ] && [ -f app/build/outputs/apk/release/app-release.apk ]; then
-            cp app/build/outputs/apk/release/app-release.apk dist/YADO2-v3.2.0-release-signed.apk
+            cp app/build/outputs/apk/release/app-release.apk dist/YADO2-v3.3.0-release-signed.apk
           elif [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
-            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/YADO2-v3.2.0-release-unsigned.apk
+            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/YADO2-v3.3.0-release-unsigned.apk
           fi
           ls -lh dist/
 
       - name: Upload YADO 2 Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: yado2-v3.2.0-debug-apk
-          path: dist/YADO2-v3.2.0-debug.apk
+          name: yado2-v3.3.0-debug-apk
+          path: dist/YADO2-v3.3.0-debug.apk
 
       - name: Upload YADO 2 Release APK
-        if: hashFiles('dist/YADO2-v3.2.0-release-*.apk') != ''
+        if: hashFiles('dist/YADO2-v3.3.0-release-*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: yado2-v3.2.0-release-apk
-          path: dist/YADO2-v3.2.0-release-*.apk
+          name: yado2-v3.3.0-release-apk
+          path: dist/YADO2-v3.3.0-release-*.apk
 
       - name: Publish GitHub Release on Tag
         if: startsWith(github.ref, 'refs/tags/v')
@@ -90,6 +90,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" dist/*.apk \
-            --title "یادو ۲ — نسخه ${GITHUB_REF_NAME} (رابط کاربری کلی‌مورفیسم کودکانه)" \
-            --notes "نسخه ۳.۲.۰ یادو ۲: طراحی کامل رابط کاربری به سبک کلی‌مورفیسم کودکانه (ClayKit سه‌بعدی سبک‌وزن و ۶۰ فریم، لبه‌های سه‌بعدی لمسی، انیمیشن فنری Squash & Stretch، ۴ تصویرسازی اختصاصی سه‌بعدی برای خوش‌آمدگویی، قفل والدین، ماه خواب‌آلود و صندوقچه گنج) به همراه ۴ اصلاح کلیدی تجربه کاربری (شروع مجدد تایمر در ورود جدید، حذف تمدید زمان، پخش کامل دیالوگ خداحافظی قبل از خروج، و رد شدن اسپلش ویدیویی با هر کلیک یا دکمه)." \
+            --title "یادو ۲ — نسخه ${GITHUB_REF_NAME} (کارت‌های منو و دسته‌بندی سه‌بعدی خمیری)" \
+            --notes "نسخه ۳.۳.۰ یادو ۲: بازطراحی کامل تمامی ۸۷ کارت منوی اصلی، زیرمنوها، دسته‌بندی‌های داخلی (دسته اول، دوم، سوم و چهارم) و منوهای سوال بازی با تصویرسازی‌های سه‌بعدی خمیری (کلی‌مورفیسم کودکانه) بدون متن درون تصویر، و انتقال عنوان خوانای هر کارت به زیر کادر دکمه در رابط کاربری همراه با فوکوس هوشمند تلویزیون و موبایل." \
             --latest || gh release upload "${GITHUB_REF_NAME}" dist/*.apk --clobber

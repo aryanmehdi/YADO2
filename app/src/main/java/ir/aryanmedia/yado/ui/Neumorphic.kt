@@ -299,7 +299,15 @@ class ImageCardView(
                 invalidate()
             }
         }
+    var showQuizBadge: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
     private val lockBadgeRect = RectF()
+    private val quizBadgeRect = RectF()
     private val medallionRect = RectF()
 
     private val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -429,7 +437,36 @@ class ImageCardView(
                 pal.textPrimary
             )
         }
+        if (showQuizBadge) drawQuizBadge(canvas, bounds)
         if (locked) drawLockBadge(canvas, bounds)
+    }
+
+    private fun drawQuizBadge(canvas: Canvas, bounds: RectF) {
+        val pal = currentPalette()
+        val badgeSize = (min(bounds.width(), bounds.height()) * 0.21f).coerceIn(ui.pxF(36f), ui.pxF(60f))
+        val margin = ui.pxF(12f)
+        quizBadgeRect.set(
+            bounds.right - margin - badgeSize,
+            bounds.top + margin,
+            bounds.right - margin,
+            bounds.top + margin + badgeSize
+        )
+        ClayDraw.drawClaySurface(
+            canvas = canvas,
+            bounds = quizBadgeRect,
+            radius = badgeSize * 0.44f,
+            fillColor = YadoTheme.PASTEL_CORAL,
+            palette = pal,
+            ui = ui,
+            lipDepth = ui.pxF(3.5f),
+            accentBorderColor = withAlpha(Color.WHITE, 210),
+            showSpecularPill = false
+        )
+        iconPaint.color = Color.parseColor("#FFF4B8")
+        iconPaint.textSize = badgeSize * 0.48f
+        val fm = iconPaint.fontMetrics
+        val ty = (quizBadgeRect.centerY() - ui.pxF(1.5f)) - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(FaIcons.STAR, quizBadgeRect.centerX(), ty, iconPaint)
     }
 
     private fun drawLockBadge(canvas: Canvas, bounds: RectF) {

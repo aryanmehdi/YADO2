@@ -12,6 +12,7 @@ import android.media.MediaPlayer
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
@@ -286,27 +287,37 @@ class SymmetricMenuGridView(
     private val isMainMenu: Boolean = false
 ) : FrameLayout(context) {
 
-    private val cardViews = ArrayList<ImageCardView>()
+    private data class MenuTileEntry(
+        val card: ImageCardView,
+        val label: TextView,
+        val accentColor: Int
+    )
+
+    private val entries = ArrayList<MenuTileEntry>()
     private val titleView: TextView?
 
     init {
         layoutDirection = LAYOUT_DIRECTION_RTL
+        clipChildren = false
+        clipToPadding = false
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
+            clipChildren = false
+            clipToPadding = false
             setGravity(Gravity.CENTER)
-            setPadding(ui.px(24f), ui.px(14f), ui.px(24f), ui.px(14f))
+            setPadding(ui.px(24f), ui.px(12f), ui.px(24f), ui.px(12f))
         }
 
         if (!headerTitle.isNullOrEmpty()) {
             titleView = TextView(context).apply {
                 text = headerTitle
                 typeface = Fonts.koodak
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(46f))
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, ui.textPx(44f))
                 setTextColor(palette.textPrimary)
                 gravity = Gravity.CENTER
             }
             root.addView(titleView, LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = ui.px(16f)
+                bottomMargin = ui.px(14f)
             })
         } else {
             titleView = null
@@ -323,24 +334,34 @@ class SymmetricMenuGridView(
         }
         val rows = ceil(cards.size.toDouble() / cols).toInt()
 
-        // Size cards generously while keeping a comfortable breathing margin on TV and mobile
+        // Reserve dedicated space beneath each clay card frame for its crisp Persian title
         val rightReserve = if (isMainMenu) 0 else ui.mobileRightReserve
         val availW = ui.widthPx - ui.sidebarReservedW - rightReserve - ui.px(44f)
-        val availH = ui.heightPx - ui.safeY * 2 - ui.px(if (headerTitle != null) 118f else 38f)
-        val gap = ui.px(if (isMainMenu) 24f else 20f)
-        val maxCardW = (availW - gap * (cols - 1)) / cols
-        val maxCardH = (availH - gap * (rows - 1)) / rows
+        val availH = ui.heightPx - ui.safeY * 2 - ui.px(if (headerTitle != null) 114f else 34f)
+        val colGap = ui.px(if (isMainMenu) 22f else 20f)
+        val rowGap = ui.px(if (isMainMenu) 14f else 16f)
+        val labelTopGap = ui.px(6f)
+        val labelHeight = ui.px(if (rows >= 3) 38f else 46f)
+        val labelSlotH = labelTopGap + labelHeight
+
+        val maxCardW = (availW - colGap * (cols - 1)) / cols
+        val maxCardH = (availH - rowGap * (rows - 1)) / rows - labelSlotH
         val capSize = ui.px(
             when {
-                rows == 1 && cols <= 2 -> 640f
-                rows == 1 -> 520f
-                rows == 2 && cols <= 3 -> 450f
-                else -> 380f
+                rows == 1 && cols <= 2 -> 560f
+                rows == 1 -> 460f
+                rows == 2 && cols <= 3 -> 390f
+                else -> 320f
             }
         )
-        val cardSize = (min(maxCardW, maxCardH).coerceAtMost(capSize) * 0.96f).toInt()
+        val cardSize = (min(maxCardW, maxCardH).coerceAtMost(capSize) * 0.96f)
+            .toInt()
+            .coerceAtLeast(ui.px(108f))
         val cardW = cardSize
         val cardH = cardSize
+        val labelMaxW = cardW
+        val baseLabelPx = (cardSize * 0.145f).coerceIn(ui.textPx(20f), ui.textPx(36f))
+        val minLabelPx = ui.textPx(15f)
 
         val gridContainer = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -353,47 +374,99 @@ class SymmetricMenuGridView(
         for (r in 0 until rows) {
             val rowLayout = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
+                clipChildren = false
+                clipToPadding = false
                 setGravity(Gravity.CENTER)
                 layoutDirection = LAYOUT_DIRECTION_RTL
             }
             val itemsInRow = min(cols, cards.size - idx)
             for (c in 0 until itemsInRow) {
                 val spec = cards[idx]
+                val cellBox = LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    clipChildren = false
+                    clipToPadding = false
+                    setGravity(Gravity.CENTER_HORIZONTAL)
+                }
+
+                val labelView = TextView(context).apply {
+                    text = spec.title
+                    typeface = Fonts.koodak
+                    setTextColor(palette.textPrimary)
+                    gravity = Gravity.CENTER
+                    maxLines = 1
+                    ellipsize = TextUtils.TruncateAt.END
+                    includeFontPadding = false
+                    var sz = baseLabelPx
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, sz)
+                    while (paint.measureText(spec.title) > labelMaxW && sz > minLabelPx) {
+                        sz -= 1.2f
+                        setTextSize(TypedValue.COMPLEX_UNIT_PX, sz)
+                    }
+                }
+
                 val cardView = ImageCardView(context, ui, palette) { done ->
                     val asset = spec.cardAsset
-                    if (asset != null) cache.loadAsync(asset, preferOpaque = false, onReady = done)
+                    if (asset != null) cache.loadAsync(asset, preferOpaque = true, onReady = done)
                     else done(null)
                 }.apply {
                     fallbackIcon = spec.fallbackIcon
                     titleText = spec.title
+                    contentDescription = spec.title
                     accentTint = spec.accentColor
+                    fillColor = YadoTheme.blendColor(palette.surface, spec.accentColor, if (palette.dark) 0.24f else 0.16f)
                     locked = spec.locked
-                    imageFillOnly = spec.cardAsset != null
-                    if (spec.cardAsset != null) {
-                        cardRadius = cardSize * 0.21f
-                    }
+                    showQuizBadge = spec.id.startsWith("quiz_") || spec.id.startsWith("q_")
+                    imageFillOnly = false
+                    showBottomLabel = false
+                    fullImageAspect = true
+                    cardRadius = (cardSize * 0.22f).coerceIn(ui.pxF(22f), ui.pxF(44f))
                     setOnClickListener {
                         playPressBounce()
                         spec.onSelect()
                     }
-                    // Staggered subtle entrance pop
-                    alpha = 0f
-                    translationY = ui.pxF(18f)
-                    animate()
-                        .alpha(1f)
-                        .translationY(0f)
-                        .setStartDelay((idx * 35L).coerceAtMost(240L))
-                        .setDuration(240)
-                        .start()
+                    setOnFocusChangeListener { _, hasFocus ->
+                        labelView.animate()
+                            .scaleX(if (hasFocus) 1.07f else 1f)
+                            .scaleY(if (hasFocus) 1.07f else 1f)
+                            .setDuration(150)
+                            .start()
+                        labelView.setTextColor(
+                            if (hasFocus) {
+                                if (palette.dark) spec.accentColor else YadoTheme.BRAND_NAVY
+                            } else {
+                                palette.textPrimary
+                            }
+                        )
+                    }
                 }
-                cardViews.add(cardView)
-                val lp = LinearLayout.LayoutParams(cardW, cardH)
-                if (c < itemsInRow - 1) lp.marginEnd = gap
-                rowLayout.addView(cardView, lp)
+
+                cellBox.addView(cardView, LinearLayout.LayoutParams(cardW, cardH))
+                cellBox.addView(
+                    labelView,
+                    LinearLayout.LayoutParams(labelMaxW, labelHeight).apply {
+                        topMargin = labelTopGap
+                    }
+                )
+
+                // Staggered subtle entrance pop on the whole menu tile (card + label below)
+                cellBox.alpha = 0f
+                cellBox.translationY = ui.pxF(18f)
+                cellBox.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay((idx * 30L).coerceAtMost(240L))
+                    .setDuration(240)
+                    .start()
+
+                entries.add(MenuTileEntry(cardView, labelView, spec.accentColor))
+                val lp = LinearLayout.LayoutParams(cardW, LayoutParams.WRAP_CONTENT)
+                if (c < itemsInRow - 1) lp.marginEnd = colGap
+                rowLayout.addView(cellBox, lp)
                 idx++
             }
             val rlp = LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-            if (r < rows - 1) rlp.bottomMargin = gap
+            if (r < rows - 1) rlp.bottomMargin = rowGap
             gridContainer.addView(rowLayout, rlp)
         }
 
@@ -402,12 +475,22 @@ class SymmetricMenuGridView(
     }
 
     fun requestInitialFocus() {
-        cardViews.firstOrNull()?.post { cardViews.firstOrNull()?.requestFocus() }
+        entries.firstOrNull()?.card?.post { entries.firstOrNull()?.card?.requestFocus() }
     }
 
     fun applyPalette(p: YadoTheme.Palette) {
         palette = p
         titleView?.setTextColor(p.textPrimary)
-        cardViews.forEach { it.applyPalette(p) }
+        entries.forEach { entry ->
+            entry.card.fillColor = YadoTheme.blendColor(p.surface, entry.accentColor, if (p.dark) 0.24f else 0.16f)
+            entry.card.applyPalette(p)
+            entry.label.setTextColor(
+                if (entry.card.isFocused) {
+                    if (p.dark) entry.accentColor else YadoTheme.BRAND_NAVY
+                } else {
+                    p.textPrimary
+                }
+            )
+        }
     }
 }

@@ -16,8 +16,8 @@ android {
         applicationId = "ir.aryanmedia.yado2"
         minSdk = 21
         targetSdk = 34
-        versionCode = 17
-        versionName = "3.2.0"
+        versionCode = 18
+        versionName = "3.3.0"
 
         val bazaarRsaKey = (System.getenv("YADO_BAZAAR_RSA_PUBLIC_KEY") ?: "")
             .replace("\\", "\\\\")
